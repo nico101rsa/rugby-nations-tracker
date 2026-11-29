@@ -33,7 +33,7 @@
 // ground can be told as one. host-overrides.test.mjs checks every row names
 // one of its two sides or is marked neutral.
 import { keyOf } from "./kickoff-overrides.mjs";
-import { overrideTeamScore, SCORE_OVERRIDES } from "./score-overrides.mjs";
+import { overrideTeamScore, SCORE_OVERRIDES, allScoreOverrides } from "./score-overrides.mjs";
 
 export const HOST_OVERRIDES = {
   // PNC final, Japan 20-15 Fiji at Prince Chichibu Memorial Stadium, Tokyo
@@ -72,7 +72,7 @@ export function overrideHost(row, code, table = HOST_OVERRIDES) {
 // Also the one pass for hand-confirmed scores (score-overrides.mjs) on
 // `last`: every writer and reader of team-events.json already runs this, so
 // a mirrored score is put right wherever a host would be.
-export function applyHostOverrides(teams, { table = HOST_OVERRIDES, scores = SCORE_OVERRIDES, log = console.log } = {}) {
+export function applyHostOverrides(teams, { table = HOST_OVERRIDES, scores = allScoreOverrides(), log = console.log } = {}) {
   if (!teams) return teams;
   const out = {};
   for (const [code, t] of Object.entries(teams)) {

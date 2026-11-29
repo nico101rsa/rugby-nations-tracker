@@ -25,6 +25,7 @@
 //   source  where it was confirmed.
 // Scores are by team code, never home/away, so a row can't be written the
 // wrong way round itself. score-overrides.test.mjs checks every row.
+import { readFileSync, writeFileSync } from "node:fs";
 import { utcDay } from "./kickoff-overrides.mjs";
 import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
 
@@ -47,12 +48,53 @@ export const SCORE_OVERRIDES = {
   },
 };
 
+// ESPN-SEEN MIRRORS. The grand final (France 40-34 South Africa, Sun 29 Nov
+// 2026) was mirrored by api-sports alone: ESPN had it right all game. The
+// live overlay (espn-live-overlay.mjs) now takes ESPN's score whenever it is
+// the exact mirror of api-sports' (same two numbers, the other way round),
+// and when ESPN calls such a game full time it writes a row here, in this
+// table's own shape, so the sweeps after the burst (which rebuild from
+// api-sports' raw games) keep the right score too. A hand row above wins over
+// one kept here; a kept row is evidence from one vendor, not a confirmation,
+// so the daily check confirms it from a match report and either copies it
+// above or deletes it. Same rule as a hand row: it applies only while
+// api-sports still says the recorded wrong score.
+export const MIRROR_STORE = "scripts/score-mirrors.json";
+
+export function loadScoreMirrors(path = MIRROR_STORE) {
+  try {
+    const t = JSON.parse(readFileSync(path, "utf8"));
+    return t && typeof t === "object" && !Array.isArray(t) ? t : {};
+  } catch {
+    return {};
+  }
+}
+
+// Every row in force: the kept mirrors, then the hand table over them.
+export const allScoreOverrides = ({ path = MIRROR_STORE, hand = SCORE_OVERRIDES } = {}) => ({ ...loadScoreMirrors(path), ...hand });
+
+// Pure. The store with one more mirror; same object when it is already kept.
+export function recordMirror(store, { key, vendor, score }) {
+  const row = { vendor, score, source: "ESPN at full time; api-sports had the exact mirror (not yet hand-confirmed)" };
+  if (JSON.stringify(store?.[key]) === JSON.stringify(row)) return store;
+  return { ...(store ?? {}), [key]: row };
+}
+
+export function saveMirror(entry, { path = MIRROR_STORE, log = console.log } = {}) {
+  const before = loadScoreMirrors(path);
+  const after = recordMirror(before, entry);
+  if (after === before) return 0;
+  writeFileSync(path, JSON.stringify(after, null, 2) + "\n");
+  log(`[score-mirrors] kept ${entry.key}: ${JSON.stringify(entry.score)} (api-sports had ${JSON.stringify(entry.vendor)})`);
+  return 1;
+}
+
 const rowFor = (a, b, day, table) => table[`${day} ${a}-${b}`] ?? table[`${day} ${b}-${a}`] ?? null;
 const resultOf = (us, them) => (us > them ? "W" : us < them ? "L" : "D");
 
 // One nations.json slim row (api-sports ids, home/away scores). Same object
 // back when nothing applies. Only a finished row is corrected.
-export function overrideNationsScore(row, { table = SCORE_OVERRIDES, codeById = API_SPORTS_CODE_BY_ID } = {}) {
+export function overrideNationsScore(row, { table = allScoreOverrides(), codeById = API_SPORTS_CODE_BY_ID } = {}) {
   if (row?.status?.short !== "FT") return row;
   const h = codeById[row.home?.id], a = codeById[row.away?.id];
   if (!h || !a || !row.date) return row;
@@ -62,7 +104,7 @@ export function overrideNationsScore(row, { table = SCORE_OVERRIDES, codeById = 
 }
 
 // Every row of a slim results array; logs each correction.
-export function applyNationsScoreOverrides(rows, { table = SCORE_OVERRIDES, log = console.log } = {}) {
+export function applyNationsScoreOverrides(rows, { table = allScoreOverrides(), log = console.log } = {}) {
   let changed = false;
   const out = rows.map((r) => {
     const o = overrideNationsScore(r, { table });
@@ -77,7 +119,7 @@ export function applyNationsScoreOverrides(rows, { table = SCORE_OVERRIDES, log 
 
 // One team-events.json row (`last`) of team `code`: us/them/result. Same
 // object back when nothing applies.
-export function overrideTeamScore(row, code, { table = SCORE_OVERRIDES } = {}) {
+export function overrideTeamScore(row, code, { table = allScoreOverrides() } = {}) {
   const opp = row?.opponentCode;
   if (!code || !opp || !row.date || row.us == null || row.them == null) return row;
   const o = rowFor(code, opp, utcDay(row.date), table);

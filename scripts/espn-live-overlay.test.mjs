@@ -217,3 +217,46 @@ test("overlay pass: never throws, whatever breaks", async () => {
   });
   assert.equal(await badWrite(), 0);
 });
+
+// The grand final, Sun 29 Nov 2026: api-sports had France v South Africa the
+// wrong way round from 13-3 to full time; ESPN had it right.
+const FINAL_KO = "2026-11-29T16:40:00+00:00";
+const finalEspn = (over = {}) => ({ key: "FRA-RSA", date: "2026-11-29T16:40Z", live: true, short: "1st Half", ...over });
+
+test("mirror: in play, ESPN's 13-3 replaces api-sports' 3-13 (not 'ahead', still taken)", () => {
+  const { doc: out, mirrors } = applyEspnOverlay(doc([row(56387, 387, 467, FINAL_KO, "1H", 3, 13)]), [finalEspn({ home: 13, away: 3 })]);
+  assert.deepEqual([out.results[0].home.score, out.results[0].away.score], [13, 3]);
+  assert.equal(out.results[0].status.via, "espn");
+  assert.deepEqual(mirrors.map((m) => [m.key, m.final]), [["2026-11-29 FRA-RSA", false]]);
+});
+
+test("mirror: at full time api-sports is not the record when ESPN has the exact mirror", () => {
+  const { doc: out, mirrors } = applyEspnOverlay(doc([row(56387, 387, 467, FINAL_KO, "FT", 34, 40)]), [finalEspn({ home: 40, away: 34, live: false, short: "FT" })]);
+  assert.deepEqual([out.results[0].home.score, out.results[0].away.score], [40, 34]);
+  assert.deepEqual(mirrors, [{ key: "2026-11-29 FRA-RSA", vendor: { FRA: 34, RSA: 40 }, score: { FRA: 40, RSA: 34 }, final: true }]);
+});
+
+test("mirror: guards — a level score, a plain lag and a different final are not mirrors", () => {
+  const level = applyEspnOverlay(doc([row(56387, 387, 467, FINAL_KO, "2H", 10, 10)]), [finalEspn({ home: 10, away: 10, short: "2nd Half" })]);
+  assert.equal(level.mirrors?.length ?? 0, 0);
+  const lag = applyEspnOverlay(doc([row(56387, 387, 467, FINAL_KO, "2H", 10, 3)]), [finalEspn({ home: 17, away: 3, short: "2nd Half" })]);
+  assert.equal(lag.mirrors.length, 0);
+  const ft = row(56387, 387, 467, FINAL_KO, "FT", 34, 40);
+  const other = applyEspnOverlay(doc([ft]), [finalEspn({ home: 41, away: 34, live: false, short: "FT" })]);
+  assert.equal(other.doc.results[0], ft, "api-sports' final stays the record unless ESPN is its exact mirror");
+});
+
+test("overlay pass: a full-time mirror is kept for the sweeps; an in-play one is only logged", async () => {
+  const kept = [];
+  const warns = [];
+  const f = memoryFile(doc([row(56387, 387, 467, FINAL_KO, "FT", 34, 40)]));
+  const pass = makeOverlayPass({
+    fetchStates: async () => [finalEspn({ home: 40, away: 34, live: false, short: "FT" })],
+    read: f.read, write: f.write, log: () => {}, warn: (m) => warns.push(m),
+    keepFinals: () => 0, keepMirror: (m) => { kept.push(m.key); return 1; },
+  });
+  assert.ok(await pass() >= 1);
+  assert.deepEqual([f.doc.results[0].home.score, f.doc.results[0].away.score], [40, 34]);
+  assert.deepEqual(kept, ["2026-11-29 FRA-RSA"]);
+  assert.ok(warns.some((w) => /mirrored/.test(w)));
+});

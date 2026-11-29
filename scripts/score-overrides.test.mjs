@@ -107,3 +107,24 @@ test("wired: an ESPN overlay pass corrects the file even when ESPN moved nothing
   const row = written.results.find((r) => r.id === 56382);
   assert.deepEqual([row.home.score, row.away.score], [23, 21]);
 });
+
+test("mirror store: a kept ESPN row applies like a hand row, the hand table wins, and saving twice is a no-op", async () => {
+  const { mkdtempSync, writeFileSync: w } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { allScoreOverrides, saveMirror, loadScoreMirrors } = await import("./score-overrides.mjs");
+  const path = join(mkdtempSync(join(tmpdir(), "mirrors-")), "m.json");
+  assert.deepEqual(loadScoreMirrors(path), {}, "a missing store is empty");
+  const entry = { key: "2026-12-05 ENG-WAL", vendor: { ENG: 10, WAL: 20 }, score: { ENG: 20, WAL: 10 } };
+  assert.equal(saveMirror(entry, { path, log: () => {} }), 1);
+  assert.equal(saveMirror(entry, { path, log: () => {} }), 0);
+  const table = allScoreOverrides({ path });
+  assert.deepEqual(table["2026-12-05 ENG-WAL"].score, { ENG: 20, WAL: 10 });
+  assert.ok(table["2026-11-27 ITA-FIJ"], "the hand rows are in force too");
+  const r = { id: 1, date: "2026-12-05T15:00:00+00:00", status: { short: "FT" }, home: { id: 386, score: 10 }, away: { id: 390, score: 20 } };
+  const codeById = { 386: "ENG", 390: "WAL" };
+  const out = overrideNationsScore(r, { table, codeById });
+  assert.deepEqual([out.home.score, out.away.score], [20, 10]);
+  w(path, JSON.stringify({ "2026-11-27 ITA-FIJ": { vendor: { ITA: 21, FIJ: 23 }, score: { ITA: 99, FIJ: 0 } } }));
+  assert.deepEqual(allScoreOverrides({ path })["2026-11-27 ITA-FIJ"].score, { ITA: 23, FIJ: 21 }, "hand beats kept");
+});

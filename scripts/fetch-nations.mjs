@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { mergeStaticFixtures, loadPublishedFixtures, API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
 import { standInGames, loadFinalsStore } from "./espn-finals.mjs";
 import { applyKickoffOverrides, keyOf, KICKOFF_OVERRIDES } from "./kickoff-overrides.mjs";
-import { applyNationsScoreOverrides, SCORE_OVERRIDES } from "./score-overrides.mjs";
+import { applyNationsScoreOverrides, SCORE_OVERRIDES, allScoreOverrides } from "./score-overrides.mjs";
 import { scrapeTries } from "./scrape-tries.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -252,7 +252,7 @@ const slim = (g) => ({
 // score (score-overrides.mjs) here too, on the published row only: the pool
 // table never counts a finals-weekend game, and a pool game the vendor
 // mirrored would need the table's input fixed as well.
-export function slimGames(all, { table = KICKOFF_OVERRIDES, scores = SCORE_OVERRIDES, log = console.log } = {}) {
+export function slimGames(all, { table = KICKOFF_OVERRIDES, scores = allScoreOverrides(), log = console.log } = {}) {
   const keyFn = keyOf.nations(API_SPORTS_CODE_BY_ID);
   const corrected = (rows) => {
     const out = applyKickoffOverrides(rows, keyFn, table, { log });
