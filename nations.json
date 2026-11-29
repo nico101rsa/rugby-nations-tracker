@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T13:49:12.219Z",
+  "updatedAt": "2026-11-29T13:52:14.861Z",
   "counts": {
     "fixtures": 1,
     "results": 41,
@@ -924,7 +924,8 @@
       "status": {
         "short": "1H",
         "long": "First Half",
-        "live": true
+        "live": true,
+        "via": "espn"
       },
       "home": {
         "id": 390,
@@ -936,11 +937,11 @@
         "id": 460,
         "name": "Argentina",
         "logo": "https://media.api-sports.io/rugby/teams/460.png",
-        "score": 12
+        "score": 17
       },
       "play": {
         "minute": 40,
-        "at": "2026-11-29T13:49:12.219Z",
+        "at": "2026-11-29T13:52:14.861Z",
         "events": [
           {
             "min": 8,
@@ -964,6 +965,11 @@
           },
           {
             "min": 29,
+            "team": "away",
+            "type": "try"
+          },
+          {
+            "min": 33,
             "team": "away",
             "type": "try"
           }
