@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T18:50:10.219Z",
+  "updatedAt": "2026-11-29T18:53:11.637Z",
   "counts": {
     "fixtures": 0,
     "results": 42,
@@ -921,9 +921,9 @@
       "date": "2026-11-29T16:40:00+00:00",
       "week": "Final",
       "status": {
-        "short": "2H",
-        "long": "Second Half",
-        "live": true,
+        "short": "FT",
+        "long": "Finished",
+        "live": false,
         "via": "espn"
       },
       "home": {
@@ -937,147 +937,6 @@
         "name": "South Africa",
         "logo": "https://media.api-sports.io/rugby/teams/467.png",
         "score": 34
-      },
-      "play": {
-        "minute": null,
-        "at": "2026-11-29T18:50:10.219Z",
-        "events": [
-          {
-            "min": 21,
-            "team": "home",
-            "type": "penalty"
-          },
-          {
-            "min": 23,
-            "team": "away",
-            "type": "penalty"
-          },
-          {
-            "min": 25,
-            "team": "home",
-            "type": "penalty"
-          },
-          {
-            "min": 27,
-            "team": "home",
-            "type": "try"
-          },
-          {
-            "min": 28,
-            "team": "home",
-            "type": "conversion"
-          },
-          {
-            "min": 28,
-            "team": "away",
-            "type": "red"
-          },
-          {
-            "min": 34,
-            "team": "home",
-            "type": "try"
-          },
-          {
-            "min": 35,
-            "team": "home",
-            "type": "conversion"
-          },
-          {
-            "min": 45,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 46,
-            "team": "away",
-            "type": "conversion"
-          },
-          {
-            "min": 50,
-            "team": "home",
-            "type": "penalty"
-          },
-          {
-            "min": 54,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 55,
-            "team": "away",
-            "type": "conversion"
-          },
-          {
-            "min": 56,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 57,
-            "team": "away",
-            "type": "conversion"
-          },
-          {
-            "min": 59,
-            "team": "home",
-            "type": "yellow"
-          },
-          {
-            "min": 60,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 60,
-            "team": "away",
-            "type": "conversion"
-          },
-          {
-            "min": 63,
-            "team": "away",
-            "type": "yellow"
-          },
-          {
-            "min": 69,
-            "team": "home",
-            "type": "penalty"
-          },
-          {
-            "min": 71,
-            "team": "away",
-            "type": "yellow"
-          },
-          {
-            "min": 72,
-            "team": "home",
-            "type": "try"
-          },
-          {
-            "min": 73,
-            "team": "home",
-            "type": "conversion"
-          },
-          {
-            "min": 75,
-            "team": "home",
-            "type": "yellow"
-          },
-          {
-            "min": 79,
-            "team": "away",
-            "type": "penalty"
-          },
-          {
-            "min": 85,
-            "team": "home",
-            "type": "try"
-          },
-          {
-            "min": 87,
-            "team": "home",
-            "type": "conversion"
-          }
-        ]
       }
     }
   ],
