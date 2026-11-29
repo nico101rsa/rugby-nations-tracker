@@ -296,3 +296,21 @@ test("team-events and refresh-data: try cache, then standings, after the fixture
   const te = stepsOf(all["team-events.yml"]);
   assert.ok(te.findIndex((s) => s.name === "Build standings.json (computed from results, zero vendor calls)") < te.findIndex((s) => s.name === "Check competition integrity"));
 });
+
+// A `git add` of a path that is not in the repo is fatal (exit 128) and ends
+// the step before the commit. #231 named scripts/score-mirrors.json, which is
+// written only when a mirror is kept, and every refresh-data tick from Mon 30
+// Nov 08:30 Sydney time failed on it. Every path a workflow adds must exist
+// (a `|| true` line tolerates a missing one on purpose).
+test("every path a workflow git-adds exists in the repo", async () => {
+  const { existsSync } = await import("node:fs");
+  for (const [file, yml] of Object.entries(await workflowTexts())) {
+    for (const line of yml.match(/git add [^\n]*/g) ?? []) {
+      if (/\|\|\s*true/.test(line)) continue;
+      for (const p of line.trim().split(/\s+/).slice(2)) {
+        if (p.startsWith("-") || /[$*]/.test(p)) continue;
+        assert.ok(existsSync(new URL(`../${p}`, import.meta.url)), `${file}: git add ${p}, which is not in the repo`);
+      }
+    }
+  }
+});
