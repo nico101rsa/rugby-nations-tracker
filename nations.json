@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T18:10:32.587Z",
+  "updatedAt": "2026-11-29T18:13:34.521Z",
   "counts": {
     "fixtures": 0,
     "results": 42,
@@ -923,23 +923,24 @@
       "status": {
         "short": "2H",
         "long": "Second Half",
-        "live": true
+        "live": true,
+        "via": "espn"
       },
       "home": {
         "id": 387,
         "name": "France",
         "logo": "https://media.api-sports.io/rugby/teams/387.png",
-        "score": 10
+        "score": 23
       },
       "away": {
         "id": 467,
         "name": "South Africa",
         "logo": "https://media.api-sports.io/rugby/teams/467.png",
-        "score": 23
+        "score": 24
       },
       "play": {
         "minute": null,
-        "at": "2026-11-29T18:10:32.586Z",
+        "at": "2026-11-29T18:13:34.521Z",
         "events": [
           {
             "min": 21,
@@ -1010,6 +1011,11 @@
             "min": 56,
             "team": "away",
             "type": "try"
+          },
+          {
+            "min": 57,
+            "team": "away",
+            "type": "conversion"
           }
         ]
       }
