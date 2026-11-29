@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T17:43:21.131Z",
+  "updatedAt": "2026-11-29T17:55:24.827Z",
   "counts": {
     "fixtures": 0,
     "results": 42,
@@ -921,15 +921,15 @@
       "date": "2026-11-29T16:40:00+00:00",
       "week": "Final",
       "status": {
-        "short": "HT",
-        "long": "Half Time",
+        "short": "2H",
+        "long": "Second Half",
         "live": true
       },
       "home": {
         "id": 387,
         "name": "France",
         "logo": "https://media.api-sports.io/rugby/teams/387.png",
-        "score": 3
+        "score": 10
       },
       "away": {
         "id": 467,
@@ -939,7 +939,7 @@
       },
       "play": {
         "minute": null,
-        "at": "2026-11-29T17:43:21.131Z",
+        "at": "2026-11-29T17:55:24.827Z",
         "events": [
           {
             "min": 21,
@@ -979,6 +979,16 @@
           {
             "min": 35,
             "team": "home",
+            "type": "conversion"
+          },
+          {
+            "min": 45,
+            "team": "away",
+            "type": "try"
+          },
+          {
+            "min": 46,
+            "team": "away",
             "type": "conversion"
           }
         ]
@@ -1193,22 +1203,28 @@
   ],
   "news": [
     {
+      "title": "South Africa vs. France LIVE: Latest updates, score, commentary from Nations Championship final",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd1EtenVJeURGMFRWaXdWQk5VTm1kdGRJNUZ6Sk5US3pqdjNRa0tNNWtpclNnV04zTmF2YjMwdnp4SEFvaUYzeFozWHcycVNHWlM4em5jVExkbVdXWFJlcWVRbmszbExYbnhpWS01b3Zwb00tb1NMMVZsU01Id3VLUkNWTU9rLVRpVVpXWVd1c3JqdzdxMTBQMjRKWFJxRmtpV3doUEpOUEtfRkpMaGVQWGp3?oc=5",
+      "source": "ESPN",
+      "published": "Sun, 29 Nov 2026 17:46:00 GMT"
+    },
+    {
+      "title": "South Africa v France: Nations Championship rugby union final – live",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNY1czbnpWWV80bm0yb3lBSExYMTh2aFhuVWU3ZXI2UGtDa3NWQXVDMy1QTG1YSjcwS2lKOE5LenpyOXZ5N24yZV9md2lETGM2Ry1HaGNfTTdoX3lMYTNmcTRrS0tZcDgwaFRNV3VYRnptLUh1Zkt3Z3NoNmFMSEhCdWNxSlV0cHlsVm9PdS0tY1c2aW0xMlVsSG9wVGRvbnBmRVlfb3N3R1JBenF1NVR1TFNCMUNDM1ZxRFVXSHhuQWg4YnAtWWV2RDlqcF9ERzdZX3pBSE94NTZGNUtERnExaEdzbllGUXRQdlVvQTNn?oc=5",
+      "source": "The Guardian",
+      "published": "Sun, 29 Nov 2026 17:34:55 GMT"
+    },
+    {
       "title": "Argentina surges past a flat Scotland 34-26 in the Nations Championship rugby playoffs",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbjRmanhqWEhPVTdCblpQUjZEUWxWdGJGQ0VWWFExS0FKVXN1NldSNXdOS0tVUWV6WWJ4bGJ5YUNGVTZHZ0o3dnRNbGdSSzFCVGFyZG9yNzRLSGg2amluaFBEQnk3bG9WeGgybkszaWR5OVBmT3FrUDRXdmVERXgySzhYYnhCZk5WQWxPWGgwYlVEa29TOFd5Rk50bnBNUnpfMlhwbnNQUzU5Qmg2cXZrdkZNT3pnbWNtX0pwNVNaX0xYNXJsMW1QYm0wbnRMMkI4?oc=5",
-      "source": "The Washington Post",
-      "published": "Sun, 29 Nov 2026 16:02:55 GMT"
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcVlHaTRkWTI3RTBjbGZ1RWhZaUo3d2ZpZGZyRklCX2ZFS2ttRkJ5MWkxdmtDQzZJRXFobTZaSWpuZW1GTUh3WExZSkRaOVY5dzVGNUhFN29QVE9DOWRiOElpX2RTY2NXektSeWFxZVg4cVJQRVZCX1V4OGNPb1hnS3dYSElKTXpTd0pxZ0lIWnhzRGhUdTRrMU5Oa27SAaIBQVVfeXFMTldmdGctaDN3TjdmbWJvM1p1REdoN3RqZmNNbXFGY0l0QktjaGlyb1ZfR0thLTM5Slh0TDgyVzBSczQ4aU1GaWtPdExnS0lVZjVwZjhzRWFPc3VqdTdSeHhIdzFBY240Y0d4YVE0bEphelVRWTl6aUhlYU5wSU1ETWlaN2xlY3FYSGEyQ3ZGRzBoZ3VFU2Y3ckhUaDBWQkdMSUZ3?oc=5",
+      "source": "ABC News - Breaking News, Latest News and Videos",
+      "published": "Sun, 29 Nov 2026 16:24:42 GMT"
     },
     {
       "title": "Argentina ease to Nations Championship victory as Scotland frustrate again",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNUstd2Y5cUdrU2xoSm5tTGxBX01zNEgzRVM5ODRtRC0zYTFGWl9QOHJFZGVOLWlLcEF2WDd1cUhpekdxMGQ3Qjl6LUF6dmpkQllGUjE4aEpXY3RaaS1vSDJ6UEFxYTdrR2F3WEtocGxlckpKa1NvaUg5ZEpQRlBYOWE1WmtRTkZPYmVzVFFvd1JxOXNHZ0t3b01ZMThzYlZYbTdLUmMtcm9GVnZVemJr?oc=5",
       "source": "The Guardian",
       "published": "Sun, 29 Nov 2026 15:39:00 GMT"
-    },
-    {
-      "title": "South Africa v France: Nations Championship rugby union final – live",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTXN2ME5OS3JSUTZnbEVNR3lRcmI4QnZNODdKZy1oNkZMNmVjejNoTU9BcU5IRUFVRXYxV1ZlZEVsc1IwMk0tcWo3emgyTGNCR3o5bkdpZ0RiZ01FTnBpVDQ1SXVidTVmeFZQdTNvMkdYTFNERnp5M0pHTm1wdUJfVktUcEc3T0JLeFpWRzVFa1VQMzM3Ujc2aGJMS2xpY2xzRUdsVVFHQUZ0S2Z4Z2ZNNnJwQkNHOXc?oc=5",
-      "source": "The Guardian",
-      "published": "Sun, 29 Nov 2026 15:30:00 GMT"
     },
     {
       "title": "Scotland 26-34 Argentina: Nations Championship rugby union – as it happened",
@@ -1253,6 +1269,12 @@
       "published": "Sat, 28 Nov 2026 18:48:52 GMT"
     },
     {
+      "title": "Wales 40 – 10 Japan: Nations Championship rugby union – as it happened",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNkJjMmk0ZnlFNTVuOUhsN3h4YmwzOWxyUGRkY2hnMVJWRnBlWHFUSURROEQzYzJwenY5Y2kwM2R5YUpfVWNaWlp2QzhybmNRaXlEc2FDdEJpbU5ESl9ZYVhXeVFVRU8xQUNGYmpFSWVSSE9yMzRzTXpCTU96MHhMMTR1bTZVeW5hbVYxSHhrMnVKNllKNDJJODlOLWhabVNhcFRDbw?oc=5",
+      "source": "The Guardian",
+      "published": "Sat, 28 Nov 2026 15:35:34 GMT"
+    },
+    {
       "title": "South Africa have pushed the limits of rugby – time to show they still have the edge",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWTV4b0VGR2wwRGZBTEZuRlo1Z3ZmdGE5T2xMRk5wQ0I3enVnN3E4RzJSQnZRODVSei1vS2JRcHZvSXBWTFMyV3ZzNkstbmc3cEV4WFh5N2VBLWJadXAya2VTOHljZnM2dUJ6Sm43eDNuRlNrQ0psaVdrcm1fbFFwamFtalBha3NvWG9DUWtqQU9QR2JHajVOcXNiZEZqR1JEVTRwYUtCb2FhWHdsV3Zj?oc=5",
       "source": "The Guardian",
@@ -1265,22 +1287,10 @@
       "published": "Fri, 27 Nov 2026 08:00:00 GMT"
     },
     {
-      "title": "Ireland 20-17 South Africa: Nations Championship rugby union – as it happened",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVU81NmUwOWVZb04zQlI0UXVkSE16dGlYekhPU2duUVNIMWdKNHpBdThBdkFuZ1NhYUltOVFVSV94YlBGMWs3RUg0YzlDMFlSd20tcVE2ekJhQ0JoOFN3b3ltcDJoZUN2dG9ndHR5dGxZb3MxN09mUWVXV1BreEQxeTNfYlZlTWI3TjRXdElTSWNKazlOelF0S3RYczR2b2l5NHBvTUZrTy1hc3hEZVFlNg?oc=5",
-      "source": "The Guardian",
-      "published": "Sat, 21 Nov 2026 08:00:00 GMT"
-    },
-    {
-      "title": "Scotland 15-12 Australia: Nations Championship rugby union – as it happened",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX21BYW1NUVRxbWlSMU9yNEVjMFpzMFN6SDRPaGlfcVppZUsyRmFUZzVrYzVSYUZnUE1feFFMY1hYTUZrbmZ5R3ZhS01RTUZOVGRLYlQ3UnBjWFp6TGVUSm1WNzVBa0g2ekpfNXhsYkNhRHpQMFZ2RjI3a1BRYVE2b3Q0RHVPN0xpWXFfOGlIM0w0R2x2cXd5S3NPUXZmUjAyR2NEVGtnNVB2TmZSaUE?oc=5",
-      "source": "The Guardian",
-      "published": "Sun, 15 Nov 2026 08:00:00 GMT"
-    },
-    {
-      "title": "Scotland 21-43 New Zealand: Nations Championship rugby union – as it happened",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNYnJ0SnR0dGxjMU0xNjI4djlDZ2kzTEEzUU1kM1QwM2lHRl9FUGlYRkMzYTlCaDRIdDlRRVpkT21YV1ZPZnAxTWZMdmJyalREZzYxOHlLdWhVbUhBcHFBdG5FdUVhajU1d3VKVlNON2ZpX09HaU1ueG1yYXd1VUM0a244ZEVfUFRyYTBrd3E1RGJ2azk0VGtEYmtnSTZxSjNaLVpRbGhMRmFOVUJBS1QxUg?oc=5",
-      "source": "The Guardian",
-      "published": "Sat, 07 Nov 2026 08:00:00 GMT"
+      "title": "NATIONS CHAMPIONSHIP FINALS WEEKEND MATCH-UPS CONFIRMED",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVGhSMHFSdXdnaFo0cXdrTnRnRndMYUhoa2hJbUhud1U2eTRGQjBGWXl4czNPcnh6bjZfeG5ra1VobTA1S1NiTkJ3S29DREJ5YVIxM2dwbjlTSmhwaFRfVFlkb2lsQjlxY1lpMVF3d2NVLW5CTXBFVWF1Z0RYVl9XaldWQlZDOWI4ZnlKbWxiOEc2V1Jaa3A5WGZCM0g2Wm9LOUVFVQ?oc=5",
+      "source": "Super Rugby",
+      "published": "Sun, 22 Nov 2026 00:06:06 GMT"
     }
   ],
   "triesPending": 0,
