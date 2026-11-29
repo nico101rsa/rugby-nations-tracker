@@ -5,36 +5,14 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T13:12:50.165Z",
+  "updatedAt": "2026-11-29T13:15:53.203Z",
   "counts": {
-    "fixtures": 2,
-    "results": 40,
+    "fixtures": 1,
+    "results": 41,
     "teams": 12,
     "news": 15
   },
   "fixtures": [
-    {
-      "id": 56386,
-      "date": "2026-11-29T13:10:00+00:00",
-      "week": "7th place",
-      "status": {
-        "short": "NS",
-        "long": "Not Started",
-        "live": false
-      },
-      "home": {
-        "id": 390,
-        "name": "Scotland",
-        "logo": "https://media.api-sports.io/rugby/teams/390.png",
-        "score": null
-      },
-      "away": {
-        "id": 460,
-        "name": "Argentina",
-        "logo": "https://media.api-sports.io/rugby/teams/460.png",
-        "score": null
-      }
-    },
     {
       "id": 56387,
       "date": "2026-11-29T16:40:00+00:00",
@@ -937,6 +915,34 @@
         "name": "New Zealand",
         "logo": "https://media.api-sports.io/rugby/teams/465.png",
         "score": 26
+      }
+    },
+    {
+      "id": 56386,
+      "date": "2026-11-29T13:10:00+00:00",
+      "week": "7th place",
+      "status": {
+        "short": "LIVE",
+        "long": "In Progress",
+        "live": true,
+        "via": "espn"
+      },
+      "home": {
+        "id": 390,
+        "name": "Scotland",
+        "logo": "https://media.api-sports.io/rugby/teams/390.png",
+        "score": 0
+      },
+      "away": {
+        "id": 460,
+        "name": "Argentina",
+        "logo": "https://media.api-sports.io/rugby/teams/460.png",
+        "score": 0
+      },
+      "play": {
+        "minute": 6,
+        "at": "2026-11-29T13:15:53.203Z",
+        "events": []
       }
     }
   ],
