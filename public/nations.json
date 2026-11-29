@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T17:07:00.303Z",
+  "updatedAt": "2026-11-29T17:10:02.243Z",
   "counts": {
     "fixtures": 0,
     "results": 42,
@@ -930,7 +930,7 @@
         "id": 387,
         "name": "France",
         "logo": "https://media.api-sports.io/rugby/teams/387.png",
-        "score": 3
+        "score": 6
       },
       "away": {
         "id": 467,
@@ -939,8 +939,8 @@
         "score": 3
       },
       "play": {
-        "minute": 28,
-        "at": "2026-11-29T17:07:00.303Z",
+        "minute": 31,
+        "at": "2026-11-29T17:10:02.243Z",
         "events": [
           {
             "min": 21,
@@ -950,6 +950,11 @@
           {
             "min": 23,
             "team": "away",
+            "type": "penalty"
+          },
+          {
+            "min": 25,
+            "team": "home",
             "type": "penalty"
           }
         ]
