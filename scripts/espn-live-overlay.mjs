@@ -36,7 +36,8 @@ import { fetchLiveStates } from "./build-fixtures.mjs";
 import { ESPN_TEAM_IDS } from "./fetch-espn-fixtures.mjs";
 import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
 import { saveFinals } from "./espn-finals.mjs";
-import { applyNationsScoreOverrides } from "./score-overrides.mjs";
+import { applyNationsScoreOverrides, saveMirror } from "./score-overrides.mjs";
+import { utcDay } from "./kickoff-overrides.mjs";
 import { liveEventsFrom, withMinutes, playFor, playMoved, PUBLISH_LIVE_EVENTS } from "./live-events.mjs";
 
 const SITE = "https://site.api.espn.com/apis/site/v2/sports/rugby";
@@ -108,6 +109,7 @@ const scoreStr = (h, a) => `${h ?? 0}-${a ?? 0}`;
 export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new Date().toISOString() } = {}) {
   const byKey = new Map((states ?? []).map((s) => [s.key, s]));
   const changes = [];
+  const mirrors = [];
   let notes = 0;
   // ESPN's state for a row, turned to the row's own home and away.
   const stateFor = (row) => {
@@ -142,10 +144,20 @@ export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new 
     if (Math.abs(Date.parse(s.date) - Date.parse(row.date)) > MATCH_WINDOW_MS) return row;
 
     const rowPhase = phaseOf(row.status?.short);
-    // api-sports' final is the record; ESPN never reopens or rescores it.
-    if (rowPhase === "FT" && !row.status?.via) return row;
-
     const rh = row.home?.score ?? 0, ra = row.away?.score ?? 0;
+    // ESPN has the same two numbers the other way round. Nothing about a
+    // later tick explains that: one vendor has the sides swapped. On the
+    // grand final (Sun 29 Nov 2026) it was api-sports, from 13-3 to full
+    // time, while ESPN was right; the "ahead" rule below never lifts a
+    // mirror (13-3 is not ahead of 3-13 on both sides), and at full time
+    // api-sports was the record, so South Africa won the final on phones.
+    // ESPN's sides come from its own competitor ids, so take ESPN's.
+    const mirrored = row.home?.score != null && rh !== ra && s.home === ra && s.away === rh;
+    if (mirrored) mirrors.push({ key: `${utcDay(row.date)} ${key}`, vendor: { [h]: rh, [a]: ra }, score: { [h]: s.home, [a]: s.away }, final: !s.live });
+    // api-sports' final is the record; ESPN never reopens or rescores it,
+    // except to turn a mirrored one the right way round.
+    if (rowPhase === "FT" && !row.status?.via && !mirrored) return row;
+
     const phase = s.live ? phaseOf(s.short) ?? (row.status?.live ? row.status.short : "LIVE") : "FT";
     const sameScore = s.home === rh && s.away === ra;
     if (sameScore && phase === row.status?.short) return row;
@@ -154,7 +166,7 @@ export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new 
     const ahead =
       s.home >= rh && s.away >= ra &&
       (!sameScore || (PHASE_RANK[phase] ?? 0) > (PHASE_RANK[rowPhase] ?? 0) || !row.status?.live);
-    if (!ours && !ahead) return row;
+    if (!ours && !ahead && !mirrored) return row;
 
     changes.push({ key, from: `${row.status?.short ?? "?"} ${scoreStr(row.home?.score, row.away?.score)}`, to: `${phase} ${scoreStr(s.home, s.away)}` });
     owned.set(key, scoreStr(s.home, s.away));
@@ -176,7 +188,7 @@ export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new 
     if (next === row) fixtures.push(row);
     else results.push(next);
   }
-  if (!changes.length && !notes) return { doc, changes, notes };
+  if (!changes.length && !notes) return { doc, changes, notes, mirrors };
   results.sort((a, b) => new Date(a.date) - new Date(b.date));
   return {
     doc: {
@@ -188,6 +200,7 @@ export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new 
     },
     changes,
     notes,
+    mirrors,
   };
 }
 
@@ -204,6 +217,7 @@ export function makeOverlayPass({
   warn = console.warn,
   now = () => Date.now(),
   keepFinals = saveFinals,
+  keepMirror = saveMirror,
 } = {}) {
   const owned = new Map();
   const halves = new Map();   // when each game's second half was first seen
@@ -220,6 +234,13 @@ export function makeOverlayPass({
       const states = withMinutes(last, halves, now());
       const lifted = applyEspnOverlay(JSON.parse(await read(path)), states, { owned, nowIso: new Date(now()).toISOString() });
       const { changes, notes } = lifted;
+      // A mirror is a fault in one vendor: say so in the log every pass, and
+      // keep ESPN's full-time score for the sweeps after the burst.
+      let keptMirrors = 0;
+      for (const m of lifted.mirrors ?? []) {
+        warn(`::warning::[espn-overlay] ${m.key}: api-sports has the score mirrored (${JSON.stringify(m.vendor)}); ESPN ${JSON.stringify(m.score)} published`);
+        if (m.final) keptMirrors += keepMirror(m, { log });
+      }
       // A hand-confirmed score (score-overrides.mjs) is laid on every write of
       // the file, not only the api-sports one, so no writer can put a
       // mirrored score back.
@@ -232,7 +253,7 @@ export function makeOverlayPass({
       // A stand-in ESPN has called full time is kept on disk, or its
       // result would be gone at the next rebuild (espn-finals.mjs). Looked
       // at on every pass, so a pass that died after the lift is made good.
-      const kept = keepFinals(doc);
+      const kept = keepFinals(doc) + keptMirrors;
       if (!changes.length && !notes) return kept;
       await write(path, JSON.stringify(doc, null, 2));
       for (const c of changes) log(`[espn-overlay] ${c.key}: ${c.from} -> ${c.to}`);

@@ -225,6 +225,21 @@ finals weekend the two vendors agreed with each other and were both wrong.
 A digest already written from the wrong score is not rewritten by the fix:
 correct its sentences in nations.json `digests` (both copies) by hand.
 
+**A score one vendor mirrored is caught by the live overlay** (since Mon 30
+Nov 2026). The grand final (France 40-34 South Africa, Sun 29 Nov) was
+mirrored by api-sports alone from 13-3 to full time while ESPN was right;
+the overlay lifted only a score "ahead" on both sides and treated
+api-sports' full time as the record, so phones showed South Africa winning.
+Now, when ESPN has the exact mirror of api-sports' score (same two numbers,
+other way round, not level), ESPN's is published, in play and at full time,
+with a `::warning::` "api-sports has the score mirrored" in the log. At
+full time the row is kept in `scripts/score-mirrors.json`, in the hand
+table's shape, which `allScoreOverrides()` lays under `SCORE_OVERRIDES`, so
+the sweeps and team pages keep it after the burst. A kept row is one
+vendor's word: the daily check confirms it from a match report, then copies
+it into `score-overrides.mjs` (or deletes it if ESPN was the wrong one).
+When both vendors agree on a mirror (Italy v Fiji) nothing can catch it.
+
 **A live row also carries the game's running notes** (`play`, since Sun 15
 Nov 2026; `scripts/live-events.mjs`). Nico asked for a live game card: tries,
 the minute, yellow and red cards with their minutes. On each overlay pass one
