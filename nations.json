@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T17:00:53.950Z",
+  "updatedAt": "2026-11-29T17:07:00.303Z",
   "counts": {
     "fixtures": 0,
     "results": 42,
@@ -923,28 +923,34 @@
       "status": {
         "short": "1H",
         "long": "First Half",
-        "live": true
+        "live": true,
+        "via": "espn"
       },
       "home": {
         "id": 387,
         "name": "France",
         "logo": "https://media.api-sports.io/rugby/teams/387.png",
-        "score": 0
+        "score": 3
       },
       "away": {
         "id": 467,
         "name": "South Africa",
         "logo": "https://media.api-sports.io/rugby/teams/467.png",
-        "score": 0
+        "score": 3
       },
       "play": {
-        "minute": 21,
-        "at": "2026-11-29T17:00:53.950Z",
+        "minute": 28,
+        "at": "2026-11-29T17:07:00.303Z",
         "events": [
           {
-            "min": 7,
+            "min": 21,
             "team": "home",
-            "type": "try"
+            "type": "penalty"
+          },
+          {
+            "min": 23,
+            "team": "away",
+            "type": "penalty"
           }
         ]
       }
@@ -1164,7 +1170,7 @@
       "published": "Sun, 29 Nov 2026 15:39:00 GMT"
     },
     {
-      "title": "(3) South Africa v France: Nations Championship rugby union final – live",
+      "title": "South Africa v France: Nations Championship rugby union final – live",
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTXN2ME5OS3JSUTZnbEVNR3lRcmI4QnZNODdKZy1oNkZMNmVjejNoTU9BcU5IRUFVRXYxV1ZlZEVsc1IwMk0tcWo3emgyTGNCR3o5bkdpZ0RiZ01FTnBpVDQ1SXVidTVmeFZQdTNvMkdYTFNERnp5M0pHTm1wdUJfVktUcEc3T0JLeFpWRzVFa1VQMzM3Ujc2aGJMS2xpY2xzRUdsVVFHQUZ0S2Z4Z2ZNNnJwQkNHOXc?oc=5",
       "source": "The Guardian",
       "published": "Sun, 29 Nov 2026 15:30:00 GMT"
@@ -1224,16 +1230,16 @@
       "published": "Sat, 28 Nov 2026 18:48:52 GMT"
     },
     {
+      "title": "South Africa have pushed the limits of rugby – time to show they still have the edge",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWTV4b0VGR2wwRGZBTEZuRlo1Z3ZmdGE5T2xMRk5wQ0I3enVnN3E4RzJSQnZRODVSei1vS2JRcHZvSXBWTFMyV3ZzNkstbmc3cEV4WFh5N2VBLWJadXAya2VTOHljZnM2dUJ6Sm43eDNuRlNrQ0psaVdrcm1fbFFwamFtalBha3NvWG9DUWtqQU9QR2JHajVOcXNiZEZqR1JEVTRwYUtCb2FhWHdsV3Zj?oc=5",
+      "source": "The Guardian",
+      "published": "Sat, 28 Nov 2026 14:20:00 GMT"
+    },
+    {
       "title": "RECAP: Wales v Japan - Nations Championship",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSUxqazNTX0ZhMDYyX19fd3prc0xTR0RqcjB1aXd6MVNTZElLeDgwODg4QWZhbmNZWDNMa0d4cW9ROGZCOVhEb3BrS3F4NHZxSmVlWDlVTFdCeldnZWdfU3NqZTlXS2pDdDMtSjlaSTNJNTNXRHN6ejNGeGRBMFM2WTJDWk4tZw?oc=5",
       "source": "Rugby365",
       "published": "Sat, 28 Nov 2026 12:40:59 GMT"
-    },
-    {
-      "title": "Ireland ease past Australia in Nations Championship - as it happened",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Zb0o0cDE3aVdQOEhvaV9QX3RLRkRFREFHT3V4YjRZVEVLbERadTFwR1pYQUxkSk9YRVd3ZGRBbUd5eUlMa0d5UzVTeXVYRXpJSGc4MnN3aTVmMllJazJWLTFIMUlDQWM?oc=5",
-      "source": "BBC",
-      "published": "Fri, 27 Nov 2026 22:34:32 GMT"
     },
     {
       "title": "At least 60,000 empty seats as Nations Championship finals weekend kicks off",
