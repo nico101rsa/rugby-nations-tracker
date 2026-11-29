@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T13:21:55.656Z",
+  "updatedAt": "2026-11-29T13:24:58.553Z",
   "counts": {
     "fixtures": 1,
     "results": 41,
@@ -922,10 +922,9 @@
       "date": "2026-11-29T13:10:00+00:00",
       "week": "7th place",
       "status": {
-        "short": "LIVE",
-        "long": "In Progress",
-        "live": true,
-        "via": "espn"
+        "short": "1H",
+        "long": "First Half",
+        "live": true
       },
       "home": {
         "id": 390,
@@ -937,11 +936,11 @@
         "id": 460,
         "name": "Argentina",
         "logo": "https://media.api-sports.io/rugby/teams/460.png",
-        "score": 0
+        "score": 7
       },
       "play": {
-        "minute": 12,
-        "at": "2026-11-29T13:21:55.656Z",
+        "minute": 15,
+        "at": "2026-11-29T13:24:58.553Z",
         "events": [
           {
             "min": 8,
@@ -951,6 +950,16 @@
           {
             "min": 8,
             "team": "home",
+            "type": "conversion"
+          },
+          {
+            "min": 10,
+            "team": "away",
+            "type": "try"
+          },
+          {
+            "min": 11,
+            "team": "away",
             "type": "conversion"
           }
         ]
@@ -1201,12 +1210,6 @@
       "published": "Sat, 28 Nov 2026 20:54:02 GMT"
     },
     {
-      "title": "New Zealand storms back in the rain to sink England 26-8 in Nations Championship rugby",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMy16dDRSNXBTWEFKS0NFbTZOSjFLYjBodWZtMVVsN2p2TWxDTVIxTlg1X2FHUkZLbldUcGo0SU55QmlKVmotUURTanlOTmdycFFldGxvdXVDSURISG9kcDhPNTNiQjRadHpGVWlkZ2kwQlpXdGtXSF9ZWTAyNTdQZi1sWEk5VWVCYzlyREVaT0dxblVGcnY1SmNuRkU1ZFBCaDhZZmtQaDZFS0lxX25zOGE0WHJHTDN3cmdza1Y2TjZLV0U?oc=5",
-      "source": "Japan Today",
-      "published": "Sat, 28 Nov 2026 20:00:00 GMT"
-    },
-    {
       "title": "England 8-26 New Zealand: Nations Championship rugby union – as it happened",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaFRDREd2Y09IbTJqemp5UUVDX1pRaGJiTXl5SGxTRHBWYWhQNzVTLXVkMDdRZFJQVWpfWjdaUnRDMFA3REEtX3RXR0NYeDdUaGY1OHg1UjJnX0V2a08zSU12MG5pTjRCcy1Ccjd5UVQ4R0cwMVdQbFhyM1JIZ2g4YU94M0xvbWFTVUJaYUNJMjVnamZZcmpRZm9sU0YxQ3k1RGh0TTZBV2FXdFBJWXNr?oc=5",
       "source": "The Guardian",
@@ -1231,16 +1234,22 @@
       "published": "Sat, 28 Nov 2026 12:40:59 GMT"
     },
     {
+      "title": "Ireland ease past Australia in Nations Championship - as it happened",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Zb0o0cDE3aVdQOEhvaV9QX3RLRkRFREFHT3V4YjRZVEVLbERadTFwR1pYQUxkSk9YRVd3ZGRBbUd5eUlMa0d5UzVTeXVYRXpJSGc4MnN3aTVmMllJazJWLTFIMUlDQWM?oc=5",
+      "source": "BBC",
+      "published": "Fri, 27 Nov 2026 22:34:32 GMT"
+    },
+    {
       "title": "Nations Championship - Ireland 38-14 Australia: Andy Farrell's scratchy charges still prove too strong for Wallabies at Twickenham",
       "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQeFZzTGxjX05BUzFYZEs0RG9HY1NpVWJGWjVpQndfakZUanlhUDRkNDNRR0NfZ2ZFWS0xVk10VXFHbnY2elk5N1VEcTlEaXF6cmlMaVJEX21tN2VFWEE0Y3ZLSjdQaFdGbTFFU1dWRlpsOFZVZkRXMzV5ZmNsMm0xU29XRUNoMFZKbk5GZ2ZHMkxtWk4zZC0talFjWlgtZ1VCM0hHT3Q0OEU0NjBneGFHczJ1aWlyQnhhVks1TWlLbndZUFNIQXd1bWRJSEtCaTBEQjdCQjJienYyVlZTTkxYdDdwVEpIMlhaUjZZTHp3eHJWMHV4bk5ZTzdZWFNjM3FOMlJ4RV94b0kyZw?oc=5",
       "source": "Sky Sports",
       "published": "Fri, 27 Nov 2026 22:08:21 GMT"
     },
     {
-      "title": "All Blacks have ‘no gas in the tank’ but stats show it’s England who should be out of juice",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQV2JDaVo5ZW01a2xNT2RrRDhsRjFROE5RLTZvU3RvSkM2T19NNnlTdEE5RUQ1aFk2bkdaa1dUTFZjVmo1MldhbVdQVFVwMlVVcHFjODY2X24wdzNJQlhuTGg0cGYxdmJBdEJIOEpqODh1RXJsZ1FlM2hqYlB4cmU4Ujd1dkVHVnF5dmxIVWVEaGtoTnZYM1ZKU0ozcDlXMEttcWtPeWlWdlpDVDJITGJwcEt1UEV1NEZTcGJMNV9IZw?oc=5",
-      "source": "The Guardian",
-      "published": "Fri, 27 Nov 2026 15:26:00 GMT"
+      "title": "At least 60,000 empty seats as Nations Championship finals weekend kicks off",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPa1hWVlhrcWg5Mzk5bnZqd01GNm9DUzBsQTFoTDlLeEY5UnFmZmJwLWpoZzQtV1RCZU03ZW1lbDN6NkZ4b01iekdBeVpScEZ3RVZfS0JUZGNpemg5bE9nTW1jNWpQdS1mT3RWemM4emh5OFZsRGhtekgxcUw5am9oRlpuUzFCU3VqMUFRYVphRVZlSV9vNndyY3VNTVkyOEhPMTZBQWZDMW9fdUZXR1JQMF8waktaWnNTY3VUWEtxYkJhVjg0SmpCUWxn?oc=5",
+      "source": "The Times",
+      "published": "Fri, 27 Nov 2026 18:45:37 GMT"
     },
     {
       "title": "Nations Championship: Can finals weekend put the rugby back in the spotlight?",
@@ -1249,10 +1258,10 @@
       "published": "Thu, 26 Nov 2026 21:49:20 GMT"
     },
     {
-      "title": "Ireland 20-17 South Africa: Nations Championship rugby union – as it happened",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVU81NmUwOWVZb04zQlI0UXVkSE16dGlYekhPU2duUVNIMWdKNHpBdThBdkFuZ1NhYUltOVFVSV94YlBGMWs3RUg0YzlDMFlSd20tcVE2ekJhQ0JoOFN3b3ltcDJoZUN2dG9ndHR5dGxZb3MxN09mUWVXV1BreEQxeTNfYlZlTWI3TjRXdElTSWNKazlOelF0S3RYczR2b2l5NHBvTUZrTy1hc3hEZVFlNg?oc=5",
-      "source": "The Guardian",
-      "published": "Sat, 21 Nov 2026 19:00:31 GMT"
+      "title": "Nations Championship Finals Weekend: Everything you need to know",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcGtucWxmVGZmdm4weGY2clNwY2tiMGFzYzBOTzREV1JEN0dZQkR4dFRXQnBEUS1XY3NobEhSY3U4SnhpUDJaTmNQUGwtZTVuV3d4MF9INi0yN0RxV1FTYTY4N1MyLVVCdXdZTTBuZWR2V1BkME9QcUlKVzMwVHh6YjJWM1I1Q3dRWkI2cHFkWlNBYXBsRTQ3UmYxLWdPNjN4T3ItTjNPNTM?oc=5",
+      "source": "All Blacks",
+      "published": "Thu, 26 Nov 2026 18:36:37 GMT"
     }
   ],
   "triesPending": 0,
