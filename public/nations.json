@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T15:05:12.801Z",
+  "updatedAt": "2026-11-29T15:11:14.625Z",
   "counts": {
     "fixtures": 1,
     "results": 41,
@@ -922,108 +922,22 @@
       "date": "2026-11-29T13:10:00+00:00",
       "week": "7th place",
       "status": {
-        "short": "2H",
-        "long": "Second Half",
-        "live": true,
+        "short": "FT",
+        "long": "Finished",
+        "live": false,
         "via": "espn"
       },
       "home": {
         "id": 390,
         "name": "Scotland",
         "logo": "https://media.api-sports.io/rugby/teams/390.png",
-        "score": 19
+        "score": 26
       },
       "away": {
         "id": 460,
         "name": "Argentina",
         "logo": "https://media.api-sports.io/rugby/teams/460.png",
         "score": 34
-      },
-      "play": {
-        "minute": null,
-        "at": "2026-11-29T15:05:12.801Z",
-        "events": [
-          {
-            "min": 8,
-            "team": "home",
-            "type": "try"
-          },
-          {
-            "min": 8,
-            "team": "home",
-            "type": "conversion"
-          },
-          {
-            "min": 10,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 11,
-            "team": "away",
-            "type": "conversion"
-          },
-          {
-            "min": 29,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 33,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 45,
-            "team": "home",
-            "type": "try"
-          },
-          {
-            "min": 45,
-            "team": "home",
-            "type": "conversion"
-          },
-          {
-            "min": 45,
-            "team": "away",
-            "type": "yellow"
-          },
-          {
-            "min": 54,
-            "team": "home",
-            "type": "yellow"
-          },
-          {
-            "min": 56,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 57,
-            "team": "away",
-            "type": "conversion"
-          },
-          {
-            "min": 59,
-            "team": "away",
-            "type": "try"
-          },
-          {
-            "min": 60,
-            "team": "away",
-            "type": "conversion"
-          },
-          {
-            "min": 64,
-            "team": "home",
-            "type": "try"
-          },
-          {
-            "min": 77,
-            "team": "away",
-            "type": "penalty"
-          }
-        ]
       }
     }
   ],
