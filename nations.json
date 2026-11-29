@@ -5,7 +5,7 @@
     "season": 2026,
     "logo": "https://media.api-sports.io/rugby/leagues/145.png"
   },
-  "updatedAt": "2026-11-29T13:15:53.203Z",
+  "updatedAt": "2026-11-29T13:21:55.656Z",
   "counts": {
     "fixtures": 1,
     "results": 41,
@@ -931,7 +931,7 @@
         "id": 390,
         "name": "Scotland",
         "logo": "https://media.api-sports.io/rugby/teams/390.png",
-        "score": 0
+        "score": 7
       },
       "away": {
         "id": 460,
@@ -940,9 +940,20 @@
         "score": 0
       },
       "play": {
-        "minute": 6,
-        "at": "2026-11-29T13:15:53.203Z",
-        "events": []
+        "minute": 12,
+        "at": "2026-11-29T13:21:55.656Z",
+        "events": [
+          {
+            "min": 8,
+            "team": "home",
+            "type": "try"
+          },
+          {
+            "min": 8,
+            "team": "home",
+            "type": "conversion"
+          }
+        ]
       }
     }
   ],
