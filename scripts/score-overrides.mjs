@@ -35,6 +35,16 @@ export const SCORE_OVERRIDES = {
     score: { ITA: 23, FIJ: 21 },
     source: "Federazione Italiana Rugby match report; RUGBY.com.au",
   },
+  // Grand final. Confirmed Sun 29 Nov 2026 (Mon 30 Nov, Sydney time).
+  // api-sports had it mirrored from 13-3 onwards (France led 20-3 at half
+  // time); ESPN had it right, but the overlay never lifts a score that is
+  // not "ahead" of the row on both sides, and at full time api-sports is the
+  // record. Fans saw South Africa win the final.
+  "2026-11-29 FRA-RSA": {
+    vendor: { FRA: 34, RSA: 40 },
+    score: { FRA: 40, RSA: 34 },
+    source: "Sky Sports and ABC News match reports (Attissogbe try with the last play)",
+  },
 };
 
 const rowFor = (a, b, day, table) => table[`${day} ${a}-${b}`] ?? table[`${day} ${b}-${a}`] ?? null;
