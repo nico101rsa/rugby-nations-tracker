@@ -530,7 +530,7 @@
       ],
       "why": "NZ's NEW items were all opinion columns; a free public-broadcaster sports desk could supply straight All Blacks news.",
       "proposed": "2026-11-25",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -556,8 +556,13 @@
         {
           "date": "2026-11-30",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-01",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-01"
     },
     {
       "outlet": "Sport24",
@@ -568,7 +573,7 @@
       ],
       "why": "South Africa's shortlist was all opinion and previews; a national sports desk could add Springbok squad and injury news.",
       "proposed": "2026-11-25",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -594,8 +599,13 @@
         {
           "date": "2026-11-30",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-01",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
-      ]
+      ],
+      "decided": "2026-12-01"
     },
     {
       "outlet": "Fiji Rugby Union",
@@ -612,6 +622,28 @@
         {
           "date": "2026-11-30",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-01",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
+        }
+      ]
+    },
+    {
+      "outlet": "The Sydney Morning Herald",
+      "host": "smh.com.au",
+      "homepage": "https://www.smh.com.au/sport/rugby-union",
+      "teams": [
+        "Australia"
+      ],
+      "why": "Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.",
+      "proposed": "2026-12-01",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-01",
+          "error": "no feed found (8 tried)"
         }
       ]
     }
