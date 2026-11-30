@@ -619,7 +619,24 @@ export async function runPipeline({ nations, prevStats, fetchJson = defaultFetch
           const ev = findEvent(await schedule(dayShift(r.date, shift)), r.home.name, r.away.name);
           if (ev) { entry.eventId = ev.id; break; }
         }
-        if (!entry.eventId) throw new Error(`no event found for ${r.home.name} v ${r.away.name} around ${r.date.slice(0, 10)}`);
+        if (!entry.eventId) {
+          // The vendor's schedule has no event under these names. Finals
+          // weekend 2026 is where this happened: Italy v Fiji and France v
+          // South Africa, the two games a vendor had the wrong way round, were
+          // never found, and every run spent schedule calls asking again
+          // (issues #229 and #233). ESPN is the second source this job
+          // already trusts behind the same gate, so it is asked here too. Its
+          // rows must still add up to nations.json's score (the corrected
+          // one), so a box score ESPN also has mirrored is held, not published.
+          const notFound = `no event found for ${r.home.name} v ${r.away.name} around ${r.date.slice(0, 10)}`;
+          const espn = await reconcileFromEspn(r, fetchEspn, scoreboard)
+            .catch((e) => ({ ok: false, reason: `ESPN: ${e.message}` }));
+          if (!espn.ok) throw new Error(`${notFound}; ${espn.reason}`);
+          console.log(`match ${r.id} (${r.home.name} v ${r.away.name}): ${notFound} at the vendor; reconciled from ESPN event ${espn.espnEventId}`);
+          Object.assign(entry, { reconciled: true, source: "espn", scoring: espn.scoring, cards: espn.cards });
+          matches.push(entry);
+          continue;
+        }
       }
       await sleep(sleepMs);
       const payload = await fetchJson(`${BASE}/api/match/${entry.eventId}/incidents`);
@@ -629,9 +646,9 @@ export async function runPipeline({ nations, prevStats, fetchJson = defaultFetch
       if (gate.ok && !unknown.length) {
         Object.assign(entry, { reconciled: true, scoring, cards });
       } else {
-        // Second source. Only a vendor list that arrived but won't add up gets
-        // here: a vendor outage or a failed schedule lookup still throws above
-        // and is retried next run as before.
+        // Second source. A vendor list that arrived but won't add up gets
+        // here; a schedule with no such event is asked of ESPN above, and a
+        // vendor outage still throws and is retried next run as before.
         const vendorReason = reasonFor(gate, unknown, "incident classes");
         console.log(`vendor incidents for match ${r.id} (${incidents.length}): ${vendorIncidentsLine(incidents)}`.slice(0, LOG_LIMIT));
         let espnAnswered = true;

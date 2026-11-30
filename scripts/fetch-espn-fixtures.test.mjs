@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { espnEntry, mergeNext, ESPN_TEAM_IDS, getJson } from "./fetch-espn-fixtures.mjs";
+import { espnEntry, mergeNext, ESPN_TEAM_IDS, ESPN_LEAGUES, getJson } from "./fetch-espn-fixtures.mjs";
+import { REGISTERED } from "./build-competitions.mjs";
 
 const NOW = new Date("2026-07-15T00:00:00Z").getTime();
 
@@ -135,4 +136,12 @@ test("getJson: a 404 is an empty answer and a 400 is not asked twice", async () 
   const b = answers({ status: 400 });
   await assert.rejects(getJson("u", b.opts), /HTTP 400/);
   assert.equal(b.calls.length, 1);
+});
+
+// Japan's team page had no `next` on 1 Dec 2026: SportsAPI Pro carried no
+// 2027 World Cup game for it and ESPN's walk did not ask the World Cup.
+test("ESPN_LEAGUES walks every headline competition the registry knows", () => {
+  for (const c of REGISTERED.filter((r) => r.headline !== false)) {
+    assert.ok(String(c.espnLeagueId) in ESPN_LEAGUES, `${c.name} (${c.espnLeagueId}) is not walked for team pages`);
+  }
 });
