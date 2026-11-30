@@ -1050,3 +1050,47 @@ test("ESPN penalty-try reading: not used when it would put a conversion straight
   assert.equal(failures[0].reason, "did not reconcile: home 5/14, away 0/0; ESPN event 555 did not reconcile: home 7/14, away 0/0");
   assert.ok(lines.some((l) => /penalty try is followed by its side's conversion, which can't happen: not used/.test(l)), lines.join("\n"));
 });
+
+// Finals weekend 2026 (#229, #233): the vendor's schedule never named the
+// game under nations.json's home and away, so the match was retried forever.
+const NO_VENDOR_EVENT = { results: ARG_ENG_NATIONS.results, fixtures: [] };
+test("runPipeline: an event the vendor's schedule does not list is asked of ESPN and published with source espn", async () => {
+  const vendorCalls = [];
+  const fetchJson = async (url) => { vendorCalls.push(url); return { events: [] }; };
+  const fetchEspn = async (url) => {
+    if (url.endsWith("scoreboard?dates=20260718")) return espnScoreboard([["401", "2026-07-18T19:10Z", "Argentina"]]);
+    if (url.endsWith("summary?event=401")) return espnSummary(ARG_ENG);
+    throw new Error(`unexpected ESPN url ${url}`);
+  };
+  const { stats, failures } = await runPipeline({ nations: NO_VENDOR_EVENT, prevStats: null, fetchJson, fetchEspn, sleepMs: 0 });
+  assert.deepEqual(failures, []);
+  const m = stats.matches[0];
+  assert.equal(m.reconciled, true);
+  assert.equal(m.source, "espn");
+  assert.equal(m.eventId, null);
+  assert.equal(reconcile(m.scoring, 24, 31).ok, true);
+  assert.ok(vendorCalls.every((u) => u.includes("/api/schedule/")), "no incidents call without a vendor event");
+});
+
+test("runPipeline: no vendor event and ESPN's rows do not add up (a mirrored box score) holds the match (negative case)", async () => {
+  const fetchJson = async () => ({ events: [] });
+  // ESPN has the game the other way round: every row on the other side.
+  const mirrored = ARG_ENG.map(([min, side, type, name]) => [min, side === "home" ? "away" : "home", type, name]);
+  const fetchEspn = async (url) => {
+    if (url.includes("scoreboard?dates=")) return espnScoreboard([["401", "2026-07-18T19:10Z", "Argentina"]]);
+    if (url.endsWith("summary?event=401")) return espnSummary(mirrored);
+    throw new Error(`unexpected ESPN url ${url}`);
+  };
+  const { stats, failures } = await runPipeline({ nations: NO_VENDOR_EVENT, prevStats: null, fetchJson, fetchEspn, sleepMs: 0 });
+  assert.equal(stats.matches[0].reconciled, false);
+  assert.equal(failures.length, 1);
+  assert.match(failures[0].reason, /^no event found for Argentina v England around 2026-07-18; ESPN event 401/);
+});
+
+test("runPipeline: no vendor event and ESPN unreachable holds the match for the next run (negative case)", async () => {
+  const fetchJson = async () => ({ events: [] });
+  const fetchEspn = async () => { throw new Error("fetch failed"); };
+  const { stats, failures } = await runPipeline({ nations: NO_VENDOR_EVENT, prevStats: null, fetchJson, fetchEspn, sleepMs: 0 });
+  assert.equal(stats.matches[0].reconciled, false);
+  assert.match(failures[0].reason, /no event found .*; ESPN: fetch failed/);
+});

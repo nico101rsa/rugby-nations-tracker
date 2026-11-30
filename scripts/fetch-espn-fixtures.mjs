@@ -45,11 +45,17 @@ const ID_TO_CODE = Object.fromEntries(Object.entries(ESPN_TEAM_IDS).map(([c, id]
 // (17567) IS included even though SportsAPI Pro covers those fixtures:
 // its duplicates are dropped by mergeNext's dedupe, but their venue is
 // backfilled onto the kept vendor entry (the vendor feed has no venues).
-const ESPN_LEAGUES = {
+// The World Cup (164205) is here for the same reason RSA's 2026 tests were
+// supplemented: SportsAPI Pro listed the 2027 pool games for five of the six
+// World Cup-only nations but none for Japan, whose team page then had no
+// `next` at all (weekly review, 1 Dec 2026). Every headline competition in
+// build-competitions' REGISTERED belongs here; a test checks.
+export const ESPN_LEAGUES = {
   17567: "Nations Championship",
   289234: "International Test Match",
   244293: "The Rugby Championship",
   180659: "Six Nations",
+  164205: "World Cup",
 };
 
 const teamIdFromRef = (ref) => (String(ref ?? "").match(/\/teams\/(\d+)/) ?? [])[1] ?? null;
