@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T01:28:44.653Z",
+  "updatedAt": "2026-11-30T02:05:48.995Z",
   "source": "aggregated",
   "matches": [
     {
@@ -7319,6 +7319,218 @@
           "player": "Scott Barrett"
         }
       ]
+    },
+    {
+      "id": 56386,
+      "round": "7th place",
+      "date": "2026-11-29T13:10:00+00:00",
+      "home": {
+        "id": 390,
+        "name": "Scotland",
+        "score": 26
+      },
+      "away": {
+        "id": 460,
+        "name": "Argentina",
+        "score": 34
+      },
+      "eventId": 17610142,
+      "reconciled": true,
+      "scoring": [
+        {
+          "min": 8,
+          "team": "home",
+          "type": "try",
+          "player": "Jamie Dobie",
+          "after": [
+            5,
+            0
+          ]
+        },
+        {
+          "min": 8,
+          "team": "home",
+          "type": "conversion",
+          "player": "Finn Russell",
+          "after": [
+            7,
+            0
+          ]
+        },
+        {
+          "min": 10,
+          "team": "away",
+          "type": "try",
+          "player": "Tomás Albornoz",
+          "after": [
+            7,
+            5
+          ]
+        },
+        {
+          "min": 11,
+          "team": "away",
+          "type": "conversion",
+          "player": "Tomás Albornoz",
+          "after": [
+            7,
+            7
+          ]
+        },
+        {
+          "min": 29,
+          "team": "away",
+          "type": "try",
+          "player": "Ignacio Mendy",
+          "after": [
+            7,
+            12
+          ]
+        },
+        {
+          "min": 33,
+          "team": "away",
+          "type": "try",
+          "player": "Rodrigo Isgró",
+          "after": [
+            7,
+            17
+          ]
+        },
+        {
+          "min": 45,
+          "team": "home",
+          "type": "try",
+          "player": "Rory Darge",
+          "after": [
+            12,
+            17
+          ]
+        },
+        {
+          "min": 45,
+          "team": "home",
+          "type": "conversion",
+          "player": "Finn Russell",
+          "after": [
+            14,
+            17
+          ]
+        },
+        {
+          "min": 56,
+          "team": "away",
+          "type": "try",
+          "player": "Julián Montoya",
+          "after": [
+            14,
+            22
+          ]
+        },
+        {
+          "min": 57,
+          "team": "away",
+          "type": "conversion",
+          "player": "Tomás Albornoz",
+          "after": [
+            14,
+            24
+          ]
+        },
+        {
+          "min": 59,
+          "team": "away",
+          "type": "try",
+          "player": "Juan Martín Scelzo",
+          "after": [
+            14,
+            29
+          ]
+        },
+        {
+          "min": 60,
+          "team": "away",
+          "type": "conversion",
+          "player": "Tomás Albornoz",
+          "after": [
+            14,
+            31
+          ]
+        },
+        {
+          "min": 64,
+          "team": "home",
+          "type": "try",
+          "player": "Tom Jordan",
+          "after": [
+            19,
+            31
+          ]
+        },
+        {
+          "min": 77,
+          "team": "away",
+          "type": "penalty",
+          "player": "Tomás Albornoz",
+          "after": [
+            19,
+            34
+          ]
+        },
+        {
+          "min": 80,
+          "team": "home",
+          "type": "try",
+          "player": "George Horne",
+          "after": [
+            24,
+            34
+          ]
+        },
+        {
+          "min": 80,
+          "team": "home",
+          "type": "conversion",
+          "player": "Finn Russell",
+          "after": [
+            26,
+            34
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "min": 43,
+          "team": "away",
+          "type": "yellow",
+          "player": "Rodrigo Martinez"
+        },
+        {
+          "min": 54,
+          "team": "home",
+          "type": "yellow",
+          "player": "Rory Sutherland"
+        }
+      ]
+    },
+    {
+      "id": 56387,
+      "round": "Final",
+      "date": "2026-11-29T16:40:00+00:00",
+      "home": {
+        "id": 387,
+        "name": "France",
+        "score": 40
+      },
+      "away": {
+        "id": 467,
+        "name": "South Africa",
+        "score": 34
+      },
+      "eventId": null,
+      "reconciled": false,
+      "scoring": [],
+      "cards": []
     }
   ],
   "aggregates": {
@@ -7384,6 +7596,11 @@
         "tries": 4
       },
       {
+        "player": "Jamie Dobie",
+        "team": "Scotland",
+        "tries": 4
+      },
+      {
         "player": "Josh Canham",
         "team": "Australia",
         "tries": 4
@@ -7425,11 +7642,6 @@
       },
       {
         "player": "Ewan Ashman",
-        "team": "Scotland",
-        "tries": 3
-      },
-      {
-        "player": "Jamie Dobie",
         "team": "Scotland",
         "tries": 3
       },
@@ -7496,6 +7708,11 @@
       {
         "player": "Peter Lakai",
         "team": "New Zealand",
+        "tries": 3
+      },
+      {
+        "player": "Rodrigo Isgró",
+        "team": "Argentina",
         "tries": 3
       },
       {
@@ -7661,11 +7878,6 @@
       {
         "player": "Robbie Henshaw",
         "team": "Ireland",
-        "tries": 2
-      },
-      {
-        "player": "Rodrigo Isgró",
-        "team": "Argentina",
         "tries": 2
       },
       {
@@ -7889,6 +8101,11 @@
         "tries": 1
       },
       {
+        "player": "George Horne",
+        "team": "Scotland",
+        "tries": 1
+      },
+      {
         "player": "Grant Williams",
         "team": "South Africa",
         "tries": 1
@@ -7941,6 +8158,11 @@
       {
         "player": "Ignacio Brex",
         "team": "Italy",
+        "tries": 1
+      },
+      {
+        "player": "Ignacio Mendy",
+        "team": "Argentina",
         "tries": 1
       },
       {
@@ -8016,6 +8238,16 @@
       {
         "player": "Josua Tuisova",
         "team": "Fiji",
+        "tries": 1
+      },
+      {
+        "player": "Juan Martín Scelzo",
+        "team": "Argentina",
+        "tries": 1
+      },
+      {
+        "player": "Julián Montoya",
+        "team": "Argentina",
         "tries": 1
       },
       {
@@ -8114,6 +8346,11 @@
         "tries": 1
       },
       {
+        "player": "Rory Darge",
+        "team": "Scotland",
+        "tries": 1
+      },
+      {
         "player": "Ryan Lonergan",
         "team": "Australia",
         "tries": 1
@@ -8194,6 +8431,11 @@
         "tries": 1
       },
       {
+        "player": "Tom Jordan",
+        "team": "Scotland",
+        "tries": 1
+      },
+      {
         "player": "Tom O’Toole",
         "team": "Ireland",
         "tries": 1
@@ -8206,6 +8448,11 @@
       {
         "player": "Tom Wright",
         "team": "Australia",
+        "tries": 1
+      },
+      {
+        "player": "Tomás Albornoz",
+        "team": "Argentina",
         "tries": 1
       },
       {
@@ -8256,6 +8503,15 @@
     ],
     "topPointsScorers": [
       {
+        "player": "Tomás Albornoz",
+        "team": "Argentina",
+        "points": 57,
+        "t": 1,
+        "c": 20,
+        "p": 4,
+        "d": 0
+      },
+      {
         "player": "Maxime Lucu",
         "team": "France",
         "points": 53,
@@ -8280,15 +8536,6 @@
         "t": 0,
         "c": 22,
         "p": 0,
-        "d": 0
-      },
-      {
-        "player": "Tomás Albornoz",
-        "team": "Argentina",
-        "points": 43,
-        "t": 0,
-        "c": 17,
-        "p": 3,
         "d": 0
       },
       {
@@ -8352,6 +8599,15 @@
         "t": 3,
         "c": 6,
         "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Finn Russell",
+        "team": "Scotland",
+        "points": 25,
+        "t": 0,
+        "c": 11,
+        "p": 1,
         "d": 0
       },
       {
@@ -8472,6 +8728,15 @@
         "d": 0
       },
       {
+        "player": "Jamie Dobie",
+        "team": "Scotland",
+        "points": 20,
+        "t": 4,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
         "player": "Josh Canham",
         "team": "Australia",
         "points": 20,
@@ -8517,21 +8782,21 @@
         "d": 0
       },
       {
-        "player": "Finn Russell",
-        "team": "Scotland",
-        "points": 19,
-        "t": 0,
-        "c": 8,
-        "p": 1,
-        "d": 0
-      },
-      {
         "player": "Henry Slade",
         "team": "England",
         "points": 17,
         "t": 2,
         "c": 2,
         "p": 1,
+        "d": 0
+      },
+      {
+        "player": "Tom Jordan",
+        "team": "Scotland",
+        "points": 17,
+        "t": 1,
+        "c": 6,
+        "p": 0,
         "d": 0
       },
       {
@@ -8599,15 +8864,6 @@
       },
       {
         "player": "Ewan Ashman",
-        "team": "Scotland",
-        "points": 15,
-        "t": 3,
-        "c": 0,
-        "p": 0,
-        "d": 0
-      },
-      {
-        "player": "Jamie Dobie",
         "team": "Scotland",
         "points": 15,
         "t": 3,
@@ -8715,6 +8971,15 @@
         "d": 0
       },
       {
+        "player": "Rodrigo Isgró",
+        "team": "Argentina",
+        "points": 15,
+        "t": 3,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
         "player": "Ronan Kelleher",
         "team": "Ireland",
         "points": 15,
@@ -8751,16 +9016,16 @@
         "d": 0
       },
       {
-        "player": "Fergus Burke",
+        "player": "George Horne",
         "team": "Scotland",
-        "points": 12,
-        "t": 0,
-        "c": 6,
+        "points": 13,
+        "t": 1,
+        "c": 4,
         "p": 0,
         "d": 0
       },
       {
-        "player": "Tom Jordan",
+        "player": "Fergus Burke",
         "team": "Scotland",
         "points": 12,
         "t": 0,
@@ -9066,15 +9331,6 @@
         "d": 0
       },
       {
-        "player": "Rodrigo Isgró",
-        "team": "Argentina",
-        "points": 10,
-        "t": 2,
-        "c": 0,
-        "p": 0,
-        "d": 0
-      },
-      {
         "player": "Rory Hutchinson",
         "team": "Scotland",
         "points": 10,
@@ -9135,15 +9391,6 @@
         "t": 0,
         "c": 3,
         "p": 1,
-        "d": 0
-      },
-      {
-        "player": "George Horne",
-        "team": "Scotland",
-        "points": 8,
-        "t": 0,
-        "c": 4,
-        "p": 0,
         "d": 0
       },
       {
@@ -9624,6 +9871,15 @@
         "d": 0
       },
       {
+        "player": "Ignacio Mendy",
+        "team": "Argentina",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
         "player": "Jack Conan",
         "team": "Ireland",
         "points": 5,
@@ -9752,6 +10008,24 @@
       {
         "player": "Josua Tuisova",
         "team": "Fiji",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Juan Martín Scelzo",
+        "team": "Argentina",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Julián Montoya",
+        "team": "Argentina",
         "points": 5,
         "t": 1,
         "c": 0,
@@ -9905,6 +10179,15 @@
       {
         "player": "Reuben Morgan-Williams",
         "team": "Wales",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Rory Darge",
+        "team": "Scotland",
         "points": 5,
         "t": 1,
         "c": 0,
@@ -10158,7 +10441,7 @@
     "discipline": [
       {
         "team": "Argentina",
-        "yellow": 10,
+        "yellow": 11,
         "red": 1
       },
       {
@@ -10207,13 +10490,13 @@
         "red": 0
       },
       {
-        "team": "Wales",
+        "team": "Scotland",
         "yellow": 3,
         "red": 0
       },
       {
-        "team": "Scotland",
-        "yellow": 2,
+        "team": "Wales",
+        "yellow": 3,
         "red": 0
       }
     ],
@@ -10225,6 +10508,14 @@
         "pens": 4,
         "drops": 0,
         "pointsFor": 293
+      },
+      {
+        "team": "Scotland",
+        "tries": 36,
+        "cons": 27,
+        "pens": 1,
+        "drops": 0,
+        "pointsFor": 237
       },
       {
         "team": "France",
@@ -10259,14 +10550,6 @@
         "pointsFor": 230
       },
       {
-        "team": "Scotland",
-        "tries": 32,
-        "cons": 24,
-        "pens": 1,
-        "drops": 0,
-        "pointsFor": 211
-      },
-      {
         "team": "Australia",
         "tries": 29,
         "cons": 20,
@@ -10284,11 +10567,11 @@
       },
       {
         "team": "Argentina",
-        "tries": 20,
-        "cons": 17,
-        "pens": 3,
+        "tries": 25,
+        "cons": 20,
+        "pens": 4,
         "drops": 0,
-        "pointsFor": 145
+        "pointsFor": 179
       },
       {
         "team": "Japan",
