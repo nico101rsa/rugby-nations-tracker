@@ -12,6 +12,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **Sport24** (news24.com) — proposed 2026-11-25 for South Africa: South Africa's shortlist was all opinion and previews; a national sports desk could add Springbok squad and injury news.
   - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
+- **Fiji Rugby Union** (fijirugby.com) — proposed 2026-11-30 for Fiji: Official source to address the persistent lack of 15s-specific news in current retrieval feeds for Fiji.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
