@@ -53,4 +53,3 @@ _All times Sydney time._
 - Thu 29 Oct 2026, 12:47 AEDT — all clear
 - Wed 28 Oct 2026, 12:18 AEDT — repeat leads: France
 - Tue 27 Oct 2026, 12:27 AEDT — all clear
-- Mon 26 Oct 2026, 11:19 AEDT — repeat leads: Ireland
