@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T08:06:22.961Z",
+ "updatedAt": "2026-11-30T09:14:48.630Z",
  "source": "sportsapipro+espn",
  "teamIds": {
   "NZL": 4227,
@@ -201,20 +201,6 @@
   "FRA": {
    "last": [
     {
-     "id": 15106003,
-     "date": "2026-02-15T15:10:00.000Z",
-     "league": "Six Nations",
-     "opponent": "Wales",
-     "opponentCode": "WAL",
-     "tracked": true,
-     "homeAway": "A",
-     "us": 54,
-     "them": 12,
-     "result": "W",
-     "tries": 8,
-     "cards": 0
-    },
-    {
      "id": 15105997,
      "date": "2026-02-22T15:10:00.000Z",
      "league": "Six Nations",
@@ -339,9 +325,7 @@
      "result": "W",
      "tries": 7,
      "cards": 0
-    }
-   ],
-   "next": [
+    },
     {
      "id": 17609742,
      "date": "2026-11-29T16:40:00.000Z",
@@ -350,11 +334,14 @@
      "opponentCode": "RSA",
      "tracked": true,
      "homeAway": "A",
-     "us": null,
-     "them": null,
-     "result": null,
-     "venue": "Allianz Stadium, London"
-    },
+     "us": 40,
+     "them": 34,
+     "result": "W",
+     "tries": null,
+     "cards": null
+    }
+   ],
+   "next": [
     {
      "id": 17537424,
      "date": "2027-02-06T16:40:00.000Z",
@@ -397,6 +384,18 @@
      "league": "Six Nations",
      "opponent": "Italy",
      "opponentCode": "ITA",
+     "tracked": true,
+     "homeAway": "A",
+     "us": null,
+     "them": null,
+     "result": null
+    },
+    {
+     "id": 17537416,
+     "date": "2027-03-13T20:10:00.000Z",
+     "league": "Six Nations",
+     "opponent": "Ireland",
+     "opponentCode": "IRE",
      "tracked": true,
      "homeAway": "A",
      "us": null,
@@ -1539,20 +1538,6 @@
   "RSA": {
    "last": [
     {
-     "id": 16098074,
-     "date": "2026-07-18T15:40:00.000Z",
-     "league": "Nations Championship, Group Stage",
-     "opponent": "Wales",
-     "opponentCode": "WAL",
-     "tracked": true,
-     "homeAway": "H",
-     "us": 43,
-     "them": 0,
-     "result": "W",
-     "tries": 7,
-     "cards": 0
-    },
-    {
      "id": 16702808,
      "date": "2026-08-08T19:00:00.000Z",
      "league": "International Friendlies",
@@ -1677,9 +1662,7 @@
      "result": "L",
      "tries": 2,
      "cards": 1
-    }
-   ],
-   "next": [
+    },
     {
      "id": 17609742,
      "date": "2026-11-29T16:40:00.000Z",
@@ -1688,11 +1671,14 @@
      "opponentCode": "FRA",
      "tracked": true,
      "homeAway": "H",
-     "us": null,
-     "them": null,
-     "result": null,
-     "venue": "Allianz Stadium, London"
-    },
+     "us": 34,
+     "them": 40,
+     "result": "L",
+     "tries": null,
+     "cards": null
+    }
+   ],
+   "next": [
     {
      "id": 16248083,
      "date": "2027-10-03T03:45:00.000Z",
@@ -1940,20 +1926,6 @@
   "ARG": {
    "last": [
     {
-     "id": 14884337,
-     "date": "2025-11-23T16:10:00.000Z",
-     "league": "International Friendlies",
-     "opponent": "England",
-     "opponentCode": "ENG",
-     "tracked": true,
-     "homeAway": "A",
-     "us": 23,
-     "them": 27,
-     "result": "L",
-     "tries": null,
-     "cards": null
-    },
-    {
      "id": 16098040,
      "date": "2026-07-04T19:10:00.000Z",
      "league": "Nations Championship, Group Stage",
@@ -2078,9 +2050,7 @@
      "result": "L",
      "tries": 2,
      "cards": 2
-    }
-   ],
-   "next": [
+    },
     {
      "id": 17610142,
      "date": "2026-11-29T13:10:00.000Z",
@@ -2089,11 +2059,14 @@
      "opponentCode": "SCO",
      "tracked": true,
      "homeAway": "A",
-     "us": null,
-     "them": null,
-     "result": null,
-     "venue": "Allianz Stadium, London"
-    },
+     "us": 34,
+     "them": 26,
+     "result": "W",
+     "tries": 5,
+     "cards": 1
+    }
+   ],
+   "next": [
     {
      "id": 16248066,
      "date": "2027-10-04T08:45:00.000Z",
@@ -2134,20 +2107,6 @@
   },
   "SCO": {
    "last": [
-    {
-     "id": 15105999,
-     "date": "2026-02-14T16:40:00.000Z",
-     "league": "Six Nations",
-     "opponent": "England",
-     "opponentCode": "ENG",
-     "tracked": true,
-     "homeAway": "H",
-     "us": 31,
-     "them": 20,
-     "result": "W",
-     "tries": 4,
-     "cards": 0
-    },
     {
      "id": 15105996,
      "date": "2026-02-21T16:40:00.000Z",
@@ -2273,9 +2232,7 @@
      "result": "W",
      "tries": 11,
      "cards": 0
-    }
-   ],
-   "next": [
+    },
     {
      "id": 17610142,
      "date": "2026-11-29T13:10:00.000Z",
@@ -2284,11 +2241,14 @@
      "opponentCode": "ARG",
      "tracked": true,
      "homeAway": "H",
-     "us": null,
-     "them": null,
-     "result": null,
-     "venue": "Allianz Stadium, London"
-    },
+     "us": 26,
+     "them": 34,
+     "result": "L",
+     "tries": 4,
+     "cards": 1
+    }
+   ],
+   "next": [
     {
      "id": 17537421,
      "date": "2027-02-06T14:10:00.000Z",
@@ -2333,6 +2293,18 @@
      "opponentCode": "IRE",
      "tracked": true,
      "homeAway": "H",
+     "us": null,
+     "them": null,
+     "result": null
+    },
+    {
+     "id": 17537425,
+     "date": "2027-03-13T16:40:00.000Z",
+     "league": "Six Nations",
+     "opponent": "England",
+     "opponentCode": "ENG",
+     "tracked": true,
+     "homeAway": "A",
      "us": null,
      "them": null,
      "result": null
