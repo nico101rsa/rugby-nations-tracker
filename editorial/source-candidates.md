@@ -1,6 +1,6 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-01._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-02._
 
 ## Ready — carried stories about the team they were proposed for
 
@@ -9,18 +9,16 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 ## Being probed
 
 - **Fiji Rugby Union** (fijirugby.com) — proposed 2026-11-30 for Fiji: Official source to address the persistent lack of 15s-specific news in current retrieval feeds for Fiji.
-  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
 - **The Sydney Morning Herald** (smh.com.au) — proposed 2026-12-01 for Australia: Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 - **Kyodo News** (english.kyodonews.net) — proposed 2026-12-01 for Japan: Provides dedicated coverage of Japanese sport including the national rugby team to supplement limited international feeds.
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+- **The Offside Line** (theoffsideline.com) — proposed 2026-12-02 for Scotland: Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.
   - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
-- **L'Équipe Rugby** (lequipe.fr) — proposed 2026-11-03 for France: France is retrieval-starved most days (3 Nov: two items in its pack); France's main sports daily covers the XV de France every day, in French.
-  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
-- **Olé Rugby** (ole.com.ar) — proposed 2026-11-03 for Argentina: Argentina's packs keep filling with other teams' stories; Olé's rugby desk covers Los Pumas daily, in Spanish.
-  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **The Japan News (Yomiuri Shimbun)** (japannews.yomiuri.co.jp) — proposed 2026-11-05 for Japan: Japan's pack held no Japan-specific men's 15s news today, only Wales stories and old background.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **All Blacks (New Zealand Rugby official news)** (allblacks.com) — proposed 2026-11-07 for New Zealand: NZ's matchday shortlist had no All Blacks selection or Test news, so the writer fell back on a Hurricanes club coaching story.

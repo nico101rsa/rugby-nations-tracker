@@ -2,92 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "L'Équipe Rugby",
-      "host": "lequipe.fr",
-      "homepage": "https://www.lequipe.fr/Rugby/",
-      "teams": [
-        "France"
-      ],
-      "why": "France is retrieval-starved most days (3 Nov: two items in its pack); France's main sports daily covers the XV de France every day, in French.",
-      "proposed": "2026-11-03",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-04",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-05",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-06",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-07",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-08",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-09",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        }
-      ],
-      "decided": "2026-11-10"
-    },
-    {
-      "outlet": "Olé Rugby",
-      "host": "ole.com.ar",
-      "homepage": "https://www.ole.com.ar/rugby",
-      "teams": [
-        "Argentina"
-      ],
-      "why": "Argentina's packs keep filling with other teams' stories; Olé's rugby desk covers Los Pumas daily, in Spanish.",
-      "proposed": "2026-11-03",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-04",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-05",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-06",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-07",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-08",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-10"
-    },
-    {
       "outlet": "The Japan News (Yomiuri Shimbun)",
       "host": "japannews.yomiuri.co.jp",
       "homepage": "https://japannews.yomiuri.co.jp/",
@@ -626,6 +540,10 @@
         {
           "date": "2026-12-01",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-02",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -643,6 +561,10 @@
       "probes": [
         {
           "date": "2026-12-01",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-02",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -662,6 +584,28 @@
         {
           "date": "2026-12-01",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-02",
+          "error": "no feed found (8 tried)"
+        }
+      ]
+    },
+    {
+      "outlet": "The Offside Line",
+      "host": "theoffsideline.com",
+      "homepage": "https://www.theoffsideline.com/",
+      "teams": [
+        "Scotland"
+      ],
+      "why": "Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.",
+      "proposed": "2026-12-02",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-02",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     }
