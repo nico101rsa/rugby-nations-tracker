@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T02:05:48.995Z",
+  "updatedAt": "2026-12-01T09:28:28.956Z",
   "source": "aggregated",
   "matches": [
     {
@@ -6850,9 +6850,141 @@
         "score": 21
       },
       "eventId": null,
-      "reconciled": false,
-      "scoring": [],
-      "cards": []
+      "reconciled": true,
+      "scoring": [
+        {
+          "min": 9,
+          "team": "home",
+          "type": "try",
+          "player": "Federico Mori",
+          "after": [
+            5,
+            0
+          ]
+        },
+        {
+          "min": 10,
+          "team": "home",
+          "type": "conversion",
+          "player": "Tommaso Allan",
+          "after": [
+            7,
+            0
+          ]
+        },
+        {
+          "min": 14,
+          "team": "home",
+          "type": "penalty",
+          "player": "Tommaso Allan",
+          "after": [
+            10,
+            0
+          ]
+        },
+        {
+          "min": 18,
+          "team": "home",
+          "type": "try",
+          "player": "Giacomo Nicotera",
+          "after": [
+            15,
+            0
+          ]
+        },
+        {
+          "min": 19,
+          "team": "home",
+          "type": "conversion",
+          "player": "Tommaso Allan",
+          "after": [
+            17,
+            0
+          ]
+        },
+        {
+          "min": 22,
+          "team": "away",
+          "type": "try",
+          "player": "Ponipate Loganimasi",
+          "after": [
+            17,
+            5
+          ]
+        },
+        {
+          "min": 23,
+          "team": "away",
+          "type": "conversion",
+          "player": "Caleb Muntz",
+          "after": [
+            17,
+            7
+          ]
+        },
+        {
+          "min": 48,
+          "team": "away",
+          "type": "try",
+          "player": "Peniasi Dakuwaqa",
+          "after": [
+            17,
+            12
+          ]
+        },
+        {
+          "min": 49,
+          "team": "away",
+          "type": "conversion",
+          "player": "Caleb Muntz",
+          "after": [
+            17,
+            14
+          ]
+        },
+        {
+          "min": 52,
+          "team": "home",
+          "type": "penalty",
+          "player": "Tommaso Allan",
+          "after": [
+            20,
+            14
+          ]
+        },
+        {
+          "min": 56,
+          "team": "away",
+          "type": "try",
+          "player": "Kitione Salawa",
+          "after": [
+            20,
+            19
+          ]
+        },
+        {
+          "min": 57,
+          "team": "away",
+          "type": "conversion",
+          "player": "Caleb Muntz",
+          "after": [
+            20,
+            21
+          ]
+        },
+        {
+          "min": 68,
+          "team": "home",
+          "type": "penalty",
+          "player": "Tommaso Allan",
+          "after": [
+            23,
+            21
+          ]
+        }
+      ],
+      "cards": [],
+      "source": "espn"
     },
     {
       "id": 56383,
@@ -7528,9 +7660,262 @@
         "score": 34
       },
       "eventId": null,
-      "reconciled": false,
-      "scoring": [],
-      "cards": []
+      "reconciled": true,
+      "scoring": [
+        {
+          "min": 21,
+          "team": "home",
+          "type": "penalty",
+          "player": "Thomas Ramos",
+          "after": [
+            3,
+            0
+          ]
+        },
+        {
+          "min": 23,
+          "team": "away",
+          "type": "penalty",
+          "player": "Sacha Feinberg-Mngomezulu",
+          "after": [
+            3,
+            3
+          ]
+        },
+        {
+          "min": 25,
+          "team": "home",
+          "type": "penalty",
+          "player": "Thomas Ramos",
+          "after": [
+            6,
+            3
+          ]
+        },
+        {
+          "min": 27,
+          "team": "home",
+          "type": "try",
+          "player": "Theo Attissogbe",
+          "after": [
+            11,
+            3
+          ]
+        },
+        {
+          "min": 28,
+          "team": "home",
+          "type": "conversion",
+          "player": "Thomas Ramos",
+          "after": [
+            13,
+            3
+          ]
+        },
+        {
+          "min": 34,
+          "team": "home",
+          "type": "try",
+          "player": "Emilien Gailleton",
+          "after": [
+            18,
+            3
+          ]
+        },
+        {
+          "min": 35,
+          "team": "home",
+          "type": "conversion",
+          "player": "Thomas Ramos",
+          "after": [
+            20,
+            3
+          ]
+        },
+        {
+          "min": 45,
+          "team": "away",
+          "type": "try",
+          "player": "Sacha Feinberg-Mngomezulu",
+          "after": [
+            20,
+            8
+          ]
+        },
+        {
+          "min": 46,
+          "team": "away",
+          "type": "conversion",
+          "player": "Sacha Feinberg-Mngomezulu",
+          "after": [
+            20,
+            10
+          ]
+        },
+        {
+          "min": 50,
+          "team": "home",
+          "type": "penalty",
+          "player": "Thomas Ramos",
+          "after": [
+            23,
+            10
+          ]
+        },
+        {
+          "min": 54,
+          "team": "away",
+          "type": "try",
+          "player": "Damian de Allende",
+          "after": [
+            23,
+            15
+          ]
+        },
+        {
+          "min": 56,
+          "team": "away",
+          "type": "conversion",
+          "player": "Sacha Feinberg-Mngomezulu",
+          "after": [
+            23,
+            17
+          ]
+        },
+        {
+          "min": 57,
+          "team": "away",
+          "type": "try",
+          "player": "Ethan Hooker",
+          "after": [
+            23,
+            22
+          ]
+        },
+        {
+          "min": 58,
+          "team": "away",
+          "type": "conversion",
+          "player": "Sacha Feinberg-Mngomezulu",
+          "after": [
+            23,
+            24
+          ]
+        },
+        {
+          "min": 61,
+          "team": "away",
+          "type": "try",
+          "player": "Eben Etzebeth",
+          "after": [
+            23,
+            29
+          ]
+        },
+        {
+          "min": 61,
+          "team": "away",
+          "type": "conversion",
+          "player": "Sacha Feinberg-Mngomezulu",
+          "after": [
+            23,
+            31
+          ]
+        },
+        {
+          "min": 70,
+          "team": "home",
+          "type": "penalty",
+          "player": "Thomas Ramos",
+          "after": [
+            26,
+            31
+          ]
+        },
+        {
+          "min": 73,
+          "team": "home",
+          "type": "try",
+          "player": "Charles Ollivon",
+          "after": [
+            31,
+            31
+          ]
+        },
+        {
+          "min": 74,
+          "team": "home",
+          "type": "conversion",
+          "player": "Thomas Ramos",
+          "after": [
+            33,
+            31
+          ]
+        },
+        {
+          "min": 80,
+          "team": "away",
+          "type": "penalty",
+          "player": "Manie Libbok",
+          "after": [
+            33,
+            34
+          ]
+        },
+        {
+          "min": 86,
+          "team": "home",
+          "type": "try",
+          "player": "Theo Attissogbe",
+          "after": [
+            38,
+            34
+          ]
+        },
+        {
+          "min": 87,
+          "team": "home",
+          "type": "conversion",
+          "player": "Thomas Ramos",
+          "after": [
+            40,
+            34
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "min": 27,
+          "team": "away",
+          "type": "red",
+          "player": "Kurt-Lee Arendse"
+        },
+        {
+          "min": 59,
+          "team": "home",
+          "type": "yellow",
+          "player": "Antoine Dupont"
+        },
+        {
+          "min": 64,
+          "team": "away",
+          "type": "yellow",
+          "player": "Ox Nche"
+        },
+        {
+          "min": 72,
+          "team": "away",
+          "type": "yellow",
+          "player": "Sacha Feinberg-Mngomezulu"
+        },
+        {
+          "min": 76,
+          "team": "home",
+          "type": "yellow",
+          "player": "Jefferson Poirot"
+        }
+      ],
+      "source": "espn"
     }
   ],
   "aggregates": {
@@ -7756,6 +8141,11 @@
         "tries": 2
       },
       {
+        "player": "Charles Ollivon",
+        "team": "France",
+        "tries": 2
+      },
+      {
         "player": "Cobus Reinach",
         "team": "South Africa",
         "tries": 2
@@ -7778,6 +8168,11 @@
       {
         "player": "Ellis Genge",
         "team": "England",
+        "tries": 2
+      },
+      {
+        "player": "Ethan Hooker",
+        "team": "South Africa",
         "tries": 2
       },
       {
@@ -7808,6 +8203,11 @@
       {
         "player": "James McNabney",
         "team": "Ireland",
+        "tries": 2
+      },
+      {
+        "player": "Kitione Salawa",
+        "team": "Fiji",
         "tries": 2
       },
       {
@@ -7891,6 +8291,11 @@
         "tries": 2
       },
       {
+        "player": "Sacha Feinberg-Mngomezulu",
+        "team": "South Africa",
+        "tries": 2
+      },
+      {
         "player": "Scott Cummings",
         "team": "Scotland",
         "tries": 2
@@ -7903,6 +8308,11 @@
       {
         "player": "Takuro Matsunaga",
         "team": "Japan",
+        "tries": 2
+      },
+      {
+        "player": "Theo Attissogbe",
+        "team": "France",
         "tries": 2
       },
       {
@@ -8006,11 +8416,6 @@
         "tries": 1
       },
       {
-        "player": "Charles Ollivon",
-        "team": "France",
-        "tries": 1
-      },
-      {
         "player": "Cheslin Kolbe",
         "team": "South Africa",
         "tries": 1
@@ -8023,6 +8428,11 @@
       {
         "player": "Cortez Ratima",
         "team": "New Zealand",
+        "tries": 1
+      },
+      {
+        "player": "Damian de Allende",
+        "team": "South Africa",
         "tries": 1
       },
       {
@@ -8046,6 +8456,11 @@
         "tries": 1
       },
       {
+        "player": "Eben Etzebeth",
+        "team": "South Africa",
+        "tries": 1
+      },
+      {
         "player": "Elrigh Louw",
         "team": "South Africa",
         "tries": 1
@@ -8053,6 +8468,11 @@
       {
         "player": "Embrose Papier",
         "team": "South Africa",
+        "tries": 1
+      },
+      {
+        "player": "Emilien Gailleton",
+        "team": "France",
         "tries": 1
       },
       {
@@ -8066,13 +8486,13 @@
         "tries": 1
       },
       {
-        "player": "Ethan Hooker",
+        "player": "Evan Roos",
         "team": "South Africa",
         "tries": 1
       },
       {
-        "player": "Evan Roos",
-        "team": "South Africa",
+        "player": "Federico Mori",
+        "team": "Italy",
         "tries": 1
       },
       {
@@ -8103,6 +8523,11 @@
       {
         "player": "George Horne",
         "team": "Scotland",
+        "tries": 1
+      },
+      {
+        "player": "Giacomo Nicotera",
+        "team": "Italy",
         "tries": 1
       },
       {
@@ -8266,11 +8691,6 @@
         "tries": 1
       },
       {
-        "player": "Kitione Salawa",
-        "team": "Fiji",
-        "tries": 1
-      },
-      {
         "player": "Leonardo Marin",
         "team": "Italy",
         "tries": 1
@@ -8336,6 +8756,16 @@
         "tries": 1
       },
       {
+        "player": "Peniasi Dakuwaqa",
+        "team": "Fiji",
+        "tries": 1
+      },
+      {
+        "player": "Ponipate Loganimasi",
+        "team": "Fiji",
+        "tries": 1
+      },
+      {
         "player": "Reuben Morgan-Williams",
         "team": "Wales",
         "tries": 1
@@ -8353,11 +8783,6 @@
       {
         "player": "Ryan Lonergan",
         "team": "Australia",
-        "tries": 1
-      },
-      {
-        "player": "Sacha Feinberg-Mngomezulu",
-        "team": "South Africa",
         "tries": 1
       },
       {
@@ -8521,6 +8946,15 @@
         "d": 0
       },
       {
+        "player": "Sacha Feinberg-Mngomezulu",
+        "team": "South Africa",
+        "points": 53,
+        "t": 2,
+        "c": 17,
+        "p": 3,
+        "d": 0
+      },
+      {
         "player": "Sam Prendergast",
         "team": "Ireland",
         "points": 53,
@@ -8548,21 +8982,21 @@
         "d": 0
       },
       {
-        "player": "Sacha Feinberg-Mngomezulu",
-        "team": "South Africa",
-        "points": 37,
-        "t": 1,
-        "c": 13,
-        "p": 2,
-        "d": 0
-      },
-      {
         "player": "Takuro Matsunaga",
         "team": "Japan",
         "points": 37,
         "t": 2,
         "c": 6,
         "p": 5,
+        "d": 0
+      },
+      {
+        "player": "Tommaso Allan",
+        "team": "Italy",
+        "points": 33,
+        "t": 0,
+        "c": 6,
+        "p": 7,
         "d": 0
       },
       {
@@ -8773,8 +9207,8 @@
         "d": 0
       },
       {
-        "player": "Tommaso Allan",
-        "team": "Italy",
+        "player": "Thomas Ramos",
+        "team": "France",
         "points": 20,
         "t": 0,
         "c": 4,
@@ -9016,6 +9450,15 @@
         "d": 0
       },
       {
+        "player": "Caleb Muntz",
+        "team": "Fiji",
+        "points": 13,
+        "t": 0,
+        "c": 5,
+        "p": 1,
+        "d": 0
+      },
+      {
         "player": "George Horne",
         "team": "Scotland",
         "points": 13,
@@ -9097,6 +9540,15 @@
         "d": 0
       },
       {
+        "player": "Charles Ollivon",
+        "team": "France",
+        "points": 10,
+        "t": 2,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
         "player": "Ciaran Frawley",
         "team": "Ireland",
         "points": 10,
@@ -9151,6 +9603,15 @@
         "d": 0
       },
       {
+        "player": "Ethan Hooker",
+        "team": "South Africa",
+        "points": 10,
+        "t": 2,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
         "player": "Fraser McReight",
         "team": "Australia",
         "points": 10,
@@ -9198,6 +9659,15 @@
       {
         "player": "James McNabney",
         "team": "Ireland",
+        "points": 10,
+        "t": 2,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Kitione Salawa",
+        "team": "Fiji",
         "points": 10,
         "t": 2,
         "c": 0,
@@ -9367,6 +9837,15 @@
         "d": 0
       },
       {
+        "player": "Theo Attissogbe",
+        "team": "France",
+        "points": 10,
+        "t": 2,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
         "player": "Tommy O'Brien",
         "team": "Ireland",
         "points": 10,
@@ -9400,15 +9879,6 @@
         "t": 1,
         "c": 1,
         "p": 0,
-        "d": 0
-      },
-      {
-        "player": "Caleb Muntz",
-        "team": "Fiji",
-        "points": 7,
-        "t": 0,
-        "c": 2,
-        "p": 1,
         "d": 0
       },
       {
@@ -9610,15 +10080,6 @@
         "d": 0
       },
       {
-        "player": "Charles Ollivon",
-        "team": "France",
-        "points": 5,
-        "t": 1,
-        "c": 0,
-        "p": 0,
-        "d": 0
-      },
-      {
         "player": "Cian Prendergast",
         "team": "Ireland",
         "points": 5,
@@ -9630,6 +10091,15 @@
       {
         "player": "Cortez Ratima",
         "team": "New Zealand",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Damian de Allende",
+        "team": "South Africa",
         "points": 5,
         "t": 1,
         "c": 0,
@@ -9664,6 +10134,15 @@
         "d": 0
       },
       {
+        "player": "Eben Etzebeth",
+        "team": "South Africa",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
         "player": "Elrigh Louw",
         "team": "South Africa",
         "points": 5,
@@ -9675,6 +10154,15 @@
       {
         "player": "Embrose Papier",
         "team": "South Africa",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Emilien Gailleton",
+        "team": "France",
         "points": 5,
         "t": 1,
         "c": 0,
@@ -9700,7 +10188,7 @@
         "d": 0
       },
       {
-        "player": "Ethan Hooker",
+        "player": "Evan Roos",
         "team": "South Africa",
         "points": 5,
         "t": 1,
@@ -9709,8 +10197,8 @@
         "d": 0
       },
       {
-        "player": "Evan Roos",
-        "team": "South Africa",
+        "player": "Federico Mori",
+        "team": "Italy",
         "points": 5,
         "t": 1,
         "c": 0,
@@ -9756,6 +10244,15 @@
       {
         "player": "Freddie Steward",
         "team": "England",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Giacomo Nicotera",
+        "team": "Italy",
         "points": 5,
         "t": 1,
         "c": 0,
@@ -10060,15 +10557,6 @@
         "d": 0
       },
       {
-        "player": "Kitione Salawa",
-        "team": "Fiji",
-        "points": 5,
-        "t": 1,
-        "c": 0,
-        "p": 0,
-        "d": 0
-      },
-      {
         "player": "Leonardo Marin",
         "team": "Italy",
         "points": 5,
@@ -10093,6 +10581,15 @@
         "t": 1,
         "c": 0,
         "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Manie Libbok",
+        "team": "South Africa",
+        "points": 5,
+        "t": 0,
+        "c": 1,
+        "p": 1,
         "d": 0
       },
       {
@@ -10169,6 +10666,24 @@
       },
       {
         "player": "Peceli Yato",
+        "team": "Fiji",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Peniasi Dakuwaqa",
+        "team": "Fiji",
+        "points": 5,
+        "t": 1,
+        "c": 0,
+        "p": 0,
+        "d": 0
+      },
+      {
+        "player": "Ponipate Loganimasi",
         "team": "Fiji",
         "points": 5,
         "t": 1,
@@ -10420,15 +10935,6 @@
         "d": 0
       },
       {
-        "player": "Manie Libbok",
-        "team": "South Africa",
-        "points": 2,
-        "t": 0,
-        "c": 1,
-        "p": 0,
-        "d": 0
-      },
-      {
         "player": "Quan Horn",
         "team": "South Africa",
         "points": 2,
@@ -10445,8 +10951,18 @@
         "red": 1
       },
       {
+        "team": "South Africa",
+        "yellow": 6,
+        "red": 2
+      },
+      {
         "team": "England",
         "yellow": 9,
+        "red": 0
+      },
+      {
+        "team": "France",
+        "yellow": 8,
         "red": 0
       },
       {
@@ -10455,22 +10971,12 @@
         "red": 1
       },
       {
-        "team": "France",
-        "yellow": 6,
-        "red": 0
-      },
-      {
         "team": "Italy",
         "yellow": 2,
         "red": 2
       },
       {
         "team": "Japan",
-        "yellow": 4,
-        "red": 1
-      },
-      {
-        "team": "South Africa",
         "yellow": 4,
         "red": 1
       },
@@ -10510,6 +11016,22 @@
         "pointsFor": 293
       },
       {
+        "team": "France",
+        "tries": 38,
+        "cons": 30,
+        "pens": 8,
+        "drops": 0,
+        "pointsFor": 276
+      },
+      {
+        "team": "South Africa",
+        "tries": 38,
+        "cons": 32,
+        "pens": 4,
+        "drops": 0,
+        "pointsFor": 266
+      },
+      {
         "team": "Scotland",
         "tries": 36,
         "cons": 27,
@@ -10518,28 +11040,12 @@
         "pointsFor": 237
       },
       {
-        "team": "France",
-        "tries": 34,
-        "cons": 26,
-        "pens": 4,
-        "drops": 0,
-        "pointsFor": 236
-      },
-      {
         "team": "Ireland",
         "tries": 34,
         "cons": 27,
         "pens": 3,
         "drops": 0,
         "pointsFor": 233
-      },
-      {
-        "team": "South Africa",
-        "tries": 34,
-        "cons": 28,
-        "pens": 2,
-        "drops": 0,
-        "pointsFor": 232
       },
       {
         "team": "New Zealand",
@@ -10574,6 +11080,14 @@
         "pointsFor": 179
       },
       {
+        "team": "Fiji",
+        "tries": 17,
+        "cons": 13,
+        "pens": 4,
+        "drops": 0,
+        "pointsFor": 123
+      },
+      {
         "team": "Japan",
         "tries": 15,
         "cons": 10,
@@ -10582,20 +11096,12 @@
         "pointsFor": 113
       },
       {
-        "team": "Fiji",
-        "tries": 14,
-        "cons": 10,
-        "pens": 4,
-        "drops": 0,
-        "pointsFor": 102
-      },
-      {
         "team": "Italy",
-        "tries": 9,
-        "cons": 6,
-        "pens": 5,
+        "tries": 11,
+        "cons": 8,
+        "pens": 8,
         "drops": 0,
-        "pointsFor": 74
+        "pointsFor": 97
       }
     ]
   }
