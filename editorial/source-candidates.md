@@ -12,6 +12,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 - **The Sydney Morning Herald** (smh.com.au) — proposed 2026-12-01 for Australia: Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.
   - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+- **Kyodo News** (english.kyodonews.net) — proposed 2026-12-01 for Japan: Provides dedicated coverage of Japanese sport including the national rugby team to supplement limited international feeds.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
