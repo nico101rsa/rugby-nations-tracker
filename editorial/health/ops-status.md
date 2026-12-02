@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: OK — every watched job is current and no editorial signal is up.**
+**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
 
 ## Paging Nico
 
@@ -18,11 +18,11 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- None — every briefing moved on.
+- Argentina — same lead story since Mon 30 Nov, first run as "Argentina secure seventh place as superior set-piece work downs Scotland" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
-- Spare capacity above the serving model.
+- Digest runs are completing on the LAST rung (gemini-3.5-flash-lite) since Thu 3 Dec — no spare left above it.
 
 **Squad coverage**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Thu 3 Dec 2026, 04:25 AEDT — repeat leads: Argentina; model ladder on its last rung
 - Tue 1 Dec 2026, 21:50 AEDT — all clear
 - Tue 1 Dec 2026, 10:24 AEDT — repeat leads: Argentina
 - Sun 29 Nov 2026, 14:01 AEDT — all clear
@@ -53,4 +54,3 @@ _All times Sydney time._
 - Sun 1 Nov 2026, 12:07 AEDT — repeat leads: Scotland
 - Sat 31 Oct 2026, 12:33 AEDT — repeat leads: Italy, Japan
 - Thu 29 Oct 2026, 12:47 AEDT — all clear
-- Wed 28 Oct 2026, 12:18 AEDT — repeat leads: France
