@@ -2,49 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "The Japan News (Yomiuri Shimbun)",
-      "host": "japannews.yomiuri.co.jp",
-      "homepage": "https://japannews.yomiuri.co.jp/",
-      "teams": [
-        "Japan"
-      ],
-      "why": "Japan's pack held no Japan-specific men's 15s news today, only Wales stories and old background.",
-      "proposed": "2026-11-05",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-05",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-06",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-07",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-08",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-11",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-11"
-    },
-    {
       "outlet": "All Blacks (New Zealand Rugby official news)",
       "host": "allblacks.com",
       "homepage": "https://www.allblacks.com",
@@ -544,6 +501,10 @@
         {
           "date": "2026-12-02",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-03",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -565,6 +526,10 @@
         },
         {
           "date": "2026-12-02",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-03",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -588,6 +553,10 @@
         {
           "date": "2026-12-02",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-03",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -605,6 +574,10 @@
       "probes": [
         {
           "date": "2026-12-02",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-03",
           "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
