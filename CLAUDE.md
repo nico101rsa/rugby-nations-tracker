@@ -384,8 +384,10 @@ union announced; always `timeTBC: true` (the app prints "TBC"); a venue only
 if a union named it. A date only Wikipedia or a fixtures-guide site gives stays
 out and goes in the file's LEFT OUT list, which is what to check when the file
 is next opened. An edit to either file republishes fixtures.json about two
-minutes after the merge (`fixtures-rebuild.yml`); team-events.json follows on
-its daily run.
+minutes after the merge (`fixtures-rebuild.yml`), and the same run lays the
+rows over the committed team-events.json (`scripts/lay-announced.mjs`, no
+vendor call). It did not at first: the Team page waited for "Team events",
+whose timer had already run that day, and still read "3 Oct" the next morning.
 
 ## Kickoff overrides
 

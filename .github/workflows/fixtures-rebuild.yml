@@ -39,6 +39,7 @@ on:
       - scripts/build-calendars.mjs
       - scripts/seed-competitions.mjs
       - scripts/seed-announced.mjs
+      - scripts/lay-announced.mjs
       - .github/workflows/fixtures-rebuild.yml
   workflow_dispatch:
 
@@ -64,7 +65,7 @@ jobs:
       # invariants (earlier only, same UTC day, an hour at most) and the
       # calendar format. A bad row stops here, before it reaches a phone.
       - name: Unit tests (kickoff overrides + calendars)
-        run: node --test scripts/kickoff-overrides.test.mjs scripts/build-calendars.test.mjs
+        run: node --test scripts/kickoff-overrides.test.mjs scripts/build-calendars.test.mjs scripts/seed-announced.test.mjs scripts/lay-announced.test.mjs
 
       # Keyless ESPN, no secrets (team-events.yml runs it bare too). Logs
       # "kickoff override applied: …" per corrected row and
@@ -72,11 +73,17 @@ jobs:
       - name: Build fixtures.json and calendar/
         run: node scripts/build-fixtures.mjs
 
+      # The same announced games into each team's `next`, from the committed
+      # team-events.json and no vendor (scripts/lay-announced.mjs): the Team
+      # page otherwise waits for "Team events", up to a day later.
+      - name: Lay announced games over team-events.json
+        run: node scripts/lay-announced.mjs
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fixtures.json calendar
+          git add fixtures.json calendar team-events.json
           git diff --cached --quiet && echo "No fixtures or calendar changes" && exit 0
           git commit -m "Fixtures rebuild $(TZ=Australia/Sydney date '+%F %H:%M %Z')"
           git push || (git pull --rebase --autostash -X theirs && git push)
