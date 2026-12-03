@@ -18,6 +18,7 @@
 // averages (tracked opponents only — `tracked` flags each entry).
 
 import { mergeNext } from "./fetch-espn-fixtures.mjs";
+import { ANNOUNCED_FIXTURES, announcedNext } from "./seed-announced.mjs";
 import { applyKickoffOverrides, keyOf, KICKOFF_OVERRIDES } from "./kickoff-overrides.mjs";
 import { applyHostOverrides } from "./host-overrides.mjs";
 
@@ -377,9 +378,13 @@ export function mirrorMissingResults(teams) {
 // read the same corrected time as fixtures.json. The dedupe runs first, on
 // vendor times; a correction never leaves its UTC day, so it can't change
 // what merged. `last` is untouched — mirrorMissingResults works on that.
-export function mergeUpcoming(teams, espn, { now = Date.now(), table = KICKOFF_OVERRIDES, log = console.log } = {}) {
+export function mergeUpcoming(teams, espn, { now = Date.now(), table = KICKOFF_OVERRIDES, announced = ANNOUNCED_FIXTURES, log = console.log } = {}) {
   for (const [code, t] of Object.entries(teams)) {
-    t.next = mergeNext(t.next, espn?.[code] ?? [], now);
+    const listed = mergeNext(t.next, espn?.[code] ?? [], now, Infinity);
+    // Announced games neither vendor lists yet (seed-announced.mjs), so the
+    // Team page's next game is not the World Cup while a union has dated a
+    // Test before it.
+    t.next = mergeNext(listed, announcedNext(code, listed, { now, table: announced }), now);
     t.next = applyKickoffOverrides(t.next, keyOf.teamNext(code), table, { log });
   }
   return teams;

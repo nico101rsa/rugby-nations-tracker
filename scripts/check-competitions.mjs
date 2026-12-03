@@ -124,7 +124,13 @@ export function checkIntegrity(registry, fixturesFile, today = iso(Date.now())) 
   const fixtureKeys = new Set(
     fixtures.filter((f) => f.comp?.kind === "competition").map((f) => f.comp.key),
   );
-  const orphaned = [...fixtureKeys].filter((k) => !registryKeys.has(k));
+  // An `announced` row (seed-announced.mjs) is a game a union has dated in a
+  // competition ESPN has not published, so the registry cannot know its key
+  // yet; it stands down the day ESPN lists that competition.
+  const vendorKeys = new Set(
+    fixtures.filter((f) => f.comp?.kind === "competition" && !f.announced).map((f) => f.comp.key),
+  );
+  const orphaned = [...vendorKeys].filter((k) => !registryKeys.has(k));
   if (orphaned.length) {
     problems.push({
       kind: "orphaned-fixtures",

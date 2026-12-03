@@ -17,6 +17,7 @@ import { fetchLeagueFixtures, loadRegistry, keepsResults } from "./fetch-league-
 import { scoredByEspn } from "./espn-scored.mjs";
 import { seededFixtures } from "./seed-competitions.mjs";
 import { tourFixtures, loadProbeResults } from "./seed-tour.mjs";
+import { standing as standingAnnounced } from "./seed-announced.mjs";
 import { venueLabel } from "./venues.mjs";
 import { applyKickoffOverrides, correctedKickoffMs, keyOf, KICKOFF_OVERRIDES } from "./kickoff-overrides.mjs";
 import { writeCalendars } from "./build-calendars.mjs";
@@ -387,6 +388,13 @@ async function main() {
   const seeded = registry ? seededFixtures(registry).filter((f) => new Date(f.date).getTime() >= now) : [];
   if (seeded.length) console.log(`seeded ${seeded.length} fixtures for competitions ESPN has not published`);
   fixtures.push(...seeded);
+  // Announced games ESPN has not listed yet, one at a time (the Rugby
+  // Championship's first rounds, the Anzac Day Bledisloe, the World Cup
+  // warm-ups): each stands down when the vendor lists that game or any game
+  // of its competition (seed-announced.mjs).
+  const announced = standingAnnounced(fixtures, { now });
+  if (announced.length) console.log(`seeded ${announced.length} announced games ESPN has not published`);
+  fixtures.push(...announced);
   // World Cup rows carry their pool letter once the registry has lettered it
   // (the tour rows appended next are never a pools competition).
   fixtures = withPools(fixtures, registry);
