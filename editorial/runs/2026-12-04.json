@@ -1,110 +1,44 @@
 {
   "date": "2026-12-04",
   "counts": {
-    "editions": 12,
-    "quiet": 3,
-    "storyline": 3,
+    "editions": 11,
+    "quiet": 2,
+    "storyline": 2,
     "dataEdition": 0,
-    "failed": 0,
-    "noLead": 2,
-    "repeatLead": 1,
-    "world": 4
+    "failed": 1,
+    "noLead": 1,
+    "repeatLead": 3,
+    "world": 3
   },
-  "failed": [],
-  "teams": [
+  "failed": [
     {
       "team": "Fiji",
-      "quiet": true,
-      "rung": "storyline",
-      "storyline": {
-        "subject": "World Rugby's governance investigation into Oceania Rugby",
-        "resolution": "until World Rugby concludes its investigation and decides whether to reinstate Oceania Rugby to its Council",
-        "recheckHits": 5
-      },
-      "dataAngle": null,
-      "heading": "Fiji questions Oceania Rugby relevance following World Rugby Council suspension",
-      "kicker": "Governance dispute",
-      "body": "World Rugby suspended Oceania Rugby from its Council in late November following governance concerns, triggering wider scrutiny over the regional governing body's administrative role. The suspension stripped Oceania Rugby of its seat on the global executive board while an internal governance review continues. Fiji has raised questions regarding the regional organisation's ongoing value to Pacific nations, as member unions seek greater direct representation and financial clarity within the international game.",
-      "source": "Islands Business",
-      "lead": null,
-      "leadLink": null,
-      "repeatLead": null,
-      "noveltyRevised": false,
-      "candidates": [
-        {
-          "title": "Fiji rugby halts daytime outdoor training due to El Ni&#241;o drought",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11ca6117084eae9d29a16245d8849b&url=https%3a%2f%2fwww.msn.com%2fen-nz%2fnews%2fnational%2ffiji-rugby-halts-daytime-outdoor-training-due-to-el-ni%25C3%25B1o-drought%2far-AA2iDBv2&c=1643731360972253155&mkt=en-us",
-          "score": 8,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Italy snap 7-match skid and survive late Fiji charge for Nations Championship rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11ca6117084eae9d29a16245d8849b&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
-          "score": 1.9,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Fiji Defeats New Zealand, Clinches Back-To-Back Gold Medals in Rugby 7s",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11ca6117084eae9d29a16245d8849b&url=https%3a%2f%2fwww.nbcolympics.com%2fnews%2ffiji-defeats-new-zealand-clinches-back-back-gold-medals-rugby-7s&c=3883552262699688430&mkt=en-us",
-          "score": 1.4,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "How Fiji’s historic Rugby World Cup victory left Australia facing the prospect of early elimination",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11ca6117084eae9d29a16245d8849b&url=https%3a%2f%2fwww.cnn.com%2f2023%2f09%2f18%2fsport%2ffiji-australia-rugby-world-cup-spt-intl&c=11727853525055730916&mkt=en-us",
-          "score": 1.3,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Jake White named Fiji head coach ahead of 2027 Rugby World Cup",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11ca6117084eae9d29a16245d8849b&url=https%3a%2f%2fwww.news24.com%2fsport%2frugby%2fjake-white-named-fiji-head-coach-ahead-of-2027-rugby-world-cup-20261013-0304&c=4724479678069994935&mkt=en-us",
-          "score": 1.2,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        }
-      ]
-    },
+      "reason": "fetch failed"
+    }
+  ],
+  "teams": [
     {
       "team": "England",
       "quiet": false,
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Will Parkin names forty-four players for England under-eighteen development camp",
-      "kicker": "Squad announcement",
-      "body": "Head coach Will Parkin has assembled a forty-four-player training squad at Bisham Abbey National Sports Centre for the season's opening development camp. The four-day meeting follows the side's tour of South Africa and features thirty-five uncapped players alongside nine returning for a second year at under-eighteen level. Parkin is supported by pathway coaches Nathan Catt and Alan Kingsley, alongside Yorkshire Academy head coach Gareth Harris. The squad will focus on core skills, decision-making and positional development ahead of the upcoming age-grade campaign.",
-      "source": null,
+      "heading": "Sir John Kirwan names England as leading contenders for 2027 World Cup",
+      "kicker": "World Cup outlook",
+      "body": "Following England’s fourth-place finish in the inaugural Nations Championship, All Blacks legend Sir John Kirwan insists Steve Borthwick’s side remain genuine contenders for the 2027 World Cup. Despite the 26-8 defeat to New Zealand in the third-place play-off, the New Zealander viewed England's record 37-12 victory over the same opposition a week earlier as proof of their quality. He named Borthwick's men alongside South Africa, New Zealand, Ireland and France as the five teams to watch ahead of next year’s tournament in Australia.",
+      "source": "Planet Rugby",
       "lead": {
-        "candidate": 2,
-        "why": "Will Parkin has named his first England U18 Men's development camp squad at Bisham Abbey."
+        "candidate": 1,
+        "why": "This is the most significant new reaction to the conclusion of the Nations Championship, providing a forward-looking verdict on England's standing among the world's elite teams."
       },
-      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cbe4c71340aeb3549bf27f906d44&url=https%3a%2f%2fwww.englandrugby.com%2ffollow%2fnews-and-media%2fengland-u18-mens-development-camp-squad-announced&c=6939193478044330670&mkt=en-us",
+      "leadLink": "https://www.planetrugby.com/news/sir-john-kirwan-record-england-loss-a-moment-in-time-as-nations-championship-sets-up-a-hell-of-a-world-cup",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Sir John Kirwan: Record England loss 'a moment in time' as Nations Championship sets up 'a hell of a World Cup'",
           "link": "https://www.planetrugby.com/news/sir-john-kirwan-record-england-loss-a-moment-in-time-as-nations-championship-sets-up-a-hell-of-a-world-cup",
-          "score": 21.8,
+          "score": 21.6,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -113,8 +47,8 @@
         },
         {
           "title": "England U18 Men's development camp squad announced",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cbe4c71340aeb3549bf27f906d44&url=https%3a%2f%2fwww.englandrugby.com%2ffollow%2fnews-and-media%2fengland-u18-mens-development-camp-squad-announced&c=6939193478044330670&mkt=en-us",
-          "score": 21.7,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d0a8ba004b35ab7a12ec6d2eabea&url=https%3a%2f%2fwww.englandrugby.com%2ffollow%2fnews-and-media%2fengland-u18-mens-development-camp-squad-announced&c=6939193478044330670&mkt=en-us",
+          "score": 21.5,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -161,22 +95,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Louis Bielle-Biarrey undergoes successful surgery after Nations Championship final injury",
-      "kicker": "Injury blow",
-      "body": "France winger Louis Bielle-Biarrey is set to be sidelined for four to five months after undergoing successful surgery on a broken fibula sustained in Sunday's Nations Championship final win over South Africa. Bielle-Biarrey suffered the right ankle injury following an illegal tackle by Kurt-Lee Arendse, ruling him out of France's upcoming Six Nations title defence. Announcing his recovery on social media, the Bordeaux-Bègles flyer confirmed the operation addressed his fibula, joint and ligament, ensuring he will miss the opening months of 2027 before returning later in the year.",
-      "source": "The42",
+      "heading": "Nick Mallett labels Manie Libbok errors as key to France's final victory",
+      "kicker": "Pundit's Verdict",
+      "body": "Former Springboks coach Nick Mallett has criticised Manie Libbok’s performance in the Nations Championship final, citing the fly-half’s mistakes as pivotal to France’s 40-34 victory. Mallett noted that Libbok was intercepted twice, including a suicidal pass that gifted Théo Attissogbe the opening try. Further errors allowed Kalvin Gourgues to score the decisive try while France played with 14 men. Mallett also highlighted a kick charged down by Antoine Dupont in a performance he described as Libbok’s worst match for the Springboks.",
+      "source": "Rugbyrama",
       "lead": {
-        "candidate": 1,
-        "why": "Louis Bielle-Biarrey undergoes successful surgery on the fibula fracture that rules him out of the Six Nations."
+        "candidate": 3,
+        "why": "It provides a fresh tactical breakdown of France's championship victory by highlighting specific opponent errors and key French contributions from Attissogbe, Gourgues and Dupont."
       },
-      "leadLink": "https://www.the42.ie/bielle-barrey-injury-7246472-Dec2026/",
+      "leadLink": "https://www.rugbyrama.fr/2026/12/02/france-afrique-du-sud-son-pire-match-sous-le-maillot-des-springboks-lancien-selectionneur-sud-africain-nick-mallett-pas-tendre-avec-la-performance-de-13682152.php",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "France's Bielle-Biarrey set to be sidelined for 'four to five months'",
           "link": "https://www.the42.ie/bielle-barrey-injury-7246472-Dec2026/",
-          "score": 48.6,
+          "score": 48.4,
           "corroboration": 1,
           "outlets": [
             "the42"
@@ -186,7 +120,7 @@
         {
           "title": "XV de France - Top 14. \"Un nouveau péroné, une articulation neuve et un ligament de retour à sa place\" : Louis Bielle-Biarrey a été opéré avec succès",
           "link": "https://www.rugbyrama.fr/2026/12/03/xv-de-france-top-14-un-nouveau-perone-une-articulation-neuve-et-un-ligament-de-retour-a-sa-place-louis-bielle-biarrey-a-ete-opere-avec-succes-13684166.php",
-          "score": 47.6,
+          "score": 47.4,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -196,7 +130,7 @@
         {
           "title": "France - Afrique du Sud - \"Son pire match sous le maillot des Springboks\" : l&#039;ancien sélectionneur sud-africain Nick Mallett pas tendre avec la performance de Manie Libbok face aux Bleus",
           "link": "https://www.rugbyrama.fr/2026/12/02/france-afrique-du-sud-son-pire-match-sous-le-maillot-des-springboks-lancien-selectionneur-sud-africain-nick-mallett-pas-tendre-avec-la-performance-de-13682152.php",
-          "score": 17.4,
+          "score": 17.2,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -205,7 +139,7 @@
         },
         {
           "title": "World Rugby delivers verdict on Kurt-Lee Arendse after France controversy",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11ccaceaeb4b1689a205a3d0a703e4&url=https%3a%2f%2fwww.msn.com%2fen-za%2fsports%2frugby%2fworld-rugby-delivers-verdict-on-kurt-lee-arendse-after-france-controversy%2far-AA2iMpc3&c=594666508571612894&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d16b48ed47479758ef3b57d9565b&url=https%3a%2f%2fwww.msn.com%2fen-za%2fsports%2frugby%2fworld-rugby-delivers-verdict-on-kurt-lee-arendse-after-france-controversy%2far-AA2iMpc3&c=594666508571612894&mkt=en-us",
           "score": 16.5,
           "corroboration": 1,
           "outlets": [
@@ -216,7 +150,7 @@
         {
           "title": "Victor Matfield '100 per cent behind Rassie' but Springboks missed their motivator in France defeat",
           "link": "https://www.planetrugby.com/news/victor-matfield-100-per-cent-behind-rassie-but-springboks-missed-their-motivator-in-france-defeat",
-          "score": 16.3,
+          "score": 16.2,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -231,26 +165,37 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Neil Treacy and panel analyse Ireland's Nations Championship progress and improvements",
-      "kicker": "Tournament review",
-      "body": "Following the conclusion of the inaugural Nations Championship finals weekend, the RTÉ Rugby podcast panel has reviewed Andy Farrell's side and their campaign. Neil Treacy was joined by Hugh Hogan and Johne Murphy to break down Ireland's defensive efforts and clinical attacking displays during November, highlighting Sam Prendergast and James McNabney among the standout performers as the team looks ahead to areas for development in 2027.",
-      "source": "RTÉ Sport Rugby",
+      "heading": "Jamie Osborne ruled out of Six Nations start with shoulder injury",
+      "kicker": "Injury blow",
+      "body": "Leinster's Jamie Osborne will miss the start of Ireland's 2027 Six Nations campaign after being ruled out for 12 weeks with a shoulder injury. The 25-year-old utility back sustained the damage just three minutes into the Nations Championship victory over Fiji in November. He is now expected to sit out the opening fixture against England. Meanwhile, Jordan Larmour faces four weeks out with a knee injury, though centre Garry Ringrose has stepped up his integration into Leinster training following a hamstring issue.",
+      "source": "BBC Rugby Union",
       "lead": {
-        "candidate": 1,
-        "why": "Nations Championship finals weekend recap and Ireland's 2026 trajectory dominate the press."
+        "candidate": 2,
+        "why": "It reports a confirmed long-term injury to a versatile international back ahead of the next major championship."
       },
-      "leadLink": "https://www.rte.ie/sport/rugby/2026/1202/1601425-nations-championship-delivers-and-ireland-on-the-up/",
+      "leadLink": "https://www.bbc.co.uk/sport/rugby-union/articles/cw8083xypdr3o?at_medium=RSS&at_campaign=rss",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Nations Championship delivers, and Ireland on the up",
           "link": "https://www.rte.ie/sport/rugby/2026/1202/1601425-nations-championship-delivers-and-ireland-on-the-up/",
-          "score": 77.6,
+          "score": 77.5,
           "corroboration": 4,
           "outlets": [
             "rugbyworld",
             "rte",
+            "bbc",
+            "search"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Ireland's Osborne a doubt for Six Nations start",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cw8083xypdr3o?at_medium=RSS&at_campaign=rss",
+          "score": 51.9,
+          "corroboration": 2,
+          "outlets": [
             "bbc",
             "search"
           ],
@@ -269,7 +214,7 @@
         {
           "title": "Ireland international Bryn Ward signs new Ulster deal until 2029",
           "link": "https://www.the42.ie/bryn-ward-ulster-contract-7245396-Dec2026/",
-          "score": 17.1,
+          "score": 17,
           "corroboration": 1,
           "outlets": [
             "the42"
@@ -285,16 +230,6 @@
             "rte"
           ],
           "fresh": false
-        },
-        {
-          "title": "The Ireland Rugby Social Podcast",
-          "link": "https://www.bbc.co.uk/sounds/play/p0pr0rx3?at_medium=RSS&at_campaign=rss",
-          "score": 13.5,
-          "corroboration": 1,
-          "outlets": [
-            "bbc"
-          ],
-          "fresh": false
         }
       ]
     },
@@ -304,17 +239,21 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Andrea Duodo assesses Italy campaign following inaugural Nations Championship conclusion",
-      "kicker": "Presidential view",
-      "body": "Following the conclusion of the inaugural Nations Championship, Italian Rugby Federation president Andrea Duodo highlighted the tournament's value in expanding the squad's international experience amidst significant injuries. Italy finished 11th in the competition following their victory against Fiji at Twickenham, contributing to the Northern Hemisphere winning the Hemisphere Shield. Duodo noted that the autumn block generated positive attendance figures exceeding 86% capacity across matches in Turin, Genoa, and Udine, providing important momentum ahead of the 2027 Six Nations.",
+      "heading": "Hand fracture sidelines Italy captain Michele Lamaro following Nations Championship conclusion",
+      "kicker": "Injury blow",
+      "body": "Italy captain Michele Lamaro is facing a spell on the sidelines after sustaining a hand fracture during the Nations Championship. The injury comes as a blow following a campaign that saw the Azzurri secure 11th place with a 23-21 victory over Fiji at Twickenham. Despite the skipper's absence, back-rowers Lorenzo Cannone and Manuel Zuliani return to the domestic circuit as the national squad’s most consistent performers from the tournament. Benetton also welcome back Sebastian Negri and Alessandro Izekor following their recent international involvement.",
       "source": "OnRugby",
       "lead": {
-        "candidate": 4,
-        "why": "President Andrea Duodo assesses the conclusion of the inaugural Nations Championship and looks ahead to the 2027 Six Nations."
+        "candidate": 3,
+        "why": "It prioritises specific injury news concerning the national captain and identifies standout player performances, providing a distinct update from previous general club return stories."
       },
-      "leadLink": "https://www.onrugby.it/2026/11/30/italia-le-parole-del-presidente-andrea-duodo-al-termine-del-primo-nations-championship-della-storia/",
-      "repeatLead": null,
-      "noveltyRevised": false,
+      "leadLink": "https://www.onrugby.it/2026/11/30/tra-esperienza-e-infortuni-come-tornano-gli-azzurri-al-benetton-e-alle-zebre-dopo-il-nations-championship/",
+      "repeatLead": {
+        "date": "2026-12-02",
+        "heading": "Benetton and Zebre prepare for URC return following Nations Championship campaign",
+        "reason": "same source article"
+      },
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "Watch Italy v Fiji: Free streams, broadcasters, line-ups for Nations Championship 11th-place playoff",
@@ -330,7 +269,7 @@
         {
           "title": "OnRugby Podcast: il bilancio del Nations Championship dell'Italia e delle altre nazionali",
           "link": "https://www.onrugby.it/2026/12/02/onrugby-podcast-il-bilancio-del-nations-championship-dellitalia-e-delle-altre-nazionali/",
-          "score": 28.9,
+          "score": 28.8,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -375,22 +314,28 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "David Nucifora commits to leading Scottish Rugby until 2027 World Cup",
-      "kicker": "Contract extension",
-      "body": "David Nucifora has extended his contract as Scotland's director of high performance through to the 2027 World Cup. The former Irish chief initially agreed a two-year deal starting in November 2024. Scottish Rugby interim CEO David White praised the news as providing continuity and stability by securing one of the world's most experienced high-performance leaders. Nucifora stated he wants to continue the significant momentum developed to build a world-class high-performance programme.",
-      "source": "The42",
+      "heading": "Duhan van der Merwe returns to Edinburgh action as hybrid player",
+      "kicker": "Selection news",
+      "body": "Scotland winger Duhan van der Merwe has made his first appearance of the season for Edinburgh, marking a key milestone for the hybrid-contracted player. Following his recent international commitments, the back returned to club duty to gain match fitness. His involvement comes as the national setup looks to maintain player conditioning and form ahead of future windows. With the recent conclusion of the Nations Championship, the focus now shifts to domestic performance for those integrated into the national team structure.",
+      "source": null,
       "lead": {
-        "candidate": 3,
-        "why": "David Nucifora's contract extension is the freshest unique story in the pack."
+        "candidate": 1,
+        "why": "It reports on the first seasonal appearance of a key hybrid player returning to Edinburgh."
       },
-      "leadLink": "https://www.the42.ie/david-nucifora-rugby-scotland-7245735-Dec2026/",
-      "repeatLead": {
-        "date": "2026-12-03",
-        "heading": "David Nucifora commits to leading Scotland until 2027 World Cup",
-        "reason": "heading overlap 0.80"
-      },
-      "noveltyRevised": true,
+      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d43df5d243bba1b9878eee76d1d9&url=https%3a%2f%2fwww.scotsman.com%2fsport%2frugby-union%2fduhan-van-der-merwe-re-energised-for-edinburgh-return-as-scotland-hybrid-player-has-first-outing-of-season-9435279&c=9995467996940745595&mkt=en-us",
+      "repeatLead": null,
+      "noveltyRevised": false,
       "candidates": [
+        {
+          "title": "Duhan van der Merwe re-energised for Edinburgh return as Scotland hybrid player has first outing of season",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d43df5d243bba1b9878eee76d1d9&url=https%3a%2f%2fwww.scotsman.com%2fsport%2frugby-union%2fduhan-van-der-merwe-re-energised-for-edinburgh-return-as-scotland-hybrid-player-has-first-outing-of-season-9435279&c=9995467996940745595&mkt=en-us",
+          "score": 17.1,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": true
+        },
         {
           "title": "Nations Championship 2026 – Scotland vs Argentina – ARN Guide",
           "link": "https://www.americasrugbynews.com/2026/11/27/nations-championship-2026-scotland-vs-argentina-arn-guide/",
@@ -405,7 +350,7 @@
         {
           "title": "Nations Championship: l'Argentina batte la Scozia e si prende il 7° posto. Gli highlights del match",
           "link": "https://www.onrugby.it/2026/11/30/nations-championship-largentina-batte-la-scozia-e-si-prende-il-7-posto-gli-highlights-del-match/",
-          "score": 17.1,
+          "score": 17,
           "corroboration": 2,
           "outlets": [
             "onrugby",
@@ -416,7 +361,7 @@
         {
           "title": "David Nucifora extends stay with Scottish Rugby",
           "link": "https://www.the42.ie/david-nucifora-rugby-scotland-7245735-Dec2026/",
-          "score": 16.2,
+          "score": 16.1,
           "corroboration": 1,
           "outlets": [
             "the42"
@@ -432,16 +377,6 @@
             "bbc"
           ],
           "fresh": false
-        },
-        {
-          "title": "Scotland vs Argentina rugby: Kick-off time, TV channel, live stream, team news, lineups, h2h results, odds today",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11ccfa9b454a48a0327901a75d219e&url=https%3a%2f%2fwww.standard.co.uk%2fsport%2frugby%2fscotland-vs-argentina-kick-off-time-lineups-team-news-tv-channel-live-stream-today-b1306604.html&c=4387588341657273338&mkt=en-us",
-          "score": 3.1,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
         }
       ]
     },
@@ -451,22 +386,36 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Josh McNally takes over as the new Welsh Rugby Players Association chairman",
-      "kicker": "Player leadership",
-      "body": "Cardiff lock Josh McNally has replaced Scarlets flanker Josh Macleod as the chairman of the Welsh Rugby Players Association. The 36-year-old Englishman wants the organisation to adopt a proactive approach amid ongoing uncertainty surrounding professional team cuts and upcoming January summit talks. McNally, who combines his Cardiff duties with serving as a Royal Air Force sergeant, stated that players need to work out what they want so they can challenge the Union when decisions are made.",
+      "heading": "Josh McNally prioritises proactive player voice as new WRPA chairman",
+      "kicker": "Governance change",
+      "body": "Newly appointed Welsh Rugby Players Association chairman Josh McNally has pledged to lead a more proactive approach regarding the future of the professional game. The 36-year-old Cardiff lock, who replaced Josh Macleod, aims to ensure players are involved in upcoming discussions surrounding potential restructuring and competition changes. McNally stressed the need for the collective to define its own direction before the Union’s January summit, noting, “We’ve got to work out what we want as players so we can challenge the Union.”",
       "source": "BBC Rugby Union",
       "lead": {
-        "candidate": 2,
-        "why": "Josh McNally taking over as WRPA chairman is a major governance story for Welsh rugby."
+        "candidate": 3,
+        "why": "The appointment of a new WRPA chair is a significant recent administrative development for Welsh professional players."
       },
       "leadLink": "https://www.bbc.co.uk/sport/rugby-union/articles/cxj05e0r2rzlo?at_medium=RSS&at_campaign=rss",
-      "repeatLead": null,
+      "repeatLead": {
+        "date": "2026-12-04",
+        "heading": "Josh McNally takes over as the new Welsh Rugby Players Association chairman",
+        "reason": "same source article"
+      },
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "New coach joins Steve Tandy's Wales team as announcement made",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd2807694b138b6f2ce4a0a09b28&url=https%3a%2f%2fwww.msn.com%2fen-gb%2fnews%2fother%2fnew-coach-joins-steve-tandys-wales-team-as-announcement-made%2far-AA2iNkB3&c=11900030760973067252&mkt=en-us",
-          "score": 23.3,
+          "title": "New Wales star backed to shine by coach as telling moment highlighted",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d4de8f984f9aaf8147829c89cdb1&url=https%3a%2f%2fwww.msn.com%2fen-gb%2fnews%2fother%2fnew-wales-star-backed-to-shine-by-coach-as-telling-moment-highlighted%2far-AA2iMSbi&c=3902682095786319955&mkt=en-us",
+          "score": 21.3,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": true
+        },
+        {
+          "title": "Faletau launches Six Nations bid and Rees-Zammit returns after Wales withdrawal",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d4de8f984f9aaf8147829c89cdb1&url=https%3a%2f%2fwww.msn.com%2fen-gb%2fnews%2fother%2ffaletau-launches-six-nations-bid-and-rees-zammit-returns-after-wales-withdrawal%2far-AA2iNnG3&c=605366732255630723&mkt=en-us",
+          "score": 18.9,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -476,7 +425,7 @@
         {
           "title": "The English lock who now chairs Wales' players body",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cxj05e0r2rzlo?at_medium=RSS&at_campaign=rss",
-          "score": 19,
+          "score": 18.8,
           "corroboration": 1,
           "outlets": [
             "bbc"
@@ -484,18 +433,8 @@
           "fresh": true
         },
         {
-          "title": "Faletau launches Six Nations bid and Rees-Zammit returns after Wales withdrawal",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd2807694b138b6f2ce4a0a09b28&url=https%3a%2f%2fwww.msn.com%2fen-gb%2fnews%2fother%2ffaletau-launches-six-nations-bid-and-rees-zammit-returns-after-wales-withdrawal%2far-AA2iNnG3&c=605366732255630723&mkt=en-us",
-          "score": 19,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": true
-        },
-        {
           "title": "Dragons debut for Peita after seeing Wales history",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd2807694b138b6f2ce4a0a09b28&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fdragons-debut-for-peita-after-seeing-wales-history%2far-AA2iMFs7&c=8760254032608692736&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d4de8f984f9aaf8147829c89cdb1&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fdragons-debut-for-peita-after-seeing-wales-history%2far-AA2iMFs7&c=8760254032608692736&mkt=en-us",
           "score": 17.4,
           "corroboration": 1,
           "outlets": [
@@ -522,14 +461,14 @@
       "quiet": true,
       "rung": "storyline",
       "storyline": {
-        "subject": "Matthieu Jalibert's return from injury to the France squad for the Argentina match",
-        "resolution": "until Fabien Galthié confirms Matthieu Jalibert's inclusion in France's matchday squad",
-        "recheckHits": 5
+        "subject": "Mateo Carreras's shoulder injury and potential surgery",
+        "resolution": "until Mateo Carreras recovers from his shoulder injury and returns to play",
+        "recheckHits": 0
       },
       "dataAngle": null,
-      "heading": "Matthieu Jalibert returns from thigh tear to bolster France for Argentina",
-      "kicker": "Squad boost",
-      "body": "Flyhalf Matthieu Jalibert has recovered from a thigh tear to give injury-hit France a timely boost ahead of their test against Argentina. Jalibert is among four changes made by Fabien Galthié following their victory over the Springboks, providing the playmaker with a return after missing matches earlier in the autumn campaign.",
+      "heading": "Mateo Carreras remains sidelined while facing potential shoulder surgery",
+      "kicker": "Injury update",
+      "body": "Mateo Carreras is currently unavailable for selection as he continues to manage a shoulder injury sustained during Argentina’s victory over Italy in Genoa. The winger was subsequently ruled out of the season finale against Scotland. While reports indicate that he may require surgery, there have been no further updates regarding his recovery timeline or a return to the field. He remains out of action for his club side, Bayonne, for several weeks.",
       "source": "Rugbyrama",
       "lead": null,
       "leadLink": null,
@@ -537,22 +476,22 @@
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "Championnat des Nations - \"Le coup de griffe des Pumas\" : l&#039;Argentine s&#039;est reprise face à l&#039;Écosse",
-          "link": "https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-le-coup-de-griffe-des-pumas-largentine-sest-reprise-face-a-lecosse-13677339.php",
-          "score": 10.8,
-          "corroboration": 1,
-          "outlets": [
-            "rugbyrama"
-          ],
-          "fresh": false
-        },
-        {
           "title": "Los Pumas 7's Claim Silver in Dubai",
           "link": "https://www.americasrugbynews.com/2026/11/29/los-pumas-7s-claim-silver-in-dubai/",
           "score": 10.7,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Championnat des Nations - \"Le coup de griffe des Pumas\" : l&#039;Argentine s&#039;est reprise face à l&#039;Écosse",
+          "link": "https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-le-coup-de-griffe-des-pumas-largentine-sest-reprise-face-a-lecosse-13677339.php",
+          "score": 10.7,
+          "corroboration": 1,
+          "outlets": [
+            "rugbyrama"
           ],
           "fresh": false
         },
@@ -577,8 +516,8 @@
           "fresh": false
         },
         {
-          "title": "Argentina vs England LIVE: Rugby result and latest updates after Nations Championship chaos",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd3d0e794c35bc31acc690d05d88&url=https%3a%2f%2fwww.standard.co.uk%2fsport%2frugby%2fargentina-vs-england-live-stream-score-updates-result-nations-championship-b1290474.html&c=6504489245672197717&mkt=en-us",
+          "title": "Argentina Rugby",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d5a4e32b4910a29b3a934a2c2943&url=https%3a%2f%2fbleacherreport.com%2fargentina-rugby&c=12479569030695814746&mkt=en-us",
           "score": 1.2,
           "corroboration": 1,
           "outlets": [
@@ -593,27 +532,27 @@
       "quiet": true,
       "rung": "storyline",
       "storyline": {
-        "subject": "Castres Olympique's management future regarding Xavier Sadourny",
-        "resolution": "until the club confirms whether he will remain as manager",
+        "subject": "Steve Tandy's squad rotation and selection choices for Wales against Australia following their victory over New Zealand",
+        "resolution": "until the Wales matchday squad for the Test against the Wallabies is confirmed",
         "recheckHits": 2
       },
       "dataAngle": null,
-      "heading": "Fraser McReight and Wallabies visit Gallipoli ahead of Bledisloe clash",
+      "heading": "Fraser McReight reflects on Wallabies' recent Gallipoli tour before historic Test",
       "kicker": "ANZAC Test",
-      "body": "Wallabies flanker Fraser McReight, head coach Les Kiss, Josh Canham and Josh Nasser visited Anzac Cove and peninsula gravesites on Wednesday. The squad stopped at the site on their return from Europe ahead of April's historic ANZAC Day Bledisloe Cup Test in Brisbane. McReight described the experience as eerie and noted that standing at the gravesites at dawn added profound significance to the upcoming fixture. The match will mark the first time a Bledisloe Cup Test is played on ANZAC Day, with the squad also hosting a coaching clinic in Çanakkale.",
-      "source": "Rugbyrama",
+      "body": "Following their final Nations Championship fixture, Wallabies head coach Les Kiss, flanker Fraser McReight, and teammates Josh Canham and Josh Nasser visited the Gallipoli peninsula during their return journey from Europe. The group toured Anzac Cove and regional gravesites to honour those who served during the First World War. McReight described the experience as a sombre opportunity to better understand the history ahead of the first-ever Bledisloe Cup match to be held on ANZAC Day in Brisbane next year.",
+      "source": "WalesOnline",
       "lead": {
         "candidate": 1,
-        "why": "Wallabies visit Gallipoli ahead of the historic ANZAC Test."
+        "why": "The story provides context on the Wallabies' recent commemorative visit to Gallipoli following their conclusion of the Nations Championship."
       },
-      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd76a65640989012d56f8a997aa8&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
+      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d608a1684f10b500cc000f7ba60d&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Wallabies soak up Gallipoli experience ahead of ANZAC Test",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd76a65640989012d56f8a997aa8&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
-          "score": 16.6,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d608a1684f10b500cc000f7ba60d&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
+          "score": 16.4,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -622,8 +561,8 @@
         },
         {
           "title": "Rhani Hagan in line for Australia Sevens debut in Cape Town",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd76a65640989012d56f8a997aa8&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2frhani-hagan-in-line-for-australia-sevens-debut-in-cape-town-2026122&c=16808753101465384664&mkt=en-us",
-          "score": 12.9,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d608a1684f10b500cc000f7ba60d&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2frhani-hagan-in-line-for-australia-sevens-debut-in-cape-town-2026122&c=16808753101465384664&mkt=en-us",
+          "score": 12.8,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -632,8 +571,8 @@
         },
         {
           "title": "How Rugby Australia is developing the next generation of First Nations talent",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd76a65640989012d56f8a997aa8&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fhow-rugby-australia-is-growing-the-next-generation-of-first-nations-talent-2026122&c=6242313882523292810&mkt=en-us",
-          "score": 9.5,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d608a1684f10b500cc000f7ba60d&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fhow-rugby-australia-is-growing-the-next-generation-of-first-nations-talent-2026122&c=6242313882523292810&mkt=en-us",
+          "score": 9.3,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -642,7 +581,7 @@
         },
         {
           "title": "Clinical Ireland down Wallabies at Twickenham to end 2026 season",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd76a65640989012d56f8a997aa8&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fclinical-ireland-claim-nations-championship-clash-over-wallabies-20261127&c=8904815841246577654&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d608a1684f10b500cc000f7ba60d&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fclinical-ireland-claim-nations-championship-clash-over-wallabies-20261127&c=8904815841246577654&mkt=en-us",
           "score": 1.6,
           "corroboration": 1,
           "outlets": [
@@ -668,22 +607,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Japan Rugby League One returns to FloRugby for upcoming season",
-      "kicker": "Broadcast news",
-      "body": "Japan Rugby League One has secured a broadcast agreement for the 2026-27 season with FloRugby. The platform will carry coverage of the competition as domestic teams prepare for the upcoming campaign. Further broadcast details and schedule specifics for the domestic tournament are expected to be announced by competition organisers ahead of the opening round.",
+      "heading": "Timothy Lafaele faces eligibility uncertainty as Japan Rugby League One begins",
+      "kicker": "League One return",
+      "body": "As the Japan Rugby League One season opens this month, new domestic regulations have cast doubt over the futures of several Japan-capped players born abroad. Timothy Lafaele, who has represented Japan 28 times, is among those now classed as foreigners under updated rules prioritising Japan-born players for selection. Lawyer Seiji Makino, representing 24 players in a legal challenge, stated that these athletes built their lives and careers under one set of rules and are now having the ground moved from under their feet.",
       "source": null,
       "lead": {
         "candidate": 1,
-        "why": "Fresh broadcast announcement regarding the return of Japan Rugby League One."
+        "why": "The league season opening is a fresh, significant development impacting the domestic game and player eligibility for Japan-based athletes."
       },
-      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd8e6d1346469ad1b4e48481a428&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fjapan-rugby-league-one-returns-to-florugby-for-the-2026-27-season%2far-AA2iNWsr&c=13655141459988802209&mkt=en-us",
+      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d65c1b7e4d0488881be8e3897ef8&url=https%3a%2f%2fwww.florugby.com%2farticles%2f16499904-how-japan-rugby-league-one-season-works-2026-27&c=10322475306322959773&mkt=en-us",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "Japan Rugby League One returns to FloRugby for the 2026-27 season",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd8e6d1346469ad1b4e48481a428&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fjapan-rugby-league-one-returns-to-florugby-for-the-2026-27-season%2far-AA2iNWsr&c=13655141459988802209&mkt=en-us",
-          "score": 23.8,
+          "title": "How The Japan Rugby League One Season Works In 2026-27",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d65c1b7e4d0488881be8e3897ef8&url=https%3a%2f%2fwww.florugby.com%2farticles%2f16499904-how-japan-rugby-league-one-season-works-2026-27&c=10322475306322959773&mkt=en-us",
+          "score": 25.9,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -691,19 +630,9 @@
           "fresh": true
         },
         {
-          "title": "Japan defeats USA to win wheelchair rugby gold at Paris Paralympics",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd8e6d1346469ad1b4e48481a428&url=https%3a%2f%2fwww.cnn.com%2f2024%2f09%2f02%2fsport%2fjapan-usa-wheelchair-rugby-paralympics-spt-intl&c=14674281707121665828&mkt=en-us",
-          "score": 1.3,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Japan to play Ireland in Australia as part of rugby's Nations Championship in July",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd8e6d1346469ad1b4e48481a428&url=https%3a%2f%2fwww.washingtonpost.com%2fsports%2f2026%2f04%2f22%2fjapan-ireland-rugby-australia-nations-championship%2fc4e95c66-3eb7-11f1-bb46-ed564688d953_story.html&c=8605130278030447483&mkt=en-us",
-          "score": 1.3,
+          "title": "RUGBY/ New rules leave former Japan rugby star Timothy Lafaele in limbo",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d65c1b7e4d0488881be8e3897ef8&url=https%3a%2f%2fwww.asahi.com%2fajw%2farticles%2f16770172&c=17550756643772749719&mkt=en-us",
+          "score": 1.2,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -721,14 +650,27 @@
           "fresh": false
         },
         {
-          "title": "[Rugby] Japan National Team Suffers Crushing Defeat to Scotland: A Disgraceful Record of Conceding 60 Points in Two Consecutive Matches Following the England Game",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11cd8e6d1346469ad1b4e48481a428&url=https%3a%2f%2fnote.com%2fganbarail_9%2fn%2fn8b1fedaf5f0f%3fhl%3den&c=11631346393826186946&mkt=en-us",
-          "score": 1.1,
+          "title": "Scotland rugby demolishes Japan 67-5 as Darcy Graham, Liam McConnell score hat tricks",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b11d65c1b7e4d0488881be8e3897ef8&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fscotland-vs-japan-rugby-live-updates-nations-championship-round-6-action%2far-AA2hVtU6&c=1581193501661052995&mkt=en-us",
+          "score": 0.7,
           "corroboration": 1,
           "outlets": [
             "search"
           ],
           "fresh": false
+        },
+        {
+          "title": "How to watch Wales v Japan: Free streams, TV channels, preview, line-ups for Nations Championship 9th place showdown",
+          "link": "https://www.rugbyworld.com/countries/rest-of-the-world/watch-wales-japan-nations-championship-finals-weekend-2026-free-187029",
+          "score": 23.7,
+          "corroboration": 3,
+          "outlets": [
+            "rugbyworld",
+            "rte",
+            "search"
+          ],
+          "fresh": false,
+          "otherTeam": "Wales"
         }
       ]
     },
@@ -738,22 +680,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Jordie Barrett becomes seventh All Black to win top global award",
-      "kicker": "Player of the Year",
-      "body": "New Zealand centre Jordie Barrett has won the 2026 World Rugby Player of the Year award, pipping fellow nominees Ox Nche, Malcolm Marx and Louis Bielle-Biarrey. Barrett captained the All Blacks for the first time last Saturday at Twickenham as they defeated England in the Nations Championship third-place play-off. He and older brother Beauden Barrett are also the first set of brothers to both win the accolade, with Beauden having earned the nod in 2016 and 2017.",
-      "source": "The42",
+      "heading": "Justin Marshall credits smart tactics for All Blacks’ victory over England",
+      "kicker": "Tactical analysis",
+      "body": "Former scrum-half Justin Marshall believes the All Blacks’ tactical maturity drove their 26-8 win over England in the Nations Championship third-place play-off. Marshall noted that New Zealand corrected errors from their previous defeat by better managing the wet conditions and physical exchanges. While the side finished fifth overall in the competition, Marshall observed that they dictated play by being more measured in their attacking zones, effectively forcing England into errors and neutralising their momentum to end the Test season on a high.",
+      "source": "Planet Rugby",
       "lead": {
-        "candidate": 1,
-        "why": "Jordie Barrett winning World Rugby Player of the Year is the top fresh New Zealand awards story."
+        "candidate": 2,
+        "why": "The analysis of the tactical turnaround against England provides fresh insight into the team's performance."
       },
-      "leadLink": "https://www.the42.ie/jordie-barrett-world-rugby-player-7242920-Nov2026/",
+      "leadLink": "https://www.planetrugby.com/news/justin-marshall-claims-england-got-spooked-as-all-blacks-great-explains-stunning-nations-championship-turnaround",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "New Zealand's Jordie Barrett wins World Rugby Player of the Year",
           "link": "https://www.the42.ie/jordie-barrett-world-rugby-player-7242920-Nov2026/",
-          "score": 71.7,
+          "score": 71.6,
           "corroboration": 3,
           "outlets": [
             "planetrugby",
@@ -763,9 +705,20 @@
           "fresh": false
         },
         {
+          "title": "Justin Marshall claims England 'got spooked' as All Blacks great explains stunning Nations Championship turnaround",
+          "link": "https://www.planetrugby.com/news/justin-marshall-claims-england-got-spooked-as-all-blacks-great-explains-stunning-nations-championship-turnaround",
+          "score": 45.3,
+          "corroboration": 2,
+          "outlets": [
+            "planetrugby",
+            "search"
+          ],
+          "fresh": false
+        },
+        {
           "title": "Ex-All Blacks coach identifies areas of improvement which helped them to turn the tables",
           "link": "https://www.planetrugby.com/news/ex-all-blacks-coach-identifies-areas-of-improvement-which-helped-them-to-turn-the-tables",
-          "score": 31.1,
+          "score": 31,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -775,7 +728,7 @@
         {
           "title": "State of the Nation: All Blacks 'at a crossroads' as 'tough decisions' await Dave Rennie after mixed results",
           "link": "https://www.planetrugby.com/news/state-of-the-nation-all-blacks-at-a-crossroads-as-tough-decisions-await-dave-rennie-after-mixed-results",
-          "score": 29.2,
+          "score": 29.1,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -785,20 +738,10 @@
         {
           "title": "Sir Steve Hansen: All Blacks have 'big chance' of Rugby World Cup success but there is one 'problem'",
           "link": "https://www.planetrugby.com/news/sir-steve-hansen-all-blacks-have-big-chance-of-rugby-world-cup-success-but-there-is-one-problem",
-          "score": 22.8,
+          "score": 22.7,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Cinque ko nel 2026 per Dave Rennie, in Nuova Zelanda scatta l'analisi: \"Risultati non all'altezza\"",
-          "link": "https://www.onrugby.it/2026/12/01/cinque-ko-nel-2026-per-dave-rennie-in-nuova-zelanda-scatta-lanalisi-risultati-non-allaltezza/",
-          "score": 15.5,
-          "corroboration": 1,
-          "outlets": [
-            "onrugby"
           ],
           "fresh": false
         }
@@ -811,21 +754,25 @@
       "storyline": null,
       "dataAngle": null,
       "heading": "Antoine Dupont clears air over viral crying gesture after final defeat",
-      "kicker": "Controversy cleared",
-      "body": "Antoine Dupont has addressed the incident on French television following Sunday's Nations Championship final, denying he mocked South African players with a crying gesture. Cameras had caught the scrum-half laughing and making the gesture after France's 40-34 victory, which drew criticism from Eben Etzebeth. However, new images from France Rugby's photographers circulated by the Rugby Confidential podcast showed Dupont making the gestures among a group of team-mates near the crowd, with no South African players present.",
+      "kicker": "Final fallout",
+      "body": "A new camera angle has emerged supporting Antoine Dupont's claims that he was not taunting South African players following France's 40-34 victory over the Springboks in the Nations Championship final. Footage from French television showed the scrum-half making a crying gesture among a group of team-mates near the crowd, with no Springboks present. Dupont insisted he was joking with friends in a completely different context after Eben Etzebeth had accused him of acting childishly.",
       "source": "WalesOnline",
       "lead": {
         "candidate": 2,
-        "why": "Antoine Dupont addressing the supposed taunting controversy on live television with new photographic evidence is the day's biggest headline."
+        "why": "New video evidence from French television completely refutes the viral claims against Antoine Dupont after the Nations Championship final."
       },
       "leadLink": "https://www.walesonline.co.uk/sport/rugby/rugby-news/springboks-conspiracy-blown-apart-antoine-35002421",
-      "repeatLead": null,
+      "repeatLead": {
+        "date": "2026-12-04",
+        "heading": "Antoine Dupont clears air over viral crying gesture after final defeat",
+        "reason": "same source article"
+      },
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Springboks legend: 'Malcolm Marx makes me think of Richie McCaw'",
           "link": "https://www.planetrugby.com/news/springboks-legend-malcolm-marx-makes-me-think-of-richie-mccaw",
-          "score": 48.5,
+          "score": 48.3,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -835,7 +782,7 @@
         {
           "title": "Springboks conspiracy blown apart as Antoine Dupont goes on live TV and new footage emerges",
           "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/springboks-conspiracy-blown-apart-antoine-35002421",
-          "score": 47.3,
+          "score": 47.1,
           "corroboration": 1,
           "outlets": [
             "walesonline"
@@ -845,7 +792,7 @@
         {
           "title": "Springboks forwards' November ratings: 'Magnificent' Marx shines while Rassie's ploy has mixed success",
           "link": "https://www.planetrugby.com/news/springboks-forwards-november-ratings-magnificent-marx-shines-while-rassies-ploy-has-mixed-success",
-          "score": 33.8,
+          "score": 33.6,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -855,7 +802,7 @@
         {
           "title": "Manie Libbok keeps costing the Springboks in the biggest matches: The numbers don't lie",
           "link": "https://www.planetrugby.com/news/thursday-morning-manie-libbok-keeps-costing-the-springboks-in-the-biggest-matches-the-numbers-dont-lie",
-          "score": 27.4,
+          "score": 27.2,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -865,7 +812,7 @@
         {
           "title": "Victor Matfield '100 per cent behind Rassie' but Springboks missed their motivator in France defeat",
           "link": "https://www.planetrugby.com/news/victor-matfield-100-per-cent-behind-rassie-but-springboks-missed-their-motivator-in-france-defeat",
-          "score": 23.7,
+          "score": 23.5,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -877,27 +824,23 @@
   ],
   "world": [
     {
-      "team": "New Zealand",
-      "text": "Jordie Barrett wins 2026 World Rugby Player of the Year award."
+      "team": "Ireland",
+      "text": "Ireland's Jamie Osborne ruled out for 12 weeks with injury."
     },
     {
-      "team": "France",
-      "text": "France winger Louis Bielle-Biarrey sidelined for four to five months."
+      "team": "Argentina",
+      "text": "Mateo Carreras sidelined facing potential shoulder surgery."
     },
     {
-      "team": "Wales",
-      "text": "Josh McNally takes over as Welsh Rugby Players Association chairman."
-    },
-    {
-      "team": "Australia",
-      "text": "Wallabies visit Gallipoli ahead of Bledisloe Cup Test."
+      "team": "Japan",
+      "text": "Timothy Lafaele faces eligibility uncertainty in League One."
     }
   ],
   "model": {
-    "servedBy": "gemini-3.5-flash-lite",
-    "onLastRung": true,
-    "calls": 34,
-    "rejections": 10,
+    "servedBy": "gemini-3.1-flash-lite",
+    "onLastRung": false,
+    "calls": 46,
+    "rejections": 20,
     "plan": {
       "writer": "gemini",
       "checker": "gemini",
@@ -908,10 +851,10 @@
     },
     "anthropic": null,
     "gemini": {
-      "calls": 34,
-      "rejections": 10,
-      "servedBy": "gemini-3.5-flash-lite",
-      "onLastRung": true
+      "calls": 46,
+      "rejections": 20,
+      "servedBy": "gemini-3.1-flash-lite",
+      "onLastRung": false
     }
   },
   "worldDropped": []
