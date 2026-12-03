@@ -379,7 +379,7 @@ test("mergeUpcoming: the Bledisloe moves on both AUS 'H' and NZL 'A'; the 8 Nov 
     NZL: [espnNext("NZL", "Australia", "AUS", "A")],
   };
   const lines = [];
-  const out = mergeUpcoming(teams, espn, { now: UPCOMING_NOW, table: BLEDISLOE, log: (l) => lines.push(l) });
+  const out = mergeUpcoming(teams, espn, { now: UPCOMING_NOW, table: BLEDISLOE, announced: [], log: (l) => lines.push(l) });
   assert.equal(out.AUS.next.length, 2);
   assert.equal(out.AUS.next[0].id, "espn-603464");
   assert.equal(out.AUS.next[0].date, "2026-10-17T04:45:00.000Z");
@@ -401,7 +401,7 @@ test("mergeUpcoming: the dedupe still runs on vendor times — one Bledisloe row
     us: null, them: null, result: null,
   };
   const teams = { AUS: { last: [], next: [vendorBledisloe, vendorNov8()] } };
-  const out = mergeUpcoming(teams, { AUS: [espnNext("AUS", "New Zealand", "NZL", "H")] }, { now: UPCOMING_NOW, table: BLEDISLOE, log: () => {} });
+  const out = mergeUpcoming(teams, { AUS: [espnNext("AUS", "New Zealand", "NZL", "H")] }, { now: UPCOMING_NOW, table: BLEDISLOE, announced: [], log: () => {} });
   assert.deepEqual(out.AUS.next.map((r) => r.id), [16000001, 16098047]);
   assert.equal(out.AUS.next[0].date, "2026-10-17T04:45:00.000Z");
   assert.equal(out.AUS.next[0].venue, "Accor Stadium, Sydney");
@@ -409,7 +409,23 @@ test("mergeUpcoming: the dedupe still runs on vendor times — one Bledisloe row
 
 test("mergeUpcoming: no correction applies → each team's merged list is returned as merged", () => {
   const teams = { ENG: { last: [], next: [vendorNov8()] } };
-  const out = mergeUpcoming(teams, {}, { now: UPCOMING_NOW, table: BLEDISLOE, log: () => {} });
+  const out = mergeUpcoming(teams, {}, { now: UPCOMING_NOW, table: BLEDISLOE, announced: [], log: () => {} });
   assert.equal(out.ENG.next.length, 1);
   assert.equal(out.ENG.next[0].date, "2026-11-08T15:10:00.000Z");
+});
+
+test("mergeUpcoming: an announced game no vendor lists joins both teams' lists, time TBC, and stands down when a vendor lists it", () => {
+  const seed = {
+    id: "seed-2027-07-10-nzl-rsa", date: "2027-07-10T07:05:00.000Z", timeTBC: true,
+    home: { code: "NZL", name: "New Zealand", tracked: true }, away: { code: "RSA", name: "South Africa", tracked: true },
+    comp: { key: "trc-2027", label: "TRC '27", kind: "competition" }, venue: null, seeded: true, announced: true,
+  };
+  const opts = { now: UPCOMING_NOW, table: {}, announced: [seed], log: () => {} };
+  const out = mergeUpcoming({ RSA: { last: [], next: [] }, NZL: { last: [], next: [] }, ENG: { last: [], next: [] } }, {}, opts);
+  assert.deepEqual(out.RSA.next.map((e) => [e.id, e.opponentCode, e.homeAway, e.timeTBC]), [[seed.id, "NZL", "A", true]]);
+  assert.deepEqual(out.NZL.next.map((e) => [e.opponentCode, e.homeAway]), [["RSA", "H"]]);
+  assert.deepEqual(out.ENG.next, []);
+  const espn = { RSA: [{ id: "espn-9", date: "2027-07-09T07:05:00.000Z", league: "The Rugby Championship", opponent: "New Zealand", opponentCode: "NZL", tracked: true, homeAway: "A", us: null, them: null, result: null, venue: null }] };
+  const listed = mergeUpcoming({ RSA: { last: [], next: [] } }, espn, opts);
+  assert.deepEqual(listed.RSA.next.map((e) => e.id), ["espn-9"]);
 });

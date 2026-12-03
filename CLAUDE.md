@@ -363,6 +363,30 @@ A calendar bug is log-only. `publishFixtures` catches it, prints
 count toward the burst's failure limit and end it mid-match). That is the
 silent tier: the weekly review sees it in the Actions log; nothing pages.
 
+## Announced games the vendor hasn't listed
+
+ESPN is the only source of fixtures.json, and it lists a season months after
+the unions announce it. On Thu 3 Dec 2026 Nico found nothing between the Six
+Nations (March 2027) and the World Cup (October): "South Africa plays, I
+think, New Zealand and Australia before the World Cup." Two seed files fill
+that gap, and a vendor row always replaces a seeded one:
+
+- **A whole competition** (`scripts/seed-competitions.mjs`): the 2027 Six
+  Nations. It carries a registry entry and a table, so it needs every fixture.
+- **One game at a time** (`scripts/seed-announced.mjs`): a Test or a part of a
+  competition a union has dated. Rows go into fixtures.json (`announced: true`)
+  and into each team's `next` in team-events.json. A row stands down when the
+  vendor lists the same two teams within three days, or any game of the same
+  competition, or its day has passed.
+
+Rules for a row: a union announced the date, or the date follows from ones a
+union announced; always `timeTBC: true` (the app prints "TBC"); a venue only
+if a union named it. A date only Wikipedia or a fixtures-guide site gives stays
+out and goes in the file's LEFT OUT list, which is what to check when the file
+is next opened. An edit to either file republishes fixtures.json about two
+minutes after the merge (`fixtures-rebuild.yml`); team-events.json follows on
+its daily run.
+
 ## Kickoff overrides
 
 The vendors list some kickoffs late — Rugby Australia's run 10–15 minutes
@@ -406,7 +430,7 @@ installed copy with no build.
   live-window tick), or about two minutes after the merge through
   **Actions → "Rebuild fixtures & calendars"** (`fixtures-rebuild.yml`), the
   route for anything urgent. That workflow fires on any push to main that
-  touches the override table, the calendar builder or the competition seeds,
+  touches the override table, the calendar builder or either seed file,
   and can be run by hand; it is keyless. Don't dispatch "Team events" to
   publish a row early: that is ~25 SportsAPI Pro calls. nations.json and
   team-events.json pick a row up on their own next runs.

@@ -38,6 +38,7 @@ on:
       - scripts/kickoff-overrides.mjs
       - scripts/build-calendars.mjs
       - scripts/seed-competitions.mjs
+      - scripts/seed-announced.mjs
       - .github/workflows/fixtures-rebuild.yml
   workflow_dispatch:
 

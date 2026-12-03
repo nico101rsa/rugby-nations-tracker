@@ -189,7 +189,7 @@ test("the rebuild workflow: push-triggered on its narrow paths, own concurrency 
   const yml = all["fixtures-rebuild.yml"];
   assert.match(yml, /^name: Rebuild fixtures & calendars$/m);
   assert.match(yml, /branches: \[main\]/);
-  for (const p of ["scripts/kickoff-overrides.mjs", "scripts/build-calendars.mjs", "scripts/seed-competitions.mjs"]) {
+  for (const p of ["scripts/kickoff-overrides.mjs", "scripts/build-calendars.mjs", "scripts/seed-competitions.mjs", "scripts/seed-announced.mjs"]) {
     assert.ok(yml.includes(`- ${p}`), p);
   }
   assert.match(yml, /workflow_dispatch:/);
