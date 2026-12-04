@@ -2,49 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "All Blacks (New Zealand Rugby official news)",
-      "host": "allblacks.com",
-      "homepage": "https://www.allblacks.com",
-      "teams": [
-        "New Zealand"
-      ],
-      "why": "NZ's matchday shortlist had no All Blacks selection or Test news, so the writer fell back on a Hurricanes club coaching story.",
-      "proposed": "2026-11-07",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-07",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-08",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-11",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-12",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-13",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-13"
-    },
-    {
       "outlet": "Fiji Sun",
       "host": "fijisun.com.fj",
       "homepage": "https://fijisun.com.fj",
@@ -509,6 +466,10 @@
         {
           "date": "2026-12-04",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-05",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -538,6 +499,10 @@
         },
         {
           "date": "2026-12-04",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-05",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -569,6 +534,10 @@
         {
           "date": "2026-12-04",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-05",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -595,6 +564,28 @@
         {
           "date": "2026-12-04",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-05",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
+        }
+      ]
+    },
+    {
+      "outlet": "La Gazzetta dello Sport (Rugby)",
+      "host": "gazzetta.it",
+      "homepage": "https://www.gazzetta.it/rugby/",
+      "teams": [
+        "Italy"
+      ],
+      "why": "It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.",
+      "proposed": "2026-12-05",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-05",
+          "error": "no feed found (8 tried)"
         }
       ]
     }
