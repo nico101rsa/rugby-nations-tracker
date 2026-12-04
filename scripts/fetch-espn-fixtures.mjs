@@ -96,7 +96,11 @@ export function espnEntry(event, code, leagueName, resolveName) {
 // from both vendors collapses; the vendor entry wins (stable ids, and its
 // league strings match the rest of the file).
 export function mergeNext(vendorNext, espnEntries, now = Date.now(), cap = 10) {
-  const key = (e) => `${String(e.date).slice(0, 10)}|${(e.opponent ?? "").toLowerCase()}`;
+  // The opponent by code where there is one: the two vendors spell an
+  // untracked side differently ("USA" / "United States of America"), and on
+  // 4 Dec 2026 Japan's list carried Japan v USA twice.
+  const who = (e) => e.opponentCode ?? UNTRACKED_CODES[e.opponent] ?? (e.opponent ?? "").toLowerCase();
+  const key = (e) => `${String(e.date).slice(0, 10)}|${who(e)}`;
   const vendorByKey = new Map(vendorNext.map((e) => [key(e), e]));
   const extra = [];
   for (const e of espnEntries) {

@@ -80,7 +80,10 @@ export const REGISTERED = [
   { prefix: "rnc", short: "RNC", name: "Nations Championship", espnLeagueId: 17567, knownEnd: { 2026: "2026-11-29" } },
   { prefix: "6n", short: "6N", name: "Six Nations", espnLeagueId: 180659 },
   { prefix: "trc", short: "TRC", name: "The Rugby Championship", espnLeagueId: 244293 },
-  { prefix: "rwc", short: "RWC", name: "Rugby World Cup", espnLeagueId: 164205 },
+  // The final is Sat 13 Nov 2027. ESPN lists the pool games only, so without
+  // this the season read as over on 17 Oct and the app's dropdown let go of
+  // the World Cup on 31 Oct, before the quarter-finals.
+  { prefix: "rwc", short: "RWC", name: "Rugby World Cup", espnLeagueId: 164205, knownEnd: { 2027: "2027-11-13" } },
   {
     prefix: "pnc", short: "PNC", name: "Pacific Nations Cup", espnLeagueId: 256449,
     structure: "knockout", headline: false, seasonFromFixtures: true,

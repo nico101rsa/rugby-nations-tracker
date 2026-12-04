@@ -41,3 +41,35 @@ test("the rebuild workflow lays the announced games and commits team-events.json
   assert.match(yml, /git add fixtures\.json calendar team-events\.json/);
   assert.ok(yml.includes("- scripts/lay-announced.mjs"));
 });
+
+test("layAnnounced: an edit to the table takes on the next pass (moved, deleted, added)", () => {
+  const laid = layAnnounced(file(), opts);
+  const moved = { ...seed, id: "seed-2027-07-17-nzl-rsa", date: "2027-07-17T07:05:00.000Z" };
+  const afterMove = layAnnounced(laid, { ...opts, announced: [moved] });
+  assert.deepEqual(afterMove.teams.RSA.next.map((e) => e.id), [moved.id, opener.id], "the old date is gone, not kept beside the new");
+  const afterDelete = layAnnounced(laid, { ...opts, announced: [] });
+  assert.deepEqual(afterDelete.teams.RSA.next.map((e) => e.id), [opener.id]);
+  const afterAdd = layAnnounced(laid, { ...opts, announced: [seed, moved] });
+  assert.deepEqual(afterAdd.teams.RSA.next.map((e) => e.id), [seed.id, moved.id, opener.id]);
+});
+
+test("a hand-entered date beats the vendor's on a team's list, while the seed stands", () => {
+  const file = { updatedAt: "x", teams: {
+    IRE: { next: [{ id: 17537422, date: "2027-02-06T20:10:00.000Z", league: "Six Nations", opponent: "England", opponentCode: "ENG", tracked: true, homeAway: "H" }] },
+    ENG: { next: [{ id: 17537422, date: "2027-02-06T20:10:00.000Z", league: "Six Nations", opponent: "Ireland", opponentCode: "IRE", tracked: true, homeAway: "A" }] },
+  } };
+  const seeded = [{ id: "seed-6n2027-ire-eng", date: "2027-02-05T20:10:00Z", timeTBC: true, seeded: true, home: { code: "IRE" }, away: { code: "ENG" } }];
+  const opts = { now: Date.parse("2026-12-04T00:00:00Z"), announced: [], table: {} };
+  const out = layAnnounced(file, { ...opts, seeded });
+  for (const code of ["IRE", "ENG"]) {
+    assert.equal(out.teams[code].next[0].date, "2027-02-05T20:10:00.000Z", code);
+    assert.equal(out.teams[code].next[0].timeTBC, true);
+    assert.equal(out.teams[code].next[0].id, 17537422, "the vendor's row, with the union's date");
+  }
+  // In step afterwards, and untouched once ESPN has published (no seed left).
+  assert.equal(layAnnounced(out, { ...opts, seeded }), null);
+  assert.equal(layAnnounced(file, { ...opts, seeded: [] }), null);
+  // The reverse fixture a fortnight later is another game.
+  const far = [{ ...seeded[0], date: "2027-02-20T20:10:00Z" }];
+  assert.equal(layAnnounced(file, { ...opts, seeded: far }), null);
+});

@@ -54,6 +54,7 @@ const UID_DOMAIN = "rugby-nations-tracker";
 const MATCH_MS = 2 * 3600 * 1000;
 const CAVEAT = "Kickoff times come from ESPN and can move — the app is the live source.";
 const TBC_LINE = "Kickoff time not yet confirmed — this is the expected slot.";
+const DATE_ONLY_LINE = "Date announced by the union. Kickoff time not yet confirmed.";
 const FULL_TIME = "Full time — result in the app.";
 
 const ms = (iso) => new Date(iso).getTime();
@@ -138,10 +139,17 @@ export function eventFor(row, { teamFile = false, compNames = {} } = {}) {
   const status = tbc ? "TENTATIVE" : "CONFIRMED";
   const title = `${sideName(row.home)} v ${sideName(row.away)}`;
   const summary = `${tbc ? "(time TBC) " : ""}${title}${summarySuffix(row)}`;
-  const description = [descriptionLead(row, compNames), ...(tbc && !done ? [TBC_LINE] : []), CAVEAT, SITE_URL].join("\n");
+  const description = [descriptionLead(row, compNames), ...(tbc && !done ? [row.announced === true ? DATE_ONLY_LINE : TBC_LINE] : []), CAVEAT, SITE_URL].join("\n");
+  // An `announced` row (seed-announced.mjs) has a date a union gave and an
+  // hour nobody gave: an all-day event on that date, not a slot at an
+  // invented time. Until 4 Dec 2026 New Zealand v South Africa sat in
+  // calendars at 07:05 UTC with "this is the expected slot" under it.
+  const allDay = tbc && row.announced === true && !done;
+  const day = (iso) => iso.slice(0, 10).replaceAll("-", "");
   const body = [
-    `DTSTART:${dtstart}`,
-    `DTEND:${dtend}`,
+    ...(allDay
+      ? [`DTSTART;VALUE=DATE:${day(row.date)}`, `DTEND;VALUE=DATE:${day(new Date(ms(row.date) + 24 * 3600 * 1000).toISOString())}`]
+      : [`DTSTART:${dtstart}`, `DTEND:${dtend}`]),
     `SUMMARY:${escapeText(summary)}`,
     ...(row.venue ? [`LOCATION:${escapeText(row.venue)}`] : []),
     `DESCRIPTION:${escapeText(description)}`,

@@ -554,3 +554,21 @@ test("a projected finals pairing is not an appointment; a listed final is", () =
   const { files: f2 } = build([...rows(), locked]);
   assert.ok(parseIcs(f2.get("calendar/IRE.ics")).events.some((e) => prop(e, "UID") === "rnc-2026-final-1@rugby-nations-tracker"));
 });
+
+test("eventFor: an announced row is an all-day event on its date, with no invented hour and no 'expected slot'", () => {
+  const row = {
+    id: "seed-2027-07-10-nzl-rsa", date: "2027-07-10T07:05:00.000Z", timeTBC: true, seeded: true, announced: true,
+    home: { code: "NZL", name: "New Zealand", tracked: true }, away: { code: "RSA", name: "South Africa", tracked: true },
+    comp: { key: "trc-2027", label: "TRC '27", kind: "competition" }, venue: null,
+  };
+  const ev = eventFor(row, { teamFile: true, compNames: {} });
+  assert.ok(ev.body.includes("DTSTART;VALUE=DATE:20270710"));
+  assert.ok(ev.body.includes("DTEND;VALUE=DATE:20270711"));
+  assert.ok(!ev.body.some((l) => /^DTSTART:|^DTEND:|070500/.test(l)));
+  assert.ok(!ev.body.some((l) => /expected slot/.test(l)));
+  assert.ok(ev.body.some((l) => /Date announced by the union/.test(l)));
+  assert.ok(!ev.body.includes("BEGIN:VALARM"));
+  // The 6N seed keeps its slot: its hours are the tournament's usual ones.
+  const sixn = eventFor({ ...row, id: "seed-6n", announced: undefined }, { compNames: {} });
+  assert.ok(sixn.body.some((l) => l === "DTSTART:20270710T070500Z"));
+});

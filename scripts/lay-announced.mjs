@@ -11,12 +11,12 @@
 //
 // It is the same pass "Team events" makes (mergeUpcoming), fed nothing new
 // from ESPN: announced rows join, rows a vendor has since listed stand down,
-// past rows drop. `updatedAt` is left alone: it says when the vendors were
+// past rows drop, and a date entered by hand beats the vendor's (handDated). `updatedAt` is left alone: it says when the vendors were
 // last read, and freshness checks read it that way. Nothing is written
 // unless a team's list changed.
 
 import { readFile, writeFile } from "node:fs/promises";
-import { mergeUpcoming } from "./fetch-team-events.mjs";
+import { mergeUpcoming, standingSeeds } from "./fetch-team-events.mjs";
 
 // Pure: the file with every team's `next` re-merged, or null when nothing moved.
 export function layAnnounced(file, opts = {}) {
@@ -27,7 +27,9 @@ export function layAnnounced(file, opts = {}) {
 }
 
 async function main() {
-  const out = layAnnounced(JSON.parse(await readFile("team-events.json", "utf8")));
+  // fixtures.json was built a step earlier in the same job; its standing
+  // competition seeds carry the hand-entered dates (handDated).
+  const out = layAnnounced(JSON.parse(await readFile("team-events.json", "utf8")), { seeded: await standingSeeds() });
   if (!out) return console.log("team-events.json: announced games already in step");
   await writeFile("team-events.json", JSON.stringify(out, null, 1) + "\n");
   const seeded = Object.entries(out.teams)
