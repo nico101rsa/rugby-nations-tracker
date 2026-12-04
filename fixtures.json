@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T08:08:09.777Z",
+ "updatedAt": "2026-12-04T08:52:19.974Z",
  "source": "espn",
  "fixtures": [
   {
@@ -1116,6 +1116,282 @@
    "announced": true
   },
   {
+   "id": "seed-2027-07-31-rsa-arg",
+   "date": "2027-07-31T15:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "RSA",
+    "name": "South Africa",
+    "tracked": true
+   },
+   "away": {
+    "code": "ARG",
+    "name": "Argentina",
+    "tracked": true
+   },
+   "comp": {
+    "key": "trc-2027",
+    "label": "TRC '27",
+    "kind": "competition"
+   },
+   "venue": null,
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-08-07-nzl-aus",
+   "date": "2027-08-07T07:05:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "NZL",
+    "name": "New Zealand",
+    "tracked": true
+   },
+   "away": {
+    "code": "AUS",
+    "name": "Australia",
+    "tracked": true
+   },
+   "comp": {
+    "key": "trc-2027",
+    "label": "TRC '27",
+    "kind": "competition"
+   },
+   "venue": null,
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-08-07-arg-rsa",
+   "date": "2027-08-07T19:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "ARG",
+    "name": "Argentina",
+    "tracked": true
+   },
+   "away": {
+    "code": "RSA",
+    "name": "South Africa",
+    "tracked": true
+   },
+   "comp": {
+    "key": "trc-2027",
+    "label": "TRC '27",
+    "kind": "competition"
+   },
+   "venue": null,
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-08-21-rsa-aus",
+   "date": "2027-08-21T15:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "RSA",
+    "name": "South Africa",
+    "tracked": true
+   },
+   "away": {
+    "code": "AUS",
+    "name": "Australia",
+    "tracked": true
+   },
+   "comp": {
+    "key": "trc-2027",
+    "label": "TRC '27",
+    "kind": "competition"
+   },
+   "venue": null,
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-08-21-arg-nzl",
+   "date": "2027-08-21T19:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "ARG",
+    "name": "Argentina",
+    "tracked": true
+   },
+   "away": {
+    "code": "NZL",
+    "name": "New Zealand",
+    "tracked": true
+   },
+   "comp": {
+    "key": "trc-2027",
+    "label": "TRC '27",
+    "kind": "competition"
+   },
+   "venue": null,
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-08-28-rsa-aus",
+   "date": "2027-08-28T15:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "RSA",
+    "name": "South Africa",
+    "tracked": true
+   },
+   "away": {
+    "code": "AUS",
+    "name": "Australia",
+    "tracked": true
+   },
+   "comp": {
+    "key": "trc-2027",
+    "label": "TRC '27",
+    "kind": "competition"
+   },
+   "venue": null,
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-08-28-arg-nzl",
+   "date": "2027-08-28T19:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "ARG",
+    "name": "Argentina",
+    "tracked": true
+   },
+   "away": {
+    "code": "NZL",
+    "name": "New Zealand",
+    "tracked": true
+   },
+   "comp": {
+    "key": "trc-2027",
+    "label": "TRC '27",
+    "kind": "competition"
+   },
+   "venue": null,
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-08-29-sco-fra",
+   "date": "2027-08-29T14:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "SCO",
+    "name": "Scotland",
+    "tracked": true
+   },
+   "away": {
+    "code": "FRA",
+    "name": "France",
+    "tracked": true
+   },
+   "comp": {
+    "key": "test",
+    "label": "TEST",
+    "kind": "test"
+   },
+   "venue": "Scottish Gas Murrayfield, Edinburgh",
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-09-04-eng-ire",
+   "date": "2027-09-04T14:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "ENG",
+    "name": "England",
+    "tracked": true
+   },
+   "away": {
+    "code": "IRE",
+    "name": "Ireland",
+    "tracked": true
+   },
+   "comp": {
+    "key": "test",
+    "label": "TEST",
+    "kind": "test"
+   },
+   "venue": "Twickenham Stadium, London",
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-09-04-fra-sco",
+   "date": "2027-09-04T19:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "FRA",
+    "name": "France",
+    "tracked": true
+   },
+   "away": {
+    "code": "SCO",
+    "name": "Scotland",
+    "tracked": true
+   },
+   "comp": {
+    "key": "test",
+    "label": "TEST",
+    "kind": "test"
+   },
+   "venue": "Stade de France, Saint-Denis",
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-09-11-eng-fra",
+   "date": "2027-09-11T14:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "ENG",
+    "name": "England",
+    "tracked": true
+   },
+   "away": {
+    "code": "FRA",
+    "name": "France",
+    "tracked": true
+   },
+   "comp": {
+    "key": "test",
+    "label": "TEST",
+    "kind": "test"
+   },
+   "venue": "Twickenham Stadium, London",
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-09-18-nzl-sco",
+   "date": "2027-09-18T07:05:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "NZL",
+    "name": "New Zealand",
+    "tracked": true
+   },
+   "away": {
+    "code": "SCO",
+    "name": "Scotland",
+    "tracked": true
+   },
+   "comp": {
+    "key": "test",
+    "label": "TEST",
+    "kind": "test"
+   },
+   "venue": "Forsyth Barr Stadium, Dunedin",
+   "seeded": true,
+   "announced": true
+  },
+  {
    "id": "seed-2027-09-18-fij-rsa",
    "date": "2027-09-18T08:00:00.000Z",
    "timeTBC": true,
@@ -1158,6 +1434,29 @@
     "kind": "test"
    },
    "venue": "GIO Stadium, Canberra",
+   "seeded": true,
+   "announced": true
+  },
+  {
+   "id": "seed-2027-09-18-eng-ita",
+   "date": "2027-09-18T14:00:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "ENG",
+    "name": "England",
+    "tracked": true
+   },
+   "away": {
+    "code": "ITA",
+    "name": "Italy",
+    "tracked": true
+   },
+   "comp": {
+    "key": "test",
+    "label": "TEST",
+    "kind": "test"
+   },
+   "venue": "Twickenham Stadium, London",
    "seeded": true,
    "announced": true
   },
