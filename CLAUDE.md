@@ -382,10 +382,12 @@ that gap, and a vendor row always replaces a seeded one:
   have taken five announced games off the app with nothing to say so.
 
 Rules for a row: a union announced the date, or the date follows from ones a
-union announced; always `timeTBC: true` (the app prints "TBC", the calendars
-make an all-day event); a venue only if a union named it. A date only Wikipedia
-or a fixtures-guide site gives stays out and goes in the file's `WATCHED` list
-with a `recheckBy` day. An edit to either file republishes fixtures.json about
+union announced, or (since Fri 4 Dec 2026, Nico's call) Wikipedia gives it;
+always `timeTBC: true` (the app prints "TBC", the calendars make an all-day
+event); a venue only if the source named it. A Wikipedia-dated row says so in
+its `source` and also sits in the file's `WATCHED` list with a `recheckBy`
+day, so it gets checked against the union. A game with no usable date is in
+`WATCHED` only. An edit to either file republishes fixtures.json about
 two minutes after the merge (`fixtures-rebuild.yml`), and the same run lays the
 rows over the committed team-events.json (`scripts/lay-announced.mjs`, no
 vendor call; a moved or deleted row takes too). It did not at first: the Team
