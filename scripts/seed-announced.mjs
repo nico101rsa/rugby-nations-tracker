@@ -17,9 +17,16 @@
 // WHAT MAY GO IN. A game whose DATE a union has announced, or whose date
 // follows from announced ones (the two New Zealand v South Africa Tests: the
 // Rugby Championship has four teams, and Rugby Australia has announced
-// Australia v Argentina on both of the first two Saturdays). A date that only
-// Wikipedia or a fixtures-guide site gives stays out until a union says it;
-// WATCHED below lists those, each with a day to look again.
+// Australia v Argentina on both of the first two Saturdays).
+//
+// A date only Wikipedia gives goes in too, since Fri 4 Dec 2026. Until then
+// such a game stayed out until a union said it, which is why South Africa v
+// Australia in August 2027 was still missing a day after the gap was found.
+// Nico, asked whether a date that only Wikipedia gives should be shown, marked
+// TBC: "Yes." A missing game costs more than a provisional day. Those rows say
+// "Wikipedia" in their source, and each also stays in WATCHED below with a day
+// to check it against the union. A game with no date at all, or one Wikipedia
+// lists inconsistently, stays in WATCHED only.
 //
 // Every row is `timeTBC: true`: the app prints "TBC" and the calendars make
 // an all-day event (build-calendars.mjs, for `announced` rows). The hour in each ISO string only orders the day and keeps
@@ -41,8 +48,8 @@
 // no result), and when a WATCHED entry below is due another look.
 
 const NAMES = {
-  ARG: "Argentina", AUS: "Australia", FIJ: "Fiji", IRE: "Ireland",
-  NZL: "New Zealand", RSA: "South Africa",
+  ARG: "Argentina", AUS: "Australia", ENG: "England", FIJ: "Fiji", FRA: "France",
+  IRE: "Ireland", ITA: "Italy", NZL: "New Zealand", RSA: "South Africa", SCO: "Scotland",
 };
 
 const TEST = { key: "test", label: "TEST", kind: "test" };
@@ -82,22 +89,41 @@ const ANNOUNCED = [
     "SA Rugby + Fiji Rugby"],
   ["2027-09-18T09:45:00Z", "AUS", "IRE", TEST, "GIO Stadium, Canberra",
     "Rugby Australia, 29 Sep 2026"],
+
+  // ── Dated by Wikipedia only (see WHAT MAY GO IN; read 4 Dec 2026) ──
+  // The Rugby Championship, the rest of it. Rugby Australia says its away
+  // dates are "to be confirmed"; Americas Rugby News (29 Sep 2026) confirms
+  // the shape: Australia twice in South Africa, New Zealand twice in
+  // Argentina. No venue is given for any of these.
+  ["2027-07-31T15:00:00Z", "RSA", "ARG", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
+  ["2027-08-07T07:05:00Z", "NZL", "AUS", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
+  ["2027-08-07T19:00:00Z", "ARG", "RSA", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
+  ["2027-08-21T15:00:00Z", "RSA", "AUS", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
+  ["2027-08-21T19:00:00Z", "ARG", "NZL", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
+  ["2027-08-28T15:00:00Z", "RSA", "AUS", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
+  ["2027-08-28T19:00:00Z", "ARG", "NZL", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
+  // World Cup warm-ups in Europe and Dunedin.
+  ["2027-08-29T14:00:00Z", "SCO", "FRA", TEST, "Scottish Gas Murrayfield, Edinburgh", "Wikipedia, 2027 Rugby World Cup warm-up matches"],
+  ["2027-09-04T19:00:00Z", "FRA", "SCO", TEST, "Stade de France, Saint-Denis", "Wikipedia, 2027 Rugby World Cup warm-up matches"],
+  ["2027-09-04T14:00:00Z", "ENG", "IRE", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
+  ["2027-09-11T14:00:00Z", "ENG", "FRA", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
+  ["2027-09-18T14:00:00Z", "ENG", "ITA", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
+  ["2027-09-18T07:05:00Z", "NZL", "SCO", TEST, "Forsyth Barr Stadium, Dunedin", "Wikipedia; Dunedin reported by NZ press"],
 ];
 
-// WATCHED: games reported for a date no union has given yet. They are NOT
-// published. Each is a lead with a day to look again (`recheckBy`); on that
-// day check-fixtures.mjs raises "Fixtures: games waiting on a union's date
-// are due a re-check" and the daily check looks them up. When a union dates
-// one, move it to ANNOUNCED above; otherwise push its `recheckBy` on.
+// WATCHED: what still needs a union's word. Two kinds: games shown above on
+// Wikipedia's date (check the day, add the venue and time when a union gives
+// them), and games not shown because there is no usable date at all. Each has
+// a day to look again (`recheckBy`); on that day check-fixtures.mjs raises
+// "Fixtures: games waiting on a union's date are due a re-check" and the
+// daily check looks them up, then corrects the row above or pushes the day on.
 // [what, where the date came from, recheckBy]
 export const WATCHED = [
-  ["Rugby Championship round 3: Argentina and South Africa, Sat 31 Jul 2027 (host not known)", "Wikipedia", "2026-12-18"],
-  ["Rugby Championship round 4: New Zealand v Australia and Argentina v South Africa, Sat 7 Aug 2027", "Wikipedia; Rugby Australia says its away dates are to be confirmed by SANZAAR", "2026-12-18"],
-  ["Rugby Championship rounds 5 and 6: South Africa v Australia and Argentina v New Zealand, Sat 21 and 28 Aug 2027", "Wikipedia", "2026-12-18"],
-  ["England v Ireland (4 Sep), v France (11 Sep), v Italy (18 Sep) at Twickenham", "opponents reported by The Times; dates from Wikipedia", "2026-12-18"],
-  ["Scotland v France (29 Aug, Murrayfield) and France v Scotland (4 Sep, Stade de France)", "Wikipedia", "2026-12-18"],
-  ["New Zealand v Scotland, Dunedin, September 2027", "NZ press; no date", "2026-12-18"],
-  ["Japan v Georgia, 11 and 18 Sep 2027", "Wikipedia", "2026-12-18"],
+  ["SHOWN on Wikipedia's date: Rugby Championship rounds 3 to 6 (South Africa v Argentina 31 Jul; New Zealand v Australia and Argentina v South Africa 7 Aug; South Africa v Australia and Argentina v New Zealand 21 and 28 Aug 2027). Confirm days and hosts with SANZAAR", "Wikipedia; Rugby Australia says its away dates are to be confirmed", "2026-12-18"],
+  ["SHOWN on Wikipedia's date: England v Ireland (4 Sep), v France (11 Sep), v Italy (18 Sep 2027) at Twickenham. Confirm with the RFU", "opponents reported by The Times; dates from Wikipedia", "2026-12-18"],
+  ["SHOWN on Wikipedia's date: Scotland v France (29 Aug, Murrayfield) and France v Scotland (4 Sep 2027, Stade de France). Confirm with Scottish Rugby or the FFR", "Wikipedia", "2026-12-18"],
+  ["SHOWN on Wikipedia's date: New Zealand v Scotland, Dunedin, 18 Sep 2027. Confirm with New Zealand Rugby", "Wikipedia; NZ press", "2026-12-18"],
+  ["NOT SHOWN: Japan v Georgia, listed for both 11 and 18 Sep 2027 with no venue (one entry looks like a duplicate)", "Wikipedia", "2026-12-18"],
 ].map(([what, from, recheckBy]) => ({ what, from, recheckBy }));
 
 export const ANNOUNCED_FIXTURES = ANNOUNCED.map(([date, home, away, comp, venue, source]) => ({

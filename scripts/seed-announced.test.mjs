@@ -88,9 +88,14 @@ const nextRow = (date, opponentCode, league = "World Cup, Pool B") => ({ id: 1, 
 
 test("announcedNext: South Africa's games from South Africa's side, in the team-events shape", () => {
   const out = announcedNext("RSA", [nextRow("2027-10-03T03:45:00.000Z", "ITA")], { now: NOW });
-  assert.deepEqual(out.map((e) => [e.date.slice(0, 10), e.opponentCode, e.homeAway, e.league]), [
+  const rows = out.map((e) => [e.date.slice(0, 10), e.opponentCode, e.homeAway, e.league]).sort((a, b) => a[0].localeCompare(b[0]));
+  assert.deepEqual(rows, [
     ["2027-07-10", "NZL", "A", "The Rugby Championship"],
     ["2027-07-17", "NZL", "A", "The Rugby Championship"],
+    ["2027-07-31", "ARG", "H", "The Rugby Championship"],
+    ["2027-08-07", "ARG", "A", "The Rugby Championship"],
+    ["2027-08-21", "AUS", "H", "The Rugby Championship"],
+    ["2027-08-28", "AUS", "H", "The Rugby Championship"],
     ["2027-09-18", "FIJ", "A", "International Test Match"],
   ]);
   for (const e of out) {
@@ -100,17 +105,18 @@ test("announcedNext: South Africa's games from South Africa's side, in the team-
     assert.deepEqual([e.us, e.them, e.result], [null, null, null]);
   }
   assert.ok(!("venue" in out[0]), "no venue until a union names one");
-  assert.equal(out[2].venue, "Central Coast Stadium, Gosford");
+  assert.equal(out.find((e) => e.opponentCode === "FIJ").venue, "Central Coast Stadium, Gosford");
   assert.equal(announcedNext("AUS", [], { now: NOW }).find((e) => e.opponentCode === "IRE").homeAway, "H");
-  assert.deepEqual(announcedNext("ENG", [], { now: NOW }), []);
+  assert.deepEqual(announcedNext("WAL", [], { now: NOW }), []);
 });
 
 test("announcedNext: stands down game by game; a vendor row elsewhere in the competition changes nothing", () => {
   const fiji = announcedNext("RSA", [nextRow("2027-09-17T09:00:00.000Z", "FIJ", "International Test Match")], { now: NOW });
   assert.ok(!fiji.some((e) => e.opponentCode === "FIJ"));
-  assert.equal(fiji.length, 2);
+  assert.equal(fiji.length, 6);
   const trc = announcedNext("RSA", [nextRow("2027-08-21T15:00:00.000Z", "AUS", "The Rugby Championship")], { now: NOW });
-  assert.deepEqual(trc.map((e) => e.opponentCode), ["NZL", "NZL", "FIJ"]);
+  // The vendor's 21 Aug row replaces that game only; the 28 Aug one stands.
+  assert.deepEqual(trc.map((e) => `${e.date.slice(5, 10)} ${e.opponentCode}`).sort(), ["07-10 NZL", "07-17 NZL", "07-31 ARG", "08-07 ARG", "08-28 AUS", "09-18 FIJ"]);
   assert.deepEqual(announcedNext("RSA", [], { now: Date.parse("2027-09-19T00:00:00Z") }), []);
 });
 
