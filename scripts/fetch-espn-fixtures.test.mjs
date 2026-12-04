@@ -145,3 +145,9 @@ test("ESPN_LEAGUES walks every headline competition the registry knows", () => {
     assert.ok(String(c.espnLeagueId) in ESPN_LEAGUES, `${c.name} (${c.espnLeagueId}) is not walked for team pages`);
   }
 });
+
+test("mergeNext: one untracked opponent under two vendor spellings is one game", () => {
+  const row = (id, opponent) => ({ id, date: "2027-10-15T09:30:00.000Z", opponent, opponentCode: null, tracked: false, homeAway: "H", venue: null });
+  const merged = mergeNext([row(1, "USA")], [row("espn-2", "United States of America")], Date.parse("2026-12-04T00:00:00Z"));
+  assert.deepEqual(merged.map((e) => e.id), [1]);
+});

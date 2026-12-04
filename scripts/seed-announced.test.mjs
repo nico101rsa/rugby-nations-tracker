@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ANNOUNCED_FIXTURES, SAME_GAME_DAYS, announcedNext, standing } from "./seed-announced.mjs";
+import { ANNOUNCED_FIXTURES, SAME_GAME_DAYS, WATCHED, announcedNext, standing } from "./seed-announced.mjs";
 import { checkIntegrity } from "./check-competitions.mjs";
 import { compFor } from "./build-fixtures.mjs";
 import { CODE_NAMES } from "./fetch-espn-fixtures.mjs";
@@ -58,12 +58,12 @@ test("standing: the vendor listing the same two teams within three days stands a
   assert.deepEqual(ids(standing([vendorRow(near, s.home.code, "ENG")], { table })), [s.id]);
 });
 
-test("standing: one vendor game of a competition stands down every announced row of it, and no other", () => {
-  const trc = ANNOUNCED_FIXTURES.find((r) => r.comp.kind === "competition");
-  const out = standing([vendorRow("2027-08-21T15:00:00Z", "RSA", "AUS", trc.comp)]);
-  assert.ok(out.length > 0);
-  assert.ok(out.every((r) => r.comp.key !== trc.comp.key));
-  assert.deepEqual(ids(out), ids(ANNOUNCED_FIXTURES.filter((r) => r.comp.key !== trc.comp.key)));
+test("standing: one vendor game of a competition stands down that game only, never the rest of the competition", () => {
+  const trc = ANNOUNCED_FIXTURES.filter((r) => r.comp.kind === "competition");
+  const listed = trc[0];
+  const out = standing([vendorRow(listed.date, listed.home.code, listed.away.code, listed.comp)]);
+  assert.deepEqual(ids(out), ids(ANNOUNCED_FIXTURES.filter((r) => r.id !== listed.id)));
+  assert.equal(out.filter((r) => r.comp.key === listed.comp.key).length, trc.length - 1);
 });
 
 test("standing: another announced row never stands a row down", () => {
@@ -105,11 +105,26 @@ test("announcedNext: South Africa's games from South Africa's side, in the team-
   assert.deepEqual(announcedNext("ENG", [], { now: NOW }), []);
 });
 
-test("announcedNext: stands down game by game, and a whole competition once a vendor lists one game of it", () => {
+test("announcedNext: stands down game by game; a vendor row elsewhere in the competition changes nothing", () => {
   const fiji = announcedNext("RSA", [nextRow("2027-09-17T09:00:00.000Z", "FIJ", "International Test Match")], { now: NOW });
   assert.ok(!fiji.some((e) => e.opponentCode === "FIJ"));
   assert.equal(fiji.length, 2);
   const trc = announcedNext("RSA", [nextRow("2027-08-21T15:00:00.000Z", "AUS", "The Rugby Championship")], { now: NOW });
-  assert.deepEqual(trc.map((e) => e.opponentCode), ["FIJ"]);
+  assert.deepEqual(trc.map((e) => e.opponentCode), ["NZL", "NZL", "FIJ"]);
   assert.deepEqual(announcedNext("RSA", [], { now: Date.parse("2027-09-19T00:00:00Z") }), []);
+});
+
+test("announcedNext: a row it laid earlier is not a vendor listing, so the table can be edited", () => {
+  const laid = announcedNext("RSA", [], { now: NOW });
+  assert.ok(laid.every((e) => e.announced === true));
+  // The same call over its own output gives the same rows, not none.
+  assert.deepEqual(announcedNext("RSA", laid, { now: NOW }), laid);
+});
+
+test("WATCHED: every lead says what, where the date came from and when to look again", () => {
+  assert.ok(WATCHED.length > 0);
+  for (const w of WATCHED) {
+    assert.ok(w.what && w.from, JSON.stringify(w));
+    assert.match(w.recheckBy, /^\d{4}-\d{2}-\d{2}$/);
+  }
 });

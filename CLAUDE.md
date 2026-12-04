@@ -376,18 +376,58 @@ that gap, and a vendor row always replaces a seeded one:
 - **One game at a time** (`scripts/seed-announced.mjs`): a Test or a part of a
   competition a union has dated. Rows go into fixtures.json (`announced: true`)
   and into each team's `next` in team-events.json. A row stands down when the
-  vendor lists the same two teams within three days, or any game of the same
-  competition, or its day has passed.
+  vendor lists the same two teams within three days, or its day has passed.
+  Game by game and nothing wider: the first version also stood a whole
+  competition's rows down once the vendor listed one game of it, which would
+  have taken five announced games off the app with nothing to say so.
 
 Rules for a row: a union announced the date, or the date follows from ones a
-union announced; always `timeTBC: true` (the app prints "TBC"); a venue only
-if a union named it. A date only Wikipedia or a fixtures-guide site gives stays
-out and goes in the file's LEFT OUT list, which is what to check when the file
-is next opened. An edit to either file republishes fixtures.json about two
-minutes after the merge (`fixtures-rebuild.yml`), and the same run lays the
+union announced; always `timeTBC: true` (the app prints "TBC", the calendars
+make an all-day event); a venue only if a union named it. A date only Wikipedia
+or a fixtures-guide site gives stays out and goes in the file's `WATCHED` list
+with a `recheckBy` day. An edit to either file republishes fixtures.json about
+two minutes after the merge (`fixtures-rebuild.yml`), and the same run lays the
 rows over the committed team-events.json (`scripts/lay-announced.mjs`, no
-vendor call). It did not at first: the Team page waited for "Team events",
-whose timer had already run that day, and still read "3 Oct" the next morning.
+vendor call; a moved or deleted row takes too). It did not at first: the Team
+page waited for "Team events", whose timer had already run that day, and still
+read "3 Oct" the next morning.
+
+A date entered by hand beats SportsAPI Pro's on a team's list while the seed
+stands (`handDated` in `fetch-team-events.mjs`): on 4 Dec 2026 Ireland's page
+gave Ireland v England as Sat 6 Feb 2027 and Fixtures gave Fri 5 Feb, the
+date the Six Nations announced.
+
+## The fixtures watch
+
+`scripts/check-fixtures.mjs`, a step of "Team events" (daily), reads the
+committed feeds and asks whether a fan is being shown every game, on the right
+day, the same everywhere. Before it, every check asked whether jobs ran; a
+feed with half the World Cup removed passed. Each rule is a pure function and
+files a silent issue whose title starts **"Fixtures:"**; it publishes nothing.
+
+| Rule | Raises |
+|---|---|
+| `crossFeed` | fixtures.json and a team's `next` name different games or days, or one game twice |
+| `seedHygiene` | a hand-entered row still standing 21 days before its game (no vendor row means no live score and no result); a `WATCHED` lead past its `recheckBy` |
+| `dropped` | a future game in the last published fixtures.json is gone from this build |
+| `seasonShape` | a nation has nothing listed in a month it played two or more games in last year (looks nine months ahead; knows no competition) |
+| `horizon` | a nation with no upcoming game at all, or fewer than 15 future rows in the feed |
+
+`seasonShape` is the one that would have fired for South Africa's July to
+September 2027 months before a user noticed. Where a month really is empty
+this year, say why in `scripts/fixture-acks.json` (`"2027-07": "reason"` for
+everyone, `"ENG 2027-07": "reason"` for one nation); an unexplained close is
+filed again the next day.
+
+**The daily machine check owns these issues**, the same day (the app repo's
+`CLAUDE.md`, "Fixtures: every game a fan should see"). Take neither feed as
+right: confirm from the union or the competition's own site, then fix the
+input (a row in `ANNOUNCED`, a `recheckBy`, a seed's date, an ack) and close
+with one line of evidence.
+
+What the watch cannot see: a game nobody lists in a month that was empty last
+year too (a one-off like the Anzac Day Test). Nothing reads a second source
+yet; `WATCHED` and its re-check days are the cover.
 
 ## Kickoff overrides
 

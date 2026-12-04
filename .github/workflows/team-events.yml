@@ -90,6 +90,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/check-competitions.mjs
 
+      # Is a fan shown every upcoming game, on the right day, the same on
+      # every surface? (3 Dec 2026: nothing between March and October 2027,
+      # and every check green.) Reads the files just built against the last
+      # published fixtures.json, so it runs BEFORE the commit. Files silent
+      # issues titled "Fixtures: ..."; never fails the build.
+      - name: Fixtures watch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-fixtures.mjs
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"

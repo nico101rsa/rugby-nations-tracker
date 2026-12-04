@@ -19,21 +19,26 @@
 // Rugby Championship has four teams, and Rugby Australia has announced
 // Australia v Argentina on both of the first two Saturdays). A date that only
 // Wikipedia or a fixtures-guide site gives stays out until a union says it;
-// LEFT OUT below lists those, so the next reader knows they were looked at.
+// WATCHED below lists those, each with a day to look again.
 //
 // Every row is `timeTBC: true`: the app prints "TBC" and the calendars make
-// an all-day event. The hour in each ISO string only orders the day and keeps
+// an all-day event (build-calendars.mjs, for `announced` rows). The hour in each ISO string only orders the day and keeps
 // the local date right in the host country and in Sydney; it is never shown.
 // A venue is given only where a union named it.
 //
 // HOW A ROW STANDS DOWN (standing(), below):
 //   - the vendor lists the same two teams within three days of it; or
-//   - the vendor lists ANY game of the same competition (ESPN publishes a
-//     season whole, and a half-seeded competition would disagree with the
-//     registry's fixture count); or
 //   - its day has passed (build-fixtures keeps future rows only).
+// Game by game, and nothing wider. The first version also stood every row of
+// a competition down once the vendor listed ONE game of it, on the guess that
+// ESPN publishes a season whole. The review of 4 Dec 2026 showed what that
+// costs: one Rugby Championship game on ESPN would have taken five announced
+// games off the app with nothing to say so.
 // So nothing here needs deleting on match day, but delete a row once its game
 // is played, and correct a row the day a union moves the date.
+// scripts/check-fixtures.mjs raises an issue when a row here is still
+// standing three weeks before its game (no vendor row means no live score and
+// no result), and when a WATCHED entry below is due another look.
 
 const NAMES = {
   ARG: "Argentina", AUS: "Australia", FIJ: "Fiji", IRE: "Ireland",
@@ -79,17 +84,21 @@ const ANNOUNCED = [
     "Rugby Australia, 29 Sep 2026"],
 ];
 
-// LEFT OUT on 3 Dec 2026, each for want of a union's date. Check these first
-// when this file is next opened:
-//   - Rugby Championship rounds 4 to 6: New Zealand v Australia and Argentina
-//     v South Africa (7 Aug), South Africa v Australia twice and Argentina v
-//     New Zealand twice (21 and 28 Aug). Dates from Wikipedia only; Rugby
-//     Australia says its away dates are "to be confirmed" by SANZAAR. Round 3
-//     has a second game too (Argentina and South Africa, 31 Jul), host unknown.
-//   - England v Ireland (4 Sep), v France (11 Sep), v Italy (18 Sep) at
-//     Twickenham: opponents reported, dates from Wikipedia only.
-//   - Scotland v France (29 Aug), France v Scotland (4 Sep), New Zealand v
-//     Scotland in Dunedin (September), Japan v Georgia (11 and 18 Sep).
+// WATCHED: games reported for a date no union has given yet. They are NOT
+// published. Each is a lead with a day to look again (`recheckBy`); on that
+// day check-fixtures.mjs raises "Fixtures: games waiting on a union's date
+// are due a re-check" and the daily check looks them up. When a union dates
+// one, move it to ANNOUNCED above; otherwise push its `recheckBy` on.
+// [what, where the date came from, recheckBy]
+export const WATCHED = [
+  ["Rugby Championship round 3: Argentina and South Africa, Sat 31 Jul 2027 (host not known)", "Wikipedia", "2026-12-18"],
+  ["Rugby Championship round 4: New Zealand v Australia and Argentina v South Africa, Sat 7 Aug 2027", "Wikipedia; Rugby Australia says its away dates are to be confirmed by SANZAAR", "2026-12-18"],
+  ["Rugby Championship rounds 5 and 6: South Africa v Australia and Argentina v New Zealand, Sat 21 and 28 Aug 2027", "Wikipedia", "2026-12-18"],
+  ["England v Ireland (4 Sep), v France (11 Sep), v Italy (18 Sep) at Twickenham", "opponents reported by The Times; dates from Wikipedia", "2026-12-18"],
+  ["Scotland v France (29 Aug, Murrayfield) and France v Scotland (4 Sep, Stade de France)", "Wikipedia", "2026-12-18"],
+  ["New Zealand v Scotland, Dunedin, September 2027", "NZ press; no date", "2026-12-18"],
+  ["Japan v Georgia, 11 and 18 Sep 2027", "Wikipedia", "2026-12-18"],
+].map(([what, from, recheckBy]) => ({ what, from, recheckBy }));
 
 export const ANNOUNCED_FIXTURES = ANNOUNCED.map(([date, home, away, comp, venue, source]) => ({
   id: `seed-${date.slice(0, 10)}-${home.toLowerCase()}-${away.toLowerCase()}`,
@@ -115,11 +124,9 @@ const pair = (f) => [f.home?.code, f.away?.code].sort().join("-");
 // `now` drops rows whose day has passed. Pure.
 export function standing(rows, { now = 0, table = ANNOUNCED_FIXTURES } = {}) {
   const vendor = (rows ?? []).filter((r) => !r.announced);
-  const vendorComps = new Set(vendor.filter((r) => r.comp?.kind === "competition").map((r) => r.comp.key));
   return table.filter((s) => {
     const t = Date.parse(s.date);
     if (t < now) return false;
-    if (s.comp.kind === "competition" && vendorComps.has(s.comp.key)) return false;
     return !vendor.some((r) => pair(r) === pair(s) && Math.abs(Date.parse(r.date) - t) <= SAME_GAME_DAYS * DAY_MS);
   }).map(({ source, ...row }) => row);
 }
@@ -127,22 +134,22 @@ export function standing(rows, { now = 0, table = ANNOUNCED_FIXTURES } = {}) {
 // The same rows from one team's side, in team-events.json's `next` shape, for
 // the Team page's "upcoming" columns: on 3 Dec 2026 South Africa's next game
 // read "Oct 3", the World Cup opener. `next` is that team's list from the
-// vendors; the same two stand-down rules apply, read from it.
+// vendors; the same stand-down rule applies, read from it.
 const LEAGUE = { test: "International Test Match", competition: "The Rugby Championship" };
 export function announcedNext(code, next, { now = 0, table = ANNOUNCED_FIXTURES } = {}) {
-  const listed = next ?? [];
-  const vendorLeagues = new Set(listed.map((e) => `${e.league}|${String(e.date).slice(0, 4)}`));
+  // A row laid on an earlier pass is not a vendor listing: reading it as one
+  // froze the list against every later edit to the table (a moved date kept
+  // the old one, a deleted row stayed).
+  const listed = (next ?? []).filter((e) => !e.announced);
   return table.flatMap((s) => {
     const home = s.home.code === code;
     if (!home && s.away.code !== code) return [];
     const t = Date.parse(s.date);
     if (t < now) return [];
-    const league = LEAGUE[s.comp.kind];
-    if (s.comp.kind === "competition" && vendorLeagues.has(`${league}|${s.date.slice(0, 4)}`)) return [];
     const opp = home ? s.away : s.home;
     if (listed.some((e) => e.opponentCode === opp.code && Math.abs(Date.parse(e.date) - t) <= SAME_GAME_DAYS * DAY_MS)) return [];
     return [{
-      id: s.id, date: s.date, timeTBC: true, league,
+      id: s.id, date: s.date, timeTBC: true, announced: true, league: LEAGUE[s.comp.kind],
       opponent: opp.name, opponentCode: opp.code, tracked: true,
       homeAway: home ? "H" : "A", us: null, them: null, result: null,
       ...(s.venue ? { venue: s.venue } : {}),

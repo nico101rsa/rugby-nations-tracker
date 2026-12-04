@@ -378,12 +378,40 @@ export function mirrorMissingResults(teams) {
 // read the same corrected time as fixtures.json. The dedupe runs first, on
 // vendor times; a correction never leaves its UTC day, so it can't change
 // what merged. `last` is untouched — mirrorMissingResults works on that.
-export function mergeUpcoming(teams, espn, { now = Date.now(), table = KICKOFF_OVERRIDES, announced = ANNOUNCED_FIXTURES, log = console.log } = {}) {
+// A date entered by hand from a union's announcement beats this file's
+// vendor's. `seeded` is the competition seed rows still standing in
+// fixtures.json (seed-competitions.mjs: ESPN has not published that
+// competition yet). On 4 Dec 2026 Ireland's team page gave Ireland v England
+// as Sat 6 Feb 2027, SportsAPI Pro's date, while Fixtures gave Fri 5 Feb, the
+// one Six Nations announced. Same game = same home side, same opponent,
+// within three days. Once ESPN publishes, the seed is gone from fixtures.json
+// and the vendors speak for themselves again. Pure; mutates and returns.
+const SAME_GAME_MS = 3 * 24 * 3600 * 1000;
+export function handDated(next, code, seeded = [], log = console.log) {
+  for (const e of next ?? []) {
+    if (e.announced || !e.opponentCode) continue;
+    const home = e.homeAway === "H" ? code : e.opponentCode;
+    const away = e.homeAway === "H" ? e.opponentCode : code;
+    const s = seeded.find((f) => f.home?.code === home && f.away?.code === away
+      && Math.abs(Date.parse(f.date) - Date.parse(e.date)) <= SAME_GAME_MS);
+    if (!s || Date.parse(s.date) === Date.parse(e.date)) continue;
+    log(`  ${code} v ${e.opponentCode}: vendor says ${e.date}, the hand-entered row says ${s.date}; using that`);
+    e.date = new Date(s.date).toISOString();
+    if (s.timeTBC) e.timeTBC = true;
+  }
+  return next;
+}
+
+export function mergeUpcoming(teams, espn, { now = Date.now(), table = KICKOFF_OVERRIDES, announced = ANNOUNCED_FIXTURES, seeded = [], log = console.log } = {}) {
   for (const [code, t] of Object.entries(teams)) {
-    const listed = mergeNext(t.next, espn?.[code] ?? [], now, Infinity);
+    // Rows laid on an earlier pass come out first and are laid afresh, so an
+    // edit to the table (a moved date, a deleted row) takes.
+    const vendor = (t.next ?? []).filter((e) => !e.announced && !String(e.id).startsWith("seed-"));
+    const listed = mergeNext(vendor, espn?.[code] ?? [], now, Infinity);
     // Announced games neither vendor lists yet (seed-announced.mjs), so the
     // Team page's next game is not the World Cup while a union has dated a
     // Test before it.
+    handDated(listed, code, seeded, log);
     t.next = mergeNext(listed, announcedNext(code, listed, { now, table: announced }), now);
     t.next = applyKickoffOverrides(t.next, keyOf.teamNext(code), table, { log });
   }
@@ -394,11 +422,18 @@ export function mergeUpcoming(teams, espn, { now = Date.now(), table = KICKOFF_O
 // `next`, per-game tries/cards enriched onto `last`. Both supplements are
 // keyless (no SportsAPI Pro quota), so the catch-up job runs this too and its
 // partial rebuild is shaped exactly like the full one.
+// The competition seed rows standing in the committed fixtures.json.
+export async function standingSeeds(path = "fixtures.json") {
+  const { readFile } = await import("node:fs/promises");
+  const file = await readFile(path, "utf8").then(JSON.parse).catch(() => null);
+  return (file?.fixtures ?? []).filter((f) => f.seeded && !f.announced);
+}
+
 export async function assembleTeams(eventsByCode, statsJson) {
   // SportsAPI Pro's next feed misses whole competitions (RSA's 2026 Aug–Sep
   // tests were absent) — supplement upcoming fixtures from keyless ESPN.
   const { fetchEspnFixtures } = await import("./fetch-espn-fixtures.mjs");
-  const teams = mergeUpcoming(buildTeamEvents(eventsByCode), await fetchEspnFixtures());
+  const teams = mergeUpcoming(buildTeamEvents(eventsByCode), await fetchEspnFixtures(), { seeded: await standingSeeds() });
 
   // Per-game tries/cards for the last-10 window: NC games from our own
   // stats.json, TRC/6N from ESPN; games with no source keep null (the app
