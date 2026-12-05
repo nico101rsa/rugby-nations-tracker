@@ -18,6 +18,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **La Gazzetta dello Sport (Rugby)** (gazzetta.it) — proposed 2026-12-05 for Italy: It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.
   - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+- **Japan Rugby League One (Official News)** (league-one.jp) — proposed 2026-12-05 for Japan: Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 

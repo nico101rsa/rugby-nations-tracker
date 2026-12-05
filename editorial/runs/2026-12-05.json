@@ -2,49 +2,42 @@
   "date": "2026-12-05",
   "counts": {
     "editions": 12,
-    "quiet": 1,
-    "storyline": 1,
+    "quiet": 2,
+    "storyline": 2,
     "dataEdition": 0,
     "failed": 0,
     "noLead": 0,
-    "repeatLead": 0,
+    "repeatLead": 1,
     "world": 4
   },
   "failed": [],
   "teams": [
     {
       "team": "Fiji",
-      "quiet": false,
-      "rung": "news",
-      "storyline": null,
+      "quiet": true,
+      "rung": "storyline",
+      "storyline": {
+        "subject": "The future of the Nations Championship promotion and relegation structure",
+        "resolution": "until World Rugby and the participating unions reach a final agreement on the implementation of relegation from 2030",
+        "recheckHits": 4
+      },
       "dataAngle": null,
-      "heading": "John Sanday pursues 2028 European fixtures following lucrative UK test series",
-      "kicker": "Financial boost",
-      "body": "Fiji Rugby Union chairman John Sanday revealed that moving July's Nations Championship matches against Wales, England and Scotland to the United Kingdom generated 7.8 million Fijian dollars in net profit. Expenses of nearly three million dollars were offset by 12 million in total revenue. The proceeds will support a proposed 25,000 to 30,000 capacity national stadium complex at Saweni, while FRU has entered preliminary talks with France, Ireland and Italy for 2028.",
-      "source": "OnRugby",
+      "heading": "Fiji face future relegation threat under new Nations Championship format details",
+      "kicker": "Relegation threat",
+      "body": "The Nations Championship has announced a major format change that will see two teams face promotion and relegation when the system takes effect from 2030. Fiji finished 11th out of 12 teams in the inaugural 2026 tournament after losing 23-21 to Italy in the 11th-place play-off, recording just one win from six matches. With participating unions negotiating the final implementation framework, bottom-tier finishers will risk losing their place in the top division.",
+      "source": "SA Rugby Magazine",
       "lead": {
-        "candidate": 2,
-        "why": "John Sanday confirmed substantial net profits from July European tests and outlined plans for 2028."
+        "candidate": 1,
+        "why": "Returning to the open Nations Championship storyline to cover the updated format structure featuring two relegation spots."
       },
       "leadLink": "https://www.onrugby.it/2026/12/03/nations-championship-2028-le-fiji-potrebbero-giocare-in-europa-le-sfide-di-luglio-con-italia-irlanda-e-francia/",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "What channel is Fiji v Italy rugby Nations Championship 2026 match on? Kick-off time, TV details and live stream",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131c07ffe64518903642bdecfedc8f&url=https%3a%2f%2fwww.radiotimes.com%2ftv%2fsport%2frugby-union%2ffiji-italy-rugby-nations-championship-2026-11-place-play-off-preview%2f&c=4930988203915887969&mkt=en-us",
-          "score": 42,
-          "corroboration": 2,
-          "outlets": [
-            "rugbyworld",
-            "search"
-          ],
-          "fresh": false
-        },
-        {
           "title": "Nations Championship 2028: le Fiji potrebbero giocare in Europa le sfide di luglio con Italia, Irlanda e Francia",
           "link": "https://www.onrugby.it/2026/12/03/nations-championship-2028-le-fiji-potrebbero-giocare-in-europa-le-sfide-di-luglio-con-italia-irlanda-e-francia/",
-          "score": 17.6,
+          "score": 15.6,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -53,8 +46,8 @@
         },
         {
           "title": "Fiji rugby halts daytime outdoor training due to El Ni&#241;o drought",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131c07ffe64518903642bdecfedc8f&url=https%3a%2f%2fwww.msn.com%2fen-nz%2fnews%2fnational%2ffiji-rugby-halts-daytime-outdoor-training-due-to-el-ni%25C3%25B1o-drought%2far-AA2iDBv2&c=1643731360972253155&mkt=en-us",
-          "score": 4.5,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b13723dcac74e0f86005cea5cae6169&url=https%3a%2f%2fwww.msn.com%2fen-nz%2fnews%2fnational%2ffiji-rugby-halts-daytime-outdoor-training-due-to-el-ni%25C3%25B1o-drought%2far-AA2iDBv2&c=1643731360972253155&mkt=en-us",
+          "score": 4,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -63,7 +56,7 @@
         },
         {
           "title": "Italy snap 7-match skid and survive late Fiji charge for Nations Championship rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131c07ffe64518903642bdecfedc8f&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b13723dcac74e0f86005cea5cae6169&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
           "score": 1.7,
           "corroboration": 1,
           "outlets": [
@@ -73,8 +66,18 @@
         },
         {
           "title": "Fiji Defeats New Zealand, Clinches Back-To-Back Gold Medals in Rugby 7s",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131c07ffe64518903642bdecfedc8f&url=https%3a%2f%2fwww.nbcolympics.com%2fnews%2ffiji-defeats-new-zealand-clinches-back-back-gold-medals-rugby-7s&c=3883552262699688430&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b13723dcac74e0f86005cea5cae6169&url=https%3a%2f%2fwww.nbcolympics.com%2fnews%2ffiji-defeats-new-zealand-clinches-back-back-gold-medals-rugby-7s&c=3883552262699688430&mkt=en-us",
           "score": 1.7,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Jake White named Fiji head coach ahead of 2027 Rugby World Cup",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b13723dcac74e0f86005cea5cae6169&url=https%3a%2f%2fwww.news24.com%2fsport%2frugby%2fjake-white-named-fiji-head-coach-ahead-of-2027-rugby-world-cup-20261013-0304&c=4724479678069994935&mkt=en-us",
+          "score": 1.2,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -89,22 +92,26 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Planet Rugby rates Ben Earl top after World Rugby Dream Team selection",
-      "kicker": "Player ratings",
-      "body": "Planet Rugby awarded back-row Ben Earl a top rating of nine following his inclusion in the World Rugby Dream Team after starting all four November Nations Championship fixtures. Fellow forwards Maro Itoje, Greg Fisilau, Ben Curry and Ollie Chessum were all rated eight, with Fisilau making his Test debut during the tournament. Lock Alex Coles and back-row Henry Pollock both received sevens for their efforts.",
+      "heading": "Maro Itoje and Greg Fisilau earn praise in autumn forward ratings",
+      "kicker": "Autumn ratings",
+      "body": "Planet Rugby has assessed Steve Borthwick's England forward pack following the autumn Nations Championship fixtures. Lock Maro Itoje was described as \"massive in every sense of the word\" after starring alongside back-rower Ben Earl, who top-scored in the outlet's review with a nine. Debutant Greg Fisilau earned an eight after four physical displays, a mark matched by Ben Curry and Ollie Chessum. Alex Coles and Henry Pollock both received sevens.",
       "source": "Planet Rugby",
       "lead": {
         "candidate": 1,
-        "why": "It is the sole new candidate today, reviewing England forwards' November performances following Ben Earl's Dream Team inclusion."
+        "why": "Planet Rugby published autumn performance ratings for Steve Borthwick's forward pack."
       },
       "leadLink": "https://www.planetrugby.com/news/england-forwards-november-ratings-outrageous-ben-earl-and-massive-maro-itoje-lead-the-way",
-      "repeatLead": null,
-      "noveltyRevised": false,
+      "repeatLead": {
+        "date": "2026-12-05",
+        "heading": "Planet Rugby rates Ben Earl top after World Rugby Dream Team selection",
+        "reason": "same source article"
+      },
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "England forwards' November ratings: 'Outrageous' Ben Earl and 'massive' Maro Itoje lead the way",
           "link": "https://www.planetrugby.com/news/england-forwards-november-ratings-outrageous-ben-earl-and-massive-maro-itoje-lead-the-way",
-          "score": 45.7,
+          "score": 42.4,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -112,9 +119,19 @@
           "fresh": true
         },
         {
+          "title": "Ben Smith Ranks England Above Springboks as 2027 Rugby World Cup Favourites",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1372649e074ad3bd251cc82455bd56&url=https%3a%2f%2fbriefly.co.za%2fsports%2frugby%2f261039-ben-smith-ranks-england-springboks-2027-rugby-world-cup-favourites%2f&c=15670467559342686140&mkt=en-us",
+          "score": 20.1,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": true
+        },
+        {
           "title": "How to watch England vs New Zealand: Free live streams, TV information, preview, line-ups for Nations Championship 3rd-place playoff",
           "link": "https://www.rugbyworld.com/countries/england-countries/watch-england-vs-new-zealand-nations-championship-finals-weekend-2026-free-187026",
-          "score": 44.7,
+          "score": 44.6,
           "corroboration": 2,
           "outlets": [
             "rugbyworld",
@@ -125,7 +142,7 @@
         {
           "title": "Inghilterra: Twickenham resta centrale, ma si guarda all'organizzazione di partite all'estero",
           "link": "https://www.onrugby.it/2026/12/03/inghilterra-twickenham-resta-centrale-ma-si-guarda-allorganizzazione-di-partite-allestero/",
-          "score": 39,
+          "score": 36.8,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -135,21 +152,10 @@
         {
           "title": "Max Ojomoh on his place in the England squad and how he was almost picked up by Gloucester",
           "link": "https://www.planetrugby.com/news/max-ojomoh-on-his-place-in-the-england-squad-and-how-he-was-almost-picked-up-by-gloucester",
-          "score": 20.8,
+          "score": 18.5,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "England rips apart New Zealand 37-12 in record five-try statement rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131c74b8984b3ebe9a391e9c3cce0b&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fengland-rips-apart-new-zealand-37-12-in-record-five-try-statement-rugby-win%2far-AA2hVwCd&c=16854420961512912290&mkt=en-us",
-          "score": 18.5,
-          "corroboration": 2,
-          "outlets": [
-            "bbc",
-            "search"
           ],
           "fresh": false
         }
@@ -161,22 +167,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Nigel Owens skips debate over Florian Verhaeghe tackle in France victory",
-      "kicker": "FINAL CONTROVERSY",
-      "body": "Former referee Nigel Owens omitted Florian Verhaeghe's tackle on Ox Nché from his Whistle Watch review of the Nations Championship final win over South Africa. Springboks assistant coach Felix Jones insisted after the match that Verhaeghe made a \"clear no-arms tackle\" alongside François Cros before France forced an unplayable breakdown. Then-captain Eben Etzebeth asked referee Karl Dickson to review the challenge, but no referral occurred. Owens instead focused on yellow cards shown to Nché, Antoine Dupont, and Jefferson Poirot.",
+      "heading": "Antoine Dupont earns perfect rating as France end year world No. 1",
+      "kicker": "Player ratings",
+      "body": "Fabien Galthié’s side concludes 2026 as the world’s top-ranked team following their 40-34 Nations Championship final victory over South Africa. Forced into an injury-driven tactical shift with Romain Ntamack, Matthieu Jalibert, and Thomas Ramos sidelined, Antoine Dupont successfully transitioned to fly-half for the title-winning campaign. The captain was awarded a perfect 10 for his November performances, which culminated in Théo Attissogbe’s last-gasp winner at Twickenham. France end the series with four wins, having beaten the world champions twice in 16 days.",
       "source": "Planet Rugby",
       "lead": {
-        "candidate": 4,
-        "why": "Nigel Owens addressed the Nations Championship final officiating without touching on the controversial late tackle by Florian Verhaeghe."
+        "candidate": 1,
+        "why": "It provides a comprehensive assessment of the Nations Championship campaign and highlights Antoine Dupont's success as an emergency fly-half."
       },
-      "leadLink": "https://www.planetrugby.com/news/nigel-owens-verdict-on-controversial-france-v-springboks-finish-but-avoids-no-arms-tackle-debate",
+      "leadLink": "https://www.planetrugby.com/news/france-backlines-november-ratings-antoine-dupont-a-perfect-10-in-title-winning-campaign",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "France backline's November ratings: Antoine Dupont a perfect '10' in title-winning campaign",
           "link": "https://www.planetrugby.com/news/france-backlines-november-ratings-antoine-dupont-a-perfect-10-in-title-winning-campaign",
-          "score": 33,
+          "score": 29.8,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -186,7 +192,7 @@
         {
           "title": "Top 14 - \"On travaille toute sa carrière pour vivre ce genre d’instant\" : Jeremy Ward, un mois de novembre entre rêve avec le XV de France et désillusion avec le Stade français",
           "link": "https://www.rugbyrama.fr/2026/12/04/top-14-on-travaille-toute-sa-carriere-pour-vivre-ce-genre-dinstant-jeremy-ward-un-mois-de-novembre-entre-reve-avec-le-xv-de-france-et-desillusion-avec-13684251.php",
-          "score": 23.8,
+          "score": 20.5,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -196,7 +202,7 @@
         {
           "title": "XV de France - \"Du chaos a jailli la lumière\" : de 2023 à 2027, les Bleus se sont métamorphosés... L&#039;édito du 4 décembre de Léo Faure",
           "link": "https://www.rugbyrama.fr/2026/12/04/xv-de-france-du-chaos-a-jailli-la-lumiere-de-2023-a-2027-les-bleus-se-sont-metamorphoses-ledito-du-4-decembre-de-leo-faute-13684884.php",
-          "score": 22.7,
+          "score": 19.2,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -206,7 +212,7 @@
         {
           "title": "Nigel Owens' verdict on controversial France v Springboks finish but avoids no-arms tackle debate",
           "link": "https://www.planetrugby.com/news/nigel-owens-verdict-on-controversial-france-v-springboks-finish-but-avoids-no-arms-tackle-debate",
-          "score": 21.3,
+          "score": 18.5,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -216,7 +222,7 @@
         {
           "title": "Who won the Nations Championship Final? France seal title at the death against Springboks",
           "link": "https://www.rugbyworld.com/countries/france-countries/who-won-the-nations-championship-final-france-seal-title-at-the-death-against-springboks-187087",
-          "score": 71.5,
+          "score": 71.4,
           "corroboration": 4,
           "outlets": [
             "bbc",
@@ -234,22 +240,32 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Nigel Owens defends Ireland prop Thomas Clarkson over unpunished Australia clear-out",
-      "kicker": "Clear-out ruling",
-      "body": "Former referee Nigel Owens has backed officiating decisions during Ireland's 38-14 Nations Championship fifth-place final victory over Australia, explaining why prop Thomas Clarkson escaped sanction for a late breakdown collision. Spectators raised concerns over Clarkson’s 71st-minute clear-out on Wallabies replacement Fraser McReight. Owens confirmed on World Rugby's Whistle Watch that while Clarkson came from distance with questions over his wrapping arm, there was no head contact, making it no more than a penalty offence.",
+      "heading": "Jack Crowley reveals vascular artery blockage as cause of eight-month injury absence",
+      "kicker": "Injury update",
+      "body": "Out-half Jack Crowley has detailed the vascular issue that has sidelined him since April, revealing an artery blockage caused the \"dead leg\" symptoms that disrupted his Munster career. Speaking on *The Offload* podcast, Crowley described the frustration of an eight-month lay-off without a clear timeline while rival Sam Prendergast claimed the Ireland No. 10 shirt. Though he missed the Nations Championship campaign, Crowley is now targeting a return in early 2027 after seeing his \"fire in the belly\" reignited by Ireland's recent form.",
       "source": "Planet Rugby",
       "lead": {
         "candidate": 1,
-        "why": "It is the only fresh Ireland story in today's pack, covering Nigel Owens' breakdown verdict on Thomas Clarkson."
+        "why": "It provides a significant health update and return-to-play timeline for a key Ireland international who has been absent for eight months."
       },
-      "leadLink": "https://www.planetrugby.com/news/nigel-owens-explains-why-ireland-prop-escaped-punishment-for-contentious-clear-out",
+      "leadLink": "https://www.planetrugby.com/news/absent-ireland-star-explains-how-dark-mode-injury-ordeal-has-now-become-fire-in-the-belly",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
+          "title": "Absent Ireland star explains how 'dark mode' injury ordeal has now become ‘fire in the belly’",
+          "link": "https://www.planetrugby.com/news/absent-ireland-star-explains-how-dark-mode-injury-ordeal-has-now-become-fire-in-the-belly",
+          "score": 31.2,
+          "corroboration": 1,
+          "outlets": [
+            "planetrugby"
+          ],
+          "fresh": true
+        },
+        {
           "title": "Nigel Owens explains why Ireland prop escaped punishment for contentious clear-out",
           "link": "https://www.planetrugby.com/news/nigel-owens-explains-why-ireland-prop-escaped-punishment-for-contentious-clear-out",
-          "score": 29.8,
+          "score": 26.1,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -259,7 +275,7 @@
         {
           "title": "Irish provinces heading into crucial block as URC returns",
           "link": "https://www.the42.ie/urc-return-irish-provinces-7248236-Dec2026/",
-          "score": 91.9,
+          "score": 87.7,
           "corroboration": 2,
           "outlets": [
             "rte",
@@ -270,7 +286,7 @@
         {
           "title": "Nations Championship delivers, and Ireland on the up",
           "link": "https://www.rte.ie/sport/rugby/2026/1202/1601425-nations-championship-delivers-and-ireland-on-the-up/",
-          "score": 73,
+          "score": 72.2,
           "corroboration": 4,
           "outlets": [
             "rte",
@@ -283,17 +299,7 @@
         {
           "title": "Ireland internationals return as Cullen names Leinster team to face Ospreys",
           "link": "https://www.the42.ie/leinster-team-7246893-Dec2026/",
-          "score": 18.2,
-          "corroboration": 1,
-          "outlets": [
-            "the42"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Ulster welcome back five Ireland players to start in Cardiff clash",
-          "link": "https://www.the42.ie/ulster-rugby-lineup-7246932-Dec2026/",
-          "score": 15.7,
+          "score": 16.2,
           "corroboration": 1,
           "outlets": [
             "the42"
@@ -308,32 +314,33 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Tommaso Allan remains last active professional from Italy’s 2015 World Cup squad",
-      "kicker": "LAST MAN STANDING",
-      "body": "A retrospective on Italy’s 23–18 win over Canada at Rugby World Cup 2015 highlights the complete generational turnover inside the Azzurri squad. Veteran fly-half Tommaso Allan, who started at No. 10 in Leeds before departing early with an injury, is the sole player from that matchday 23 still competing at the professional level. While Canada retain four survivors from the fixture, Gonzalo Quesada’s current side has completed its transformation, leaving Allan as the final link to the Leeds encounter.",
-      "source": "Americas Rugby News",
+      "heading": "Italy secure eleventh place in Nations Championship with narrow win over Fiji",
+      "kicker": "Tournament finish",
+      "body": "Gonzalo Quesada’s side avoided a last-place tournament finish by defeating Fiji 23-21 in their eleventh-place playoff at Twickenham. The victory ended a seven-match losing streak and provided a measure of revenge for a 21-16 defeat to the same opponents in Udine earlier in the tournament. While Italy finished bottom of the northern hemisphere pool, the result ensures they conclude the inaugural championship above Fiji. Management must now focus on resolving the second-half fatigue that plagued their campaign.",
+      "source": null,
       "lead": {
-        "candidate": 1,
-        "why": "It is the only new item in today's coverage regarding the Italian men's national team."
+        "candidate": 5,
+        "why": "It reports the definitive tournament outcome and Italy’s final standing, which has not served as the lead story in previous editions."
       },
-      "leadLink": "https://www.americasrugbynews.com/2026/12/03/rugby-world-cup-hidden-gems-canada-vs-italy-rwc-2015/",
+      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1373e2d2e44f8b99bfe82885a61aef&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "Rugby World Cup Hidden Gems – Canada vs Italy – RWC 2015",
-          "link": "https://www.americasrugbynews.com/2026/12/03/rugby-world-cup-hidden-gems-canada-vs-italy-rwc-2015/",
-          "score": 23.2,
-          "corroboration": 1,
+          "title": "Watch Italy v Fiji: Free streams, broadcasters, line-ups for Nations Championship 11th-place playoff",
+          "link": "https://www.rugbyworld.com/countries/italy/watch-italy-fiji-nations-championship-finals-weekend-2026-free-2-187007",
+          "score": 42.7,
+          "corroboration": 2,
           "outlets": [
-            "americasrugbynews"
+            "rugbyworld",
+            "search"
           ],
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "OnRugby Podcast: il bilancio del Nations Championship dell'Italia e delle altre nazionali",
           "link": "https://www.onrugby.it/2026/12/02/onrugby-podcast-il-bilancio-del-nations-championship-dellitalia-e-delle-altre-nazionali/",
-          "score": 24.6,
+          "score": 23.8,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -341,9 +348,19 @@
           "fresh": false
         },
         {
+          "title": "Rugby World Cup Hidden Gems – Canada vs Italy – RWC 2015",
+          "link": "https://www.americasrugbynews.com/2026/12/03/rugby-world-cup-hidden-gems-canada-vs-italy-rwc-2015/",
+          "score": 21.1,
+          "corroboration": 1,
+          "outlets": [
+            "americasrugbynews"
+          ],
+          "fresh": false
+        },
+        {
           "title": "Italseven, a Dubai gli Azzurri chiudono al sesto posto",
           "link": "https://www.federugby.it/italseven-a-dubai-gli-azzurri-chiudono-al-sesto-posto/",
-          "score": 2.9,
+          "score": 2.8,
           "corroboration": 1,
           "outlets": [
             "federugby"
@@ -352,21 +369,11 @@
         },
         {
           "title": "Italy snap 7-match skid and survive late Fiji charge for Nations Championship rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131d8450d448c7a1442657019f6635&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1373e2d2e44f8b99bfe82885a61aef&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
           "score": 2.1,
           "corroboration": 1,
           "outlets": [
             "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Italy halt losing streak in defeat of Fiji",
-          "link": "https://www.rte.ie/sport/rugby/2026/1127/1600958-italy-halt-losing-streak-in-defeat-of-fiji/",
-          "score": 1.3,
-          "corroboration": 1,
-          "outlets": [
-            "rte"
           ],
           "fresh": false
         }
@@ -378,32 +385,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Scottish Rugby confirms no coaching change for Gregor Townsend before World Cup",
+      "heading": "Scotland identify potential long-term successors to head coach Franco Smith",
       "kicker": "Coaching future",
-      "body": "Scottish Rugby has made clear there will be no head coach change before next year's World Cup, keeping Gregor Townsend in charge despite growing scrutiny following Sunday's 34-26 defeat to Argentina. Defending Townsend's post-match criticism of his squad, BBC Sport's Andy Burke noted that the players \"threw themselves under the bus\" by failing to turn up in London. While Townsend retains backing through to 2027, delivering a positive Six Nations campaign remains crucial to quietening external pressure.",
+      "body": "Speculation regarding the long-term direction of the national side has emerged with reports identifying five potential coaching candidates to lead Scotland toward the 2031 Rugby World Cup. While current head coach Franco Smith remains in his role, the transition planning follows the recent confirmation that David Nucifora will continue as director of high performance through to the 2027 tournament. Scottish Rugby has not commented on the specific shortlist, which surfaces following the team's 8th-place finish in the inaugural Nations Championship.",
       "source": null,
       "lead": {
-        "candidate": 2,
-        "why": "Addresses Gregor Townsend's head coaching status and post-Argentina scrutiny."
+        "candidate": 1,
+        "why": "This is the first reporting of prospective long-term coaching succession planning for the national team."
       },
-      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131dfad3c84a43baffda427b7c4da6&url=https%3a%2f%2fwww.bbc.com%2fsport%2farticles%2fck3wg7g15q25o&c=11430209546292602963&mkt=en-us",
+      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1374c443004d418aa6a72b1da38fcc&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fbeyond-franco-smith-5-coaches-who-could-lead-scotland-to-the-2031-rugby-world-cup%2far-AA2iT9jB&c=9600580582168216993&mkt=en-us",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "Why Scottish rugby doesn't need to look far for its next coach",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131dfad3c84a43baffda427b7c4da6&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fwhy-scottish-rugby-doesnt-need-to-look-far-for-its-next-coach%2far-AA2iT1sc&c=17043608607774526490&mkt=en-us",
-          "score": 25.5,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": true
-        },
-        {
-          "title": "Should fans accept Scotland's limitations?",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131dfad3c84a43baffda427b7c4da6&url=https%3a%2f%2fwww.bbc.com%2fsport%2farticles%2fck3wg7g15q25o&c=11430209546292602963&mkt=en-us",
-          "score": 15.7,
+          "title": "Beyond Franco Smith: 5 coaches who could lead Scotland to the 2031 Rugby World Cup",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1374c443004d418aa6a72b1da38fcc&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fbeyond-franco-smith-5-coaches-who-could-lead-scotland-to-the-2031-rugby-world-cup%2far-AA2iT9jB&c=9600580582168216993&mkt=en-us",
+          "score": 18.2,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -413,7 +410,7 @@
         {
           "title": "Watch Scotland v Argentina: Free streams, broadcasters, preview, line-ups for today's Nations Championship 7th place decider",
           "link": "https://www.rugbyworld.com/countries/argentina-countries/watch-scotland-argentina-nations-championship-finals-weekend-2026-free-187028",
-          "score": 69.3,
+          "score": 69.1,
           "corroboration": 3,
           "outlets": [
             "rugbyworld",
@@ -425,7 +422,7 @@
         {
           "title": "David Nucifora extends stay with Scottish Rugby",
           "link": "https://www.the42.ie/david-nucifora-rugby-scotland-7245735-Dec2026/",
-          "score": 10.7,
+          "score": 9.8,
           "corroboration": 1,
           "outlets": [
             "the42"
@@ -435,10 +432,20 @@
         {
           "title": "Argentina Conclude 2026 in fine form with good win over Scotland",
           "link": "https://www.americasrugbynews.com/2026/11/29/argentina-conclude-2026-in-fine-form-with-good-win-over-scotland/",
-          "score": 2.3,
+          "score": 2.2,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Scotland vs Argentina rugby: Kick-off time, TV channel, live stream, team news, lineups, h2h results, odds today",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1374c443004d418aa6a72b1da38fcc&url=https%3a%2f%2fwww.standard.co.uk%2fsport%2frugby%2fscotland-vs-argentina-kick-off-time-lineups-team-news-tv-channel-live-stream-today-b1306604.html&c=4387588341657273338&mkt=en-us",
+          "score": 2.2,
+          "corroboration": 1,
+          "outlets": [
+            "search"
           ],
           "fresh": false
         }
@@ -450,32 +457,53 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Alun Wyn Jones warns Welsh rugby faces precipice before critical regional summit",
-      "kicker": "Regional Future",
-      "body": "Former captain Alun Wyn Jones has warned that Welsh domestic rugby sits on an unprecedented \"precipice\" ahead of a key stakeholder summit in January. Speaking after leading an Ospreys delegation to Westminster, the world's most-capped international urged decision-makers to retain all four professional regions rather than slash a western licence. The Welsh Rugby Union recently posted an £18m loss and plans to reduce the professional setup from four teams to three.",
-      "source": "BBC Rugby Union",
+      "heading": "Wales scrum-half Reuben Morgan-Williams limps off in Ospreys’ heavy defeat",
+      "kicker": "Injury concern",
+      "body": "Wales scrum-half Reuben Morgan-Williams was forced off with an injury just before half-time during Ospreys’ 45-7 home defeat to Leinster on Friday. The setback adds to Ospreys' ongoing selection challenges, with head coach Mark Jones already managing the long-term absence of Wales fly-half Dan Edwards, who is sidelined for up to 12 weeks following ankle surgery. Ospreys are now actively assessing the market for experienced cover at half-back to bolster their squad during this demanding period of the season.",
+      "source": "WalesOnline",
       "lead": {
-        "candidate": 1,
-        "why": "Former captain Alun Wyn Jones issued a high-profile warning that Welsh domestic rugby sits on a precipice ahead of January's crucial WRU summit."
+        "candidate": 2,
+        "why": "The injury to a Wales international during a club fixture is a fresh development affecting national team personnel."
       },
-      "leadLink": "https://www.bbc.co.uk/sport/rugby-union/articles/ck62p0gy733ro?at_medium=RSS&at_campaign=rss",
+      "leadLink": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-soundly-beaten-leinster-wales-35013602",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "Welsh rugby has chance to draw a line, says Jones",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/ck62p0gy733ro?at_medium=RSS&at_campaign=rss",
-          "score": 48,
+          "score": 84.4,
+          "corroboration": 2,
+          "outlets": [
+            "bbc",
+            "search"
+          ],
+          "fresh": true
+        },
+        {
+          "title": "Ospreys soundly beaten by Leinster as Wales star limps off",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-soundly-beaten-leinster-wales-35013602",
+          "score": 41.3,
           "corroboration": 1,
           "outlets": [
-            "bbc"
+            "walesonline"
           ],
           "fresh": true
         },
         {
           "title": "Tickets now on sale for Wales’s two home fixtures in men’s U20 Six Nations",
           "link": "https://www.wru.wales/2026/12/tickets-now-on-sale-for-waless-two-home-fixtures-in-mens-u20-six-nations/",
-          "score": 37.8,
+          "score": 33.9,
+          "corroboration": 1,
+          "outlets": [
+            "wru"
+          ],
+          "fresh": true
+        },
+        {
+          "title": "Cup fever spreading across Wales as the 'Road to the Finals' continues",
+          "link": "https://www.wru.wales/2026/12/cup-fever-spreading-across-wales-as-the-road-to-the-finals-continues/",
+          "score": 25.4,
           "corroboration": 1,
           "outlets": [
             "wru"
@@ -485,35 +513,12 @@
         {
           "title": "Welsh boys back for Ospreys as they tackle URC champions at St Helen's",
           "link": "https://www.wru.wales/2026/12/welsh-boys-back-for-ospreys-as-they-tackle-urc-champions-at-st-helens/",
-          "score": 27,
+          "score": 23.4,
           "corroboration": 1,
           "outlets": [
             "wru"
           ],
           "fresh": true
-        },
-        {
-          "title": "Three Welsh rugby figures step down from roles in big shake-up",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131e5642274464898b62817c592a20&url=https%3a%2f%2fwww.msn.com%2fen-gb%2fnews%2fother%2fthree-welsh-rugby-figures-step-down-from-roles-in-big-shake-up%2far-AA2iRDkP&c=5270524160023286307&mkt=en-us",
-          "score": 21.1,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": true
-        },
-        {
-          "title": "How to watch Wales v Japan: Free streams, TV channels, preview, line-ups for Nations Championship 9th place showdown",
-          "link": "https://www.rugbyworld.com/countries/rest-of-the-world/watch-wales-japan-nations-championship-finals-weekend-2026-free-187029",
-          "score": 84,
-          "corroboration": 4,
-          "outlets": [
-            "rugbyworld",
-            "rte",
-            "rugbyasia247",
-            "search"
-          ],
-          "fresh": false
         }
       ]
     },
@@ -523,32 +528,32 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Argentina will face New Zealand in United States during 2027 Rugby Championship",
-      "kicker": "2027 Schedule",
-      "body": "Los Pumas will face New Zealand in the United States during the 2027 Rugby Championship, marking the third time Argentina have shifted a tournament home fixture to a neutral venue. The back-to-back clashes against the All Blacks in late August follow an opening leg in Australia and a home-and-away series against South Africa. Los Pumas previously hosted South Africa in London in 2025 and Australia in 2016.",
-      "source": "Americas Rugby News",
+      "heading": "Contepomi praises Argentina’s improved attacking display in victory over Scotland",
+      "kicker": "Autumn review",
+      "body": "Following a challenging autumn period, Argentina finished their season on a positive note by securing 7th place in the inaugural Nations Championship with a 34-26 win over Scotland. The victory highlighted a significant improvement in both attack and defence from earlier fixtures against France, Italy and Ireland. The match featured a standout performance from the pack and clinical finishing, including a decisive 59th-minute try from number eight Juan Martín Scelzo, who exploited a gap to help seal the result at Twickenham.",
+      "source": "Rugbyrama",
       "lead": {
-        "candidate": 1,
-        "why": "First time an Argentina fixture in the 2027 Rugby Championship will be hosted in the United States."
+        "candidate": 2,
+        "why": "This story focuses on the team's tactical performance and successful conclusion to the autumn campaign rather than the previously reported scheduling news."
       },
-      "leadLink": "https://www.americasrugbynews.com/2026/12/03/usa-to-host-argentina-pumas-vs-new-zealand-all-blacks-2027/",
+      "leadLink": "https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-le-coup-de-griffe-des-pumas-largentine-sest-reprise-face-a-lecosse-13677339.php",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "USA to host Argentina Pumas vs New Zealand All Blacks 2027",
           "link": "https://www.americasrugbynews.com/2026/12/03/usa-to-host-argentina-pumas-vs-new-zealand-all-blacks-2027/",
-          "score": 34.2,
+          "score": 32,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
           ],
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "Championnat des Nations - \"Le coup de griffe des Pumas\" : l&#039;Argentine s&#039;est reprise face à l&#039;Écosse",
           "link": "https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-le-coup-de-griffe-des-pumas-largentine-sest-reprise-face-a-lecosse-13677339.php",
-          "score": 5.8,
+          "score": 5,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -558,7 +563,7 @@
         {
           "title": "Los Pumas 7's Claim Silver in Dubai",
           "link": "https://www.americasrugbynews.com/2026/11/29/los-pumas-7s-claim-silver-in-dubai/",
-          "score": 4.8,
+          "score": 4.6,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
@@ -568,7 +573,7 @@
         {
           "title": "Argentina Conclude 2026 in fine form with good win over Scotland",
           "link": "https://www.americasrugbynews.com/2026/11/29/argentina-conclude-2026-in-fine-form-with-good-win-over-scotland/",
-          "score": 4.1,
+          "score": 4,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
@@ -593,18 +598,28 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Angus Crichton signs Waratahs deal to pursue Wallabies World Cup dream",
-      "kicker": "Code switch",
-      "body": "Rugby Australia has unveiled a deal for league forward Angus Crichton to join the NSW Waratahs in 2027 ahead of the home World Cup. The 29-year-old, who grew up playing union, will move to Dan McKellar's side following the 2026 season. Crichton admitted playing in the Waratahs jersey is \"something special\" after holding a childhood dream to represent the Wallabies.",
-      "source": "The Roar",
+      "heading": "Critics question Wallabies identity following underwhelming Nations Championship campaign results",
+      "kicker": "Coaching scrutiny",
+      "body": "Following a disappointing Nations Championship where the Wallabies suffered defeats to England, Scotland and Ireland, former player Simon Poidevin has expressed disquiet regarding the team's current tactical direction. Poidevin criticised the reliance on \"bash and barge\" tactics, arguing that success requires a return to a traditional running style. With the Wallabies currently struggling for consistency, concerns remain over the squad’s ability to perform ahead of next year's home World Cup as they continue to face questions regarding their long-term identity.",
+      "source": "Planet Rugby",
       "lead": {
-        "candidate": 2,
-        "why": "Angus Crichton's code switch to Rugby Union and the Waratahs is the primary reported news event."
+        "candidate": 1,
+        "why": "The piece addresses ongoing criticism regarding the Wallabies' recent Nations Championship performance and the search for a distinct identity."
       },
-      "leadLink": "https://www.theroar.com.au/2026/01/21/wallabies-strike-major-blow-for-world-cup-with-crichton-hopping-codes/",
+      "leadLink": "https://www.planetrugby.com/news/opinion-wallabies-a-pale-imitation-of-a-good-team-as-dinosaurs-only-critical-because-they-care",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
+        {
+          "title": "Opinion: Wallabies a pale imitation of a good team as 'dinosaurs' only critical because they care",
+          "link": "https://www.planetrugby.com/news/opinion-wallabies-a-pale-imitation-of-a-good-team-as-dinosaurs-only-critical-because-they-care",
+          "score": 34.5,
+          "corroboration": 1,
+          "outlets": [
+            "planetrugby"
+          ],
+          "fresh": true
+        },
         {
           "title": "Is Australia ready for biggest World Cup ever with Wallabies well and truly stuck in second tier of teams",
           "link": "https://www.theroar.com.au/2026/01/22/is-australia-ready-for-biggest-world-cup-ever-with-wallabies-well-and-truly-stuck-in-second-tier-of-teams/",
@@ -627,8 +642,8 @@
         },
         {
           "title": "Wallabies soak up Gallipoli experience ahead of ANZAC Test",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131ee939c0492696c991d54f9ab492&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
-          "score": 9.3,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b137521bea04547aac61504a1ce3b56&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
+          "score": 8.1,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -637,18 +652,8 @@
         },
         {
           "title": "Rhani Hagan in line for Australia Sevens debut in Cape Town",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131ee939c0492696c991d54f9ab492&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2frhani-hagan-in-line-for-australia-sevens-debut-in-cape-town-2026122&c=16808753101465384664&mkt=en-us",
-          "score": 7.3,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "How Rugby Australia is developing the next generation of First Nations talent",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131ee939c0492696c991d54f9ab492&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fhow-rugby-australia-is-growing-the-next-generation-of-first-nations-talent-2026122&c=6242313882523292810&mkt=en-us",
-          "score": 5.3,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b137521bea04547aac61504a1ce3b56&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2frhani-hagan-in-line-for-australia-sevens-debut-in-cape-town-2026122&c=16808753101465384664&mkt=en-us",
+          "score": 6.3,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -662,27 +667,27 @@
       "quiet": true,
       "rung": "storyline",
       "storyline": {
-        "subject": "The 2026 World Rugby Men's 15s Player of the Year award",
-        "resolution": "until World Rugby announces the winner of the 2026 Men's 15s Player of the Year award",
-        "recheckHits": 9
+        "subject": "Steve Tandy's Wales team selection to face Japan",
+        "resolution": "until Steve Tandy officially announces Wales' team lineup to face Japan",
+        "recheckHits": 10
       },
       "dataAngle": null,
-      "heading": "Kubota's Malcolm Marx misses out as Jordie Barrett claims World Player award",
-      "kicker": "WORLD AWARDS",
-      "body": "New Zealand’s Jordie Barrett was crowned the 2026 World Rugby Men’s 15s Player of the Year earlier this week, beating a shortlist that included Kubota Spears hooker Malcolm Marx. The win concludes an awards cycle where Japan remained unrepresented following a difficult Nations Championship campaign that ended in 10th place. While Marx missed out on a second consecutive title, the Springboks star now prepares for his final season in Japan before joining the Bulls. He remains a key figure for the League One campaign starting next week.",
-      "source": "Rugby Asia 247",
+      "heading": "Japan reflects on Nations Championship campaign after finishing 10th of 12",
+      "kicker": "Tournament review",
+      "body": "Japan concluded their inaugural Nations Championship campaign in 10th place following a 40-10 defeat to Wales in the 9th-place final at Twickenham. The loss capped a difficult tournament for the Brave Blossoms, who finished with a record of one win and five defeats across their six fixtures. After facing intense pressure throughout the autumn, the side will now look to regroup following a campaign that saw them concede 261 points while recording 103 points in their favour.",
+      "source": "BBC Rugby Union",
       "lead": {
-        "candidate": 1,
-        "why": "It resolves the tracked storyline regarding the 2026 World Rugby Player of the Year award by confirming the winner and the status of nominees."
+        "candidate": 3,
+        "why": "The edition reflects on the conclusion of Japan's Nations Championship campaign following their final-place playoff match."
       },
-      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131f2f529e48e180f8eebc81c7703c&url=https%3a%2f%2fsports.yahoo.com%2fgeneral%2farticles%2f10-players-watch-japan-rugby-040153118.html&c=7766252446338111763&mkt=en-us",
+      "leadLink": "https://www.bbc.co.uk/sport/rugby-union/videos/cw987djzvdmjo?at_medium=RSS&at_campaign=rss",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "10 Players To Watch In Japan Rugby League One This Season",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131f2f529e48e180f8eebc81c7703c&url=https%3a%2f%2fsports.yahoo.com%2fgeneral%2farticles%2f10-players-watch-japan-rugby-040153118.html&c=7766252446338111763&mkt=en-us",
-          "score": 12.6,
+          "title": "10 players to watch in Japan Rugby League One this season",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b137536c805455fbc3b91bf523d6b28&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2f10-players-to-watch-in-japan-rugby-league-one-this-season%2far-AA2iPe7V&c=1291976806542712309&mkt=en-us",
+          "score": 11.9,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -691,7 +696,7 @@
         },
         {
           "title": "[Rugby] Japan National Team Suffers Crushing Defeat to Scotland: A Disgraceful Record of Conceding 60 Points in Two Consecutive Matches Following the England Game",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131f2f529e48e180f8eebc81c7703c&url=https%3a%2f%2fnote.com%2fganbarail_9%2fn%2fn8b1fedaf5f0f%3fhl%3den&c=11631346393826186946&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b137536c805455fbc3b91bf523d6b28&url=https%3a%2f%2fnote.com%2fganbarail_9%2fn%2fn8b1fedaf5f0f%3fhl%3den&c=11631346393826186946&mkt=en-us",
           "score": 1.1,
           "corroboration": 1,
           "outlets": [
@@ -711,7 +716,7 @@
         },
         {
           "title": "Scotland thrash Japan 67-5 as McConnell and Graham hit rugby hat tricks",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131f2f529e48e180f8eebc81c7703c&url=https%3a%2f%2fwww.nbcsports.com%2frugby%2fnews%2fscotland-thrash-japan-67-5-as-mcconnell-and-graham-hit-rugby-hat-tricks&c=11877382890313292681&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b137536c805455fbc3b91bf523d6b28&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fscotland-thrash-japan-67-5-as-mcconnell-and-graham-hit-rugby-hat-tricks%2far-AA2hWuDr&c=6663027401162017644&mkt=en-us",
           "score": 0.6,
           "corroboration": 1,
           "outlets": [
@@ -720,14 +725,18 @@
           "fresh": false
         },
         {
-          "title": "England vs Japan LIVE: Rugby result, latest updates and reaction after Will Joseph stars in rout",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131f2f529e48e180f8eebc81c7703c&url=https%3a%2f%2fwww.standard.co.uk%2fsport%2frugby%2fengland-vs-japan-live-stream-score-latest-updates-result-b1304880.html&c=9122363223331075316&mkt=en-us",
-          "score": 0.5,
-          "corroboration": 1,
+          "title": "How to watch Wales v Japan: Free streams, TV channels, preview, line-ups for Nations Championship 9th place showdown",
+          "link": "https://www.rugbyworld.com/countries/rest-of-the-world/watch-wales-japan-nations-championship-finals-weekend-2026-free-187029",
+          "score": 29.4,
+          "corroboration": 4,
           "outlets": [
+            "rugbyworld",
+            "rte",
+            "rugbyasia247",
             "search"
           ],
-          "fresh": false
+          "fresh": false,
+          "otherTeam": "Wales"
         }
       ]
     },
@@ -737,22 +746,32 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Ruben Love reveals Springboks fans made death threats during South Africa series",
-      "kicker": "Security threat",
-      "body": "Fly-half Ruben Love has revealed that he and his family were targeted with death threats by Springboks supporters during the recent tour of South Africa. Speaking on the Sport Nation Mornings podcast, Love described a hostile atmosphere where individuals gathered outside the All Blacks' hotel shouting specific threats against him and his partner. The playmaker noted that security concerns forced the squad to remain hotel-bound throughout the trip. Currently recovering from injury, Love is targeting a return for the 2027 World Cup.",
-      "source": "OnRugby",
+      "heading": "Peter Lakai and Wallace Sititi earn high praise in forwards ratings",
+      "kicker": "Player ratings",
+      "body": "Peter Lakai and Wallace Sititi have emerged as the standout performers in the All Blacks’ forward pack following the November international campaign. Analysts highlighted Lakai’s stellar contributions in Cardiff and London, while Sititi solidified his position at number eight in the absence of Ardie Savea, earning credit for his work on both sides of the ball. Other forwards including Anton Segner and Fabian Holland were also noted for their strong finishes to the year during the recent test window.",
+      "source": "Planet Rugby",
       "lead": {
-        "candidate": 1,
-        "why": "This is a significant first-person revelation from a current All Black regarding personal safety and the intensity of the South African rivalry."
+        "candidate": 3,
+        "why": "This provides a fresh, analytical look at individual player performances from the recent November campaign."
       },
-      "leadLink": "https://www.onrugby.it/2026/12/04/all-blacks-ruben-love-durante-la-serie-col-sudafrica-i-loro-tifosi-hanno-minacciato-me-e-la-mia-famiglia/",
+      "leadLink": "https://www.planetrugby.com/news/all-blacks-forwards-november-ratings-stellar-peter-lakai-while-wallace-sititi-impresses-in-ardie-saveas-absence",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
+        {
+          "title": "Springboks fans target All Blacks' partner and plan for Wales star revealed",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/springboks-fans-target-blacks-partner-35012834",
+          "score": 35.8,
+          "corroboration": 1,
+          "outlets": [
+            "walesonline"
+          ],
+          "fresh": true
+        },
         {
           "title": "All Blacks, Ruben Love: \"Durante la serie col Sudafrica i loro tifosi hanno minacciato me e la mia famiglia\"",
           "link": "https://www.onrugby.it/2026/12/04/all-blacks-ruben-love-durante-la-serie-col-sudafrica-i-loro-tifosi-hanno-minacciato-me-e-la-mia-famiglia/",
-          "score": 39.7,
+          "score": 35.4,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -760,9 +779,9 @@
           "fresh": true
         },
         {
-          "title": "All Blacks backline's November ratings: Jordie Barrett the 'clear standout' in a sea of mediocrity",
-          "link": "https://www.planetrugby.com/news/all-blacks-backlines-november-ratings-jordie-barrett-the-clear-standout-in-a-sea-of-mediocrity",
-          "score": 23.9,
+          "title": "All Blacks forwards' November ratings: 'Stellar' Peter Lakai while Wallace Sititi impresses in Ardie Savea's absence",
+          "link": "https://www.planetrugby.com/news/all-blacks-forwards-november-ratings-stellar-peter-lakai-while-wallace-sititi-impresses-in-ardie-saveas-absence",
+          "score": 29.9,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -772,27 +791,17 @@
         {
           "title": "USA to host Argentina Pumas vs New Zealand All Blacks 2027",
           "link": "https://www.americasrugbynews.com/2026/12/03/usa-to-host-argentina-pumas-vs-new-zealand-all-blacks-2027/",
-          "score": 23.5,
+          "score": 22,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
           ],
-          "fresh": true
+          "fresh": false
         },
         {
-          "title": "Studies find New Zealand rugby players more likely to die of neurodegenerative disease",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b131fbdea064d46b5f038ff066a77d3&url=https%3a%2f%2fwww.nytimes.com%2fathletic%2f7835911%2f2026%2f12%2f04%2fnew-zealand-rugby-alzheimers-neurodegenerative-disease-study%2f&c=12174957378928176014&mkt=en-us",
-          "score": 19.2,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": true
-        },
-        {
-          "title": "Sir Steve Hansen: All Blacks have 'big chance' of Rugby World Cup success but there is one 'problem'",
-          "link": "https://www.planetrugby.com/news/sir-steve-hansen-all-blacks-have-big-chance-of-rugby-world-cup-success-but-there-is-one-problem",
-          "score": 17.8,
+          "title": "All Blacks backline's November ratings: Jordie Barrett the 'clear standout' in a sea of mediocrity",
+          "link": "https://www.planetrugby.com/news/all-blacks-backlines-november-ratings-jordie-barrett-the-clear-standout-in-a-sea-of-mediocrity",
+          "score": 21.4,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -807,22 +816,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Rassie Erasmus and Kurt-Lee Arendse banned after Nations Championship final defeat",
-      "kicker": "Disciplinary blow",
-      "body": "World Rugby has handed head coach Rassie Erasmus a six-match suspension following his public criticism of officiating during the Nations Championship. An independent panel ruled his suggestions of match manipulation constituted an unacceptable attack on the competence of officials. On the field, wing Kurt-Lee Arendse received a three-week ban for a dangerous hip-drop tackle on Louis Bielle-Biarrey during the 34-40 final defeat to France. He joins Jasper Wiese and Marco van Staden on the sidelines, with the pair serving four-week and three-match suspensions respectively for tournament red cards.",
-      "source": "WalesOnline",
+      "heading": "Ruben Love reveals death threats from South Africa fans during tour",
+      "kicker": "Fan hostility",
+      "body": "All Blacks fly-half Ruben Love has disclosed that he and his family received death threats from South African supporters during the recent international series. The Hurricanes star, who was confined to the team hotel over security concerns, stated that individuals outside the facility targeted him and his partner by name. Love described the experience as a significant mental challenge that forced him to grow as a leader, marking a difficult period during his debut season as the All Blacks' primary No 10.",
+      "source": "Planet Rugby",
       "lead": {
-        "candidate": 3,
-        "why": "It reports the specific confirmation of multiple player bans and the length of Rassie Erasmus' suspension following the tournament final."
+        "candidate": 2,
+        "why": "It reports a fresh, serious development regarding hostile fan behaviour towards international players."
       },
-      "leadLink": "https://www.walesonline.co.uk/sport/rugby/rugby-news/eight-banned-world-rugby-crackdown-35010526",
+      "leadLink": "https://www.planetrugby.com/news/ruben-love-reveals-death-threats-from-springboks-fans-and-what-he-learned-from-the-tour",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Mallett: Boks must get flyhalf call right",
           "link": "https://www.sarugbymag.co.za/mallett-boks-must-get-flyhalf-call-right/",
-          "score": 45.9,
+          "score": 42.6,
           "corroboration": 1,
           "outlets": [
             "sarugbymag"
@@ -832,7 +841,7 @@
         {
           "title": "Ruben Love reveals death threats from Springboks fans and what he learned from the tour",
           "link": "https://www.planetrugby.com/news/ruben-love-reveals-death-threats-from-springboks-fans-and-what-he-learned-from-the-tour",
-          "score": 40.6,
+          "score": 37.4,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -842,7 +851,17 @@
         {
           "title": "Eight banned as World Rugby crackdown sees Springboks stars and coaches punished",
           "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/eight-banned-world-rugby-crackdown-35010526",
-          "score": 40.1,
+          "score": 37,
+          "corroboration": 1,
+          "outlets": [
+            "walesonline"
+          ],
+          "fresh": true
+        },
+        {
+          "title": "Springboks fans target All Blacks' partner and plan for Wales star revealed",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/springboks-fans-target-blacks-partner-35012834",
+          "score": 35.8,
           "corroboration": 1,
           "outlets": [
             "walesonline"
@@ -852,20 +871,10 @@
         {
           "title": "Fickou to Boks: Know how to be a good loser",
           "link": "https://www.sarugbymag.co.za/fickou-boks-know-good-loser/",
-          "score": 32.5,
+          "score": 29.4,
           "corroboration": 1,
           "outlets": [
             "sarugbymag"
-          ],
-          "fresh": true
-        },
-        {
-          "title": "All Blacks, Ruben Love: \"Durante la serie col Sudafrica i loro tifosi hanno minacciato me e la mia famiglia\"",
-          "link": "https://www.onrugby.it/2026/12/04/all-blacks-ruben-love-durante-la-serie-col-sudafrica-i-loro-tifosi-hanno-minacciato-me-e-la-mia-famiglia/",
-          "score": 31.8,
-          "corroboration": 1,
-          "outlets": [
-            "onrugby"
           ],
           "fresh": true
         }
@@ -874,27 +883,27 @@
   ],
   "world": [
     {
-      "team": "South Africa",
-      "text": "South Africa coach Rassie Erasmus handed six-match ban for officiating criticism."
+      "team": "France",
+      "text": "France beat South Africa to finish year world number one."
     },
     {
-      "team": "Japan",
-      "text": "New Zealand’s Jordie Barrett named 2026 World Rugby Player of the Year."
+      "team": "Argentina",
+      "text": "Argentina defeat Scotland 34-26 in Nations Championship playoff."
     },
     {
-      "team": "Ireland",
-      "text": "Ireland beat Australia 38-14 in Nations Championship."
+      "team": "Italy",
+      "text": "Italy beat Fiji 23-21 in Nations Championship eleventh-place playoff."
     },
     {
       "team": "Wales",
-      "text": "Welsh Rugby Union plans to reduce professional regions to three."
+      "text": "Wales scrum-half Reuben Morgan-Williams injured in Ospreys club match."
     }
   ],
   "model": {
-    "servedBy": "gemini-3.5-flash",
+    "servedBy": "gemini-3.1-flash-lite",
     "onLastRung": false,
-    "calls": 30,
-    "rejections": 5,
+    "calls": 40,
+    "rejections": 10,
     "plan": {
       "writer": "gemini",
       "checker": "gemini",
@@ -905,17 +914,11 @@
     },
     "anthropic": null,
     "gemini": {
-      "calls": 30,
-      "rejections": 5,
-      "servedBy": "gemini-3.5-flash",
+      "calls": 40,
+      "rejections": 10,
+      "servedBy": "gemini-3.1-flash-lite",
       "onLastRung": false
     }
   },
-  "worldDropped": [
-    {
-      "team": "England",
-      "text": "England’s Ben Earl selected in World Rugby Dream Team",
-      "problem": "the England briefing is about the women's / age-grade side and the line does not say so"
-    }
-  ]
+  "worldDropped": []
 }
