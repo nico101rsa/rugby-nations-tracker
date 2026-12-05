@@ -1,34 +1,39 @@
 {
   "date": "2026-12-06",
   "counts": {
-    "editions": 12,
+    "editions": 11,
     "quiet": 1,
     "storyline": 1,
     "dataEdition": 0,
-    "failed": 0,
+    "failed": 1,
     "noLead": 0,
     "repeatLead": 3,
     "world": 3
   },
-  "failed": [],
+  "failed": [
+    {
+      "team": "Argentina",
+      "reason": "fact-check failed after 3 revisions: The editorial mandate states that the Puma Watch app is for men's 15s only; this edition includes a story about men's 7s."
+    }
+  ],
   "teams": [
     {
       "team": "Fiji",
       "quiet": true,
       "rung": "storyline",
       "storyline": {
-        "subject": "Italy’s squad selection and the return of key players for the Fiji Test",
-        "resolution": "until Gonzalo Quesada announces the Italy starting XV to face Fiji",
-        "recheckHits": 0
+        "subject": "World Rugby's governance investigation into Oceania Rugby",
+        "resolution": "until World Rugby concludes its investigation and decides whether to reinstate Oceania Rugby to its Council",
+        "recheckHits": 5
       },
       "dataAngle": null,
-      "heading": "Fiji conclude Nations Championship campaign after tight play-off defeat against Italy",
-      "kicker": "Play-off recap",
-      "body": "Italy's squad selection storyline resolved when Gonzalo Quesada's side met Fiji in the Nations Championship 11th-place play-off. The Azzurri edged a 23-21 victory to secure 11th place, leaving the Flying Fijians bottom of the 12-team standings. Fiji finished their campaign with one win and five defeats from six fixtures, having previously beaten Italy in Udine during the pool phase prior to the play-off decider.",
-      "source": "OnRugby",
+      "heading": "John Sanday confirms Fiji targeting European venues for 2028 home fixtures",
+      "kicker": "Financial Strategy",
+      "body": "Following the unprecedented financial returns from hosting Nations Championship matches in the United Kingdom this year, Fiji Rugby Union president John Sanday has initiated negotiations to stage the team’s 2028 home series in Europe. The 2026 summer fixtures against Wales, England and Scotland generated 7.8 million Fijian dollars in profit, a historic high for the federation. Sanday plans to use these funds to develop a new international facility in Saweni while continuing the lucrative European hosting model with France, Ireland and Italy.",
+      "source": "Islands Business",
       "lead": {
         "candidate": 1,
-        "why": "Returning to the resolved storyline on Italy's squad selection for the Fiji play-off."
+        "why": "The FRU president has confirmed plans to host future home matches in Europe following the record-breaking financial success of the 2026 campaign."
       },
       "leadLink": "https://www.onrugby.it/2026/12/03/nations-championship-2028-le-fiji-potrebbero-giocare-in-europa-le-sfide-di-luglio-con-italia-irlanda-e-francia/",
       "repeatLead": null,
@@ -37,7 +42,7 @@
         {
           "title": "Nations Championship 2028: le Fiji potrebbero giocare in Europa le sfide di luglio con Italia, Irlanda e Francia",
           "link": "https://www.onrugby.it/2026/12/03/nations-championship-2028-le-fiji-potrebbero-giocare-in-europa-le-sfide-di-luglio-con-italia-irlanda-e-francia/",
-          "score": 11.5,
+          "score": 11.1,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -46,18 +51,8 @@
         },
         {
           "title": "Fiji rugby halts daytime outdoor training due to El Ni&#241;o drought",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b146d81cc784176bfac27872581c971&url=https%3a%2f%2fwww.msn.com%2fen-nz%2fnews%2fnational%2ffiji-rugby-halts-daytime-outdoor-training-due-to-el-ni%25C3%25B1o-drought%2far-AA2iDBv2&c=1643731360972253155&mkt=en-us",
-          "score": 2.9,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Fiji Defeats New Zealand, Clinches Back-To-Back Gold Medals in Rugby 7s",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b146d81cc784176bfac27872581c971&url=https%3a%2f%2fwww.nbcolympics.com%2fnews%2ffiji-defeats-new-zealand-clinches-back-back-gold-medals-rugby-7s&c=3883552262699688430&mkt=en-us",
-          "score": 1.6,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1489a30d6149da933204cf7c9e048b&url=https%3a%2f%2fwww.msn.com%2fen-nz%2fnews%2fnational%2ffiji-rugby-halts-daytime-outdoor-training-due-to-el-ni%25C3%25B1o-drought%2far-AA2iDBv2&c=1643731360972253155&mkt=en-us",
+          "score": 2.8,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -66,7 +61,7 @@
         },
         {
           "title": "Italy snap 7-match skid and survive late Fiji charge for Nations Championship rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b146d81cc784176bfac27872581c971&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1489a30d6149da933204cf7c9e048b&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
           "score": 1.5,
           "corroboration": 1,
           "outlets": [
@@ -75,8 +70,18 @@
           "fresh": false
         },
         {
-          "title": "Jake White named Fiji head coach ahead of 2027 Rugby World Cup",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b146d81cc784176bfac27872581c971&url=https%3a%2f%2fwww.news24.com%2fsport%2frugby%2fjake-white-named-fiji-head-coach-ahead-of-2027-rugby-world-cup-20261013-0304&c=4724479678069994935&mkt=en-us",
+          "title": "How Fiji’s historic Rugby World Cup victory left Australia facing the prospect of early elimination",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1489a30d6149da933204cf7c9e048b&url=https%3a%2f%2fwww.cnn.com%2f2023%2f09%2f18%2fsport%2ffiji-australia-rugby-world-cup-spt-intl&c=11727853525055730916&mkt=en-us",
+          "score": 1.3,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Fiji Defeats New Zealand, Clinches Back-To-Back Gold Medals in Rugby 7s",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1489a30d6149da933204cf7c9e048b&url=https%3a%2f%2fwww.nbcolympics.com%2fnews%2ffiji-defeats-new-zealand-clinches-back-back-gold-medals-rugby-7s&c=3883552262699688430&mkt=en-us",
           "score": 1.1,
           "corroboration": 1,
           "outlets": [
@@ -92,22 +97,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "George Furbank praised as November ratings detail England backline attacking progress",
-      "kicker": "Backline review",
-      "body": "George Furbank stood out in post-tournament reviews after providing vital playmaking from full-back, significantly unlocking Steve Borthwick's attack. By contrast, Freddie Steward suffered a difficult afternoon against New Zealand in the finals weekend loss after reclaiming the No. 15 jersey. Centre Will Joseph also caught the eye across November, scoring five tries against Japan and adapting seamlessly to the system, while wing Immanuel Feyi-Waboso managed only 40 minutes before picking up an ankle injury against Australia.",
-      "source": "Planet Rugby",
+      "heading": "Henry Pollock’s international future discussed amid potential interest from Scotland",
+      "kicker": "Selection speculation",
+      "body": "Speculation regarding Henry Pollock’s long-term international future has emerged, with the forward’s Scottish-born parents prompting questions about a potential switch. While the back-rower previously stated a desire to become a fixture in Steve Borthwick's England group, he has not categorically ruled out representing Scotland in the future. Reports suggest that as of now, the forward is not exploring a change of nationality and is targeting the 2027 World Cup with England.",
+      "source": "OnRugby",
       "lead": {
-        "candidate": 1,
-        "why": "Planet Rugby's fresh post-tournament ratings evaluate England's backline options following the Nations Championship."
+        "candidate": 2,
+        "why": "The report regarding Henry Pollock's international eligibility provides fresh, specific commentary on a player's future national allegiance."
       },
-      "leadLink": "https://www.planetrugby.com/news/england-backlines-november-ratings-borthwick-must-double-down-after-stars-shone-brightly-before-all-blacks-shocker",
+      "leadLink": "https://www.onrugby.it/2026/12/05/e-se-henry-pollock-cambiasse-nazionalita-non-giocando-piu-per-linghilterra/",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "England backline's November ratings: Borthwick must 'double down' after stars shone brightly before All Blacks shocker",
           "link": "https://www.planetrugby.com/news/england-backlines-november-ratings-borthwick-must-double-down-after-stars-shone-brightly-before-all-blacks-shocker",
-          "score": 32.3,
+          "score": 31,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -117,7 +122,7 @@
         {
           "title": "E se Henry Pollock cambiasse nazionalità non giocando più per l'Inghilterra?",
           "link": "https://www.onrugby.it/2026/12/05/e-se-henry-pollock-cambiasse-nazionalita-non-giocando-piu-per-linghilterra/",
-          "score": 23.4,
+          "score": 22.2,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -125,9 +130,20 @@
           "fresh": true
         },
         {
+          "title": "Sir John Kirwan: Record England loss 'a moment in time' as Nations Championship sets up 'a hell of a World Cup'",
+          "link": "https://www.planetrugby.com/news/sir-john-kirwan-record-england-loss-a-moment-in-time-as-nations-championship-sets-up-a-hell-of-a-world-cup",
+          "score": 49.2,
+          "corroboration": 2,
+          "outlets": [
+            "planetrugby",
+            "search"
+          ],
+          "fresh": false
+        },
+        {
           "title": "England forwards' November ratings: 'Outrageous' Ben Earl and 'massive' Maro Itoje lead the way",
           "link": "https://www.planetrugby.com/news/england-forwards-november-ratings-outrageous-ben-earl-and-massive-maro-itoje-lead-the-way",
-          "score": 35.6,
+          "score": 35,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -137,21 +153,10 @@
         {
           "title": "Inghilterra: Twickenham resta centrale, ma si guarda all'organizzazione di partite all'estero",
           "link": "https://www.onrugby.it/2026/12/03/inghilterra-twickenham-resta-centrale-ma-si-guarda-allorganizzazione-di-partite-allestero/",
-          "score": 32.2,
+          "score": 31.8,
           "corroboration": 1,
           "outlets": [
             "onrugby"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "England rips apart New Zealand 37-12 in record five-try statement rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b146e672bd447ddbe02130eb0cc013b&url=https%3a%2f%2fwww.nbcsports.com%2frugby%2fnews%2fengland-rips-apart-new-zealand-37-12-in-record-five-try-statement-rugby-win&c=18245559383146308403&mkt=en-us",
-          "score": 18.6,
-          "corroboration": 2,
-          "outlets": [
-            "bbc",
-            "search"
           ],
           "fresh": false
         }
@@ -163,22 +168,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "France announce CMA CGM as main shirt sponsor from July 2027",
-      "kicker": "Sponsorship deal",
-      "body": "The French Rugby Federation has officially confirmed Marseille-based shipping group CMA CGM as the new premium partner and front-of-shirt sponsor for les Bleus. Running from 1 July 2027 to 30 June 2029, the agreement replaces Altrad ahead of the 2027 World Cup in Australia. FFR president Florian Grill stated the deal is valued at no less than the previous €9 million annual contract, with the branding featuring on the men's national team jerseys.",
+      "heading": "Rugbyrama review confirms logic behind crucial officiating in France’s final victory",
+      "kicker": "Match analysis",
+      "body": "A detailed review of the Nations Championship final has shed light on key officiating calls, notably the disallowed first-half try for Antoine Dupont. Using spider-cam footage unavailable to television viewers, the TMO confirmed that the ball touched the Frenchman's arm before drifting forward. While the match featured several contentious moments during the 40-34 win over South Africa, this analysis identifies the decision as logically sound, providing objective clarity on one of the final's most debated flashpoints.",
       "source": "Rugbyrama",
       "lead": {
-        "candidate": 2,
-        "why": "Official announcement from the FFR naming CMA CGM as the new main shirt sponsor for les Bleus from July 2027."
+        "candidate": 1,
+        "why": "The report provides fresh analytical clarity on the controversial officiating decisions that defined the Nations Championship final."
       },
-      "leadLink": "https://www.rugbyrama.fr/2026/12/05/federation-francaise-de-rugby-cma-cgm-nouveau-partenaire-premium-des-equipes-de-france-a-partir-du-1er-juillet-2027-13687811.php",
+      "leadLink": "https://www.rugbyrama.fr/2026/12/05/championnat-des-nations-cinq-actions-passees-au-crible-une-seule-erreur-manifeste-on-a-revu-larbitrage-de-france-afrique-du-sud-avec-recul-et-13688097.php",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Championnat des Nations - Cinq actions passées au crible, une seule erreur manifeste : on a revu l&#039;arbitrage de France - Afrique du Sud avec recul et objectivité",
           "link": "https://www.rugbyrama.fr/2026/12/05/championnat-des-nations-cinq-actions-passees-au-crible-une-seule-erreur-manifeste-on-a-revu-larbitrage-de-france-afrique-du-sud-avec-recul-et-13688097.php",
-          "score": 41.9,
+          "score": 40.7,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -188,7 +193,7 @@
         {
           "title": "Fédération française de rugby - CMA CGM nouveau partenaire premium des équipes de France à partir du 1er juillet 2027",
           "link": "https://www.rugbyrama.fr/2026/12/05/federation-francaise-de-rugby-cma-cgm-nouveau-partenaire-premium-des-equipes-de-france-a-partir-du-1er-juillet-2027-13687811.php",
-          "score": 18.6,
+          "score": 17.6,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -198,7 +203,7 @@
         {
           "title": "Who won the Nations Championship Final? France seal title at the death against Springboks",
           "link": "https://www.rugbyworld.com/countries/france-countries/who-won-the-nations-championship-final-france-seal-title-at-the-death-against-springboks-187087",
-          "score": 71.1,
+          "score": 71,
           "corroboration": 4,
           "outlets": [
             "bbc",
@@ -211,7 +216,7 @@
         {
           "title": "Francia-Sudafrica: infortunio per Louis Bielle-Biarrey, squalifica per Kurt-Lee Arendse",
           "link": "https://www.onrugby.it/2026/12/03/francia-sudafrica-infortunio-per-louis-bielle-biarrey-squalifica-per-kurt-lee-arendse/",
-          "score": 52.8,
+          "score": 52.5,
           "corroboration": 2,
           "outlets": [
             "rugbyrama",
@@ -222,7 +227,7 @@
         {
           "title": "Loose Pass: Springboks-France saves Nations Championship 'overkill' and the difference between Arendse and Prendergast",
           "link": "https://www.planetrugby.com/news/loose-pass-springboks-france-saves-nations-championship-overkill-and-the-difference-between-arendse-and-prendergast",
-          "score": 46.2,
+          "score": 46,
           "corroboration": 2,
           "outlets": [
             "planetrugby",
@@ -238,22 +243,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Nigel Owens clarifies why Thomas Clarkson avoided dismissal for aggressive Wallabies clear-out",
-      "kicker": "Foul play review",
-      "body": "Former referee Nigel Owens has defended the decision not to sanction Ireland prop Thomas Clarkson for a contentious clear-out during the 38-14 victory over Australia. Analysing the incident on World Rugby’s Whistle Watch, Owens described the 71st-minute challenge on Fraser McReight as \"nothing more than a penalty,\" citing a lack of direct head contact. While Clarkson led with a tucked shoulder, Owens noted a legal wrap, justifying why Nika Amashukeli and the TMO declined to review the play during the Nations Championship finale.",
-      "source": "Planet Rugby",
+      "heading": "Irish provinces prepare for crucial domestic block as URC resumes competition",
+      "kicker": "URC RETURN",
+      "body": "The United Rugby Championship returns to the calendar this week, signalling a critical transition for Ireland’s provincial players following the conclusion of the Nations Championship. Having helped the national side secure fifth place with their victory over Australia in the final match, squad members must now quickly pivot their focus back to club objectives. With a demanding block of fixtures ahead for Munster, Ulster, Connacht, and Leinster, the shift in intensity marks a pivotal phase in the season for the national hopefuls.",
+      "source": "The42",
       "lead": {
-        "candidate": 5,
-        "why": "Nigel Owens provided a high-profile officiating breakdown of a controversial incident involving Thomas Clarkson that occurred during the final match against Australia."
+        "candidate": 1,
+        "why": "The return of the URC marks the immediate next phase for the Irish squad following the conclusion of the international window."
       },
-      "leadLink": "https://www.planetrugby.com/news/nigel-owens-explains-why-ireland-prop-escaped-punishment-for-contentious-clear-out",
+      "leadLink": "https://www.the42.ie/urc-return-irish-provinces-7248236-Dec2026/",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Irish provinces heading into crucial block as URC returns",
           "link": "https://www.the42.ie/urc-return-irish-provinces-7248236-Dec2026/",
-          "score": 78.8,
+          "score": 78.1,
           "corroboration": 2,
           "outlets": [
             "rte",
@@ -264,7 +269,7 @@
         {
           "title": "Ireland backline's November ratings: 'Career-defining' contributor helps Andy Farrell's Nations Championship attack rediscover its 'deadliness'",
           "link": "https://www.planetrugby.com/news/ireland-backlines-november-ratings-career-defining-contributor-helps-andy-farrells-nations-championship-attack-rediscover-its-deadliness",
-          "score": 69.8,
+          "score": 68.5,
           "corroboration": 2,
           "outlets": [
             "rte",
@@ -287,7 +292,7 @@
         {
           "title": "Absent Ireland star explains how 'dark mode' injury ordeal has now become ‘fire in the belly’",
           "link": "https://www.planetrugby.com/news/absent-ireland-star-explains-how-dark-mode-injury-ordeal-has-now-become-fire-in-the-belly",
-          "score": 21.5,
+          "score": 20.6,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -297,7 +302,7 @@
         {
           "title": "Nigel Owens explains why Ireland prop escaped punishment for contentious clear-out",
           "link": "https://www.planetrugby.com/news/nigel-owens-explains-why-ireland-prop-escaped-punishment-for-contentious-clear-out",
-          "score": 18.3,
+          "score": 17.7,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -312,22 +317,26 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Paolo Garbisi and Pietro Ceccarelli return to Top 14 starting lineups",
-      "kicker": "Selection Update",
-      "body": "Italian internationals Paolo Garbisi and Pietro Ceccarelli feature as starters for Perpignan in this weekend's Top 14 action. Following their recent international commitments, both players return to club duty for the fixture against Clermont. While other members of the national side remain sidelined or are being rested after the recent Nations Championship, these two are confirmed for selection. Coverage of the weekend's round notes that a lengthy injury list currently affects availability for many other Azzurri playing in the French league.",
+      "heading": "Italy international squad faces lengthy absence list after Nations Championship campaign",
+      "kicker": "Injury crisis",
+      "body": "A significant number of Azzurri players remain unavailable for club duty this weekend due to an extensive injury list following the Nations Championship. Head coach Gonzalo Quesada’s squad currently faces absences that include Tommaso Menoncello, Ignacio Brex, and Martin Page-Relo. Additionally, Domingo Miotti is currently sidelined despite his recent national team debut. These player absences coincide with a period where many of those who featured in the recent victory against Fiji are being rested by their respective Top 14 sides.",
       "source": "OnRugby",
       "lead": {
         "candidate": 1,
-        "why": "The update provides specific personnel news regarding current Italy squad members playing in the Top 14."
+        "why": "The report highlights the significant injury crisis facing the national squad alongside the return of limited players to club action."
       },
       "leadLink": "https://www.onrugby.it/2026/12/05/top-14-tanti-azzurri-a-riposo-gli-italiani-in-campo-nellundicesima-giornata/",
-      "repeatLead": null,
-      "noveltyRevised": false,
+      "repeatLead": {
+        "date": "2026-12-06",
+        "heading": "Paolo Garbisi and Pietro Ceccarelli return to Top 14 starting lineups",
+        "reason": "same source article"
+      },
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "Top 14, tanti azzurri a riposo: gli italiani in campo nell'undicesima giornata",
           "link": "https://www.onrugby.it/2026/12/05/top-14-tanti-azzurri-a-riposo-gli-italiani-in-campo-nellundicesima-giornata/",
-          "score": 24.3,
+          "score": 23.1,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -348,7 +357,7 @@
         {
           "title": "Rugby World Cup Hidden Gems – Canada vs Italy – RWC 2015",
           "link": "https://www.americasrugbynews.com/2026/12/03/rugby-world-cup-hidden-gems-canada-vs-italy-rwc-2015/",
-          "score": 16.8,
+          "score": 16.4,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
@@ -358,7 +367,7 @@
         {
           "title": "Italseven, a Dubai gli Azzurri chiudono al sesto posto",
           "link": "https://www.federugby.it/italseven-a-dubai-gli-azzurri-chiudono-al-sesto-posto/",
-          "score": 2.7,
+          "score": 2.6,
           "corroboration": 1,
           "outlets": [
             "federugby"
@@ -367,7 +376,7 @@
         },
         {
           "title": "Italy snap 7-match skid and survive late Fiji charge for Nations Championship rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b146faac2114fc08f28c6d7f42e6223&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148abf34754c3a8d5cc326e03da0b7&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
           "score": 2,
           "corroboration": 1,
           "outlets": [
@@ -383,17 +392,17 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Scotland finish eighth in Nations Championship following defeat to Argentina side",
-      "kicker": "Season review",
-      "body": "Scotland ended their inaugural Nations Championship campaign in eighth place after a 34-26 defeat to Argentina in the seventh-place play-off at Twickenham. Despite an early try from Jamie Dobie, Gregor Townsend’s side struggled to match the Pumas’ improvements in the scrum and lineout. Captain Rory Darge crossed for a second-half score, but Scotland could not capitalise on a temporary numerical advantage after a yellow card for Rodrigo Martínez, ultimately concluding the 2026 international calendar with four wins from six matches.",
-      "source": "Americas Rugby News",
+      "heading": "David Nucifora signs contract extension as Scotland high performance director",
+      "kicker": "High performance",
+      "body": "Scottish Rugby has secured the services of David Nucifora until the conclusion of the 2027 World Cup. The former Ireland high-performance chief, who initially signed a two-year deal in 2024, will continue his role in developing the national programme. Interim CEO David White noted that the extension provides essential stability for the team’s preparations, specifically referencing the upcoming 2027 tournament, where Scotland are set to face Ireland in their second pool match on 10 October at Perth Stadium.",
+      "source": "The42",
       "lead": {
-        "candidate": 5,
-        "why": "This provides necessary context on the most recent competitive outcome and final season standing."
+        "candidate": 3,
+        "why": "The extension of David Nucifora's contract represents a significant recent governance development for the national programme."
       },
-      "leadLink": "https://www.americasrugbynews.com/2026/11/29/argentina-conclude-2026-in-fine-form-with-good-win-over-scotland/",
+      "leadLink": "https://www.the42.ie/david-nucifora-rugby-scotland-7245735-Dec2026/",
       "repeatLead": null,
-      "noveltyRevised": true,
+      "noveltyRevised": false,
       "candidates": [
         {
           "title": "Watch Scotland v Argentina: Free streams, broadcasters, preview, line-ups for today's Nations Championship 7th place decider",
@@ -409,8 +418,8 @@
         },
         {
           "title": "Beyond Franco Smith: 5 coaches who could lead Scotland to the 2031 Rugby World Cup",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b147078e9d140219001f92734791963&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fbeyond-franco-smith-5-coaches-who-could-lead-scotland-to-the-2031-rugby-world-cup%2far-AA2iT9jB&c=9600580582168216993&mkt=en-us",
-          "score": 11.3,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148ae4d4cd4c6ca18f4180b11918c2&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fbeyond-franco-smith-5-coaches-who-could-lead-scotland-to-the-2031-rugby-world-cup%2far-AA2iT9jB&c=9600580582168216993&mkt=en-us",
+          "score": 10.9,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -420,7 +429,7 @@
         {
           "title": "David Nucifora extends stay with Scottish Rugby",
           "link": "https://www.the42.ie/david-nucifora-rugby-scotland-7245735-Dec2026/",
-          "score": 7.9,
+          "score": 7.8,
           "corroboration": 1,
           "outlets": [
             "the42"
@@ -429,8 +438,8 @@
         },
         {
           "title": "Scotland vs Argentina rugby: Kick-off time, TV channel, live stream, team news, lineups, h2h results, odds today",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b147078e9d140219001f92734791963&url=https%3a%2f%2fwww.standard.co.uk%2fsport%2frugby%2fscotland-vs-argentina-kick-off-time-lineups-team-news-tv-channel-live-stream-today-b1306604.html&c=4387588341657273338&mkt=en-us",
-          "score": 2.3,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148ae4d4cd4c6ca18f4180b11918c2&url=https%3a%2f%2fwww.standard.co.uk%2fsport%2frugby%2fscotland-vs-argentina-kick-off-time-lineups-team-news-tv-channel-live-stream-today-b1306604.html&c=4387588341657273338&mkt=en-us",
+          "score": 2.2,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -455,22 +464,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Wales winger Louis Rees-Zammit sidelined by knee injury at Bristol",
-      "kicker": "Injury concern",
-      "body": "Wales face early Six Nations anxiety after Louis Rees-Zammit was forced off at half-time during Bristol’s victory over Bath with a knee problem. Bristol director of rugby Pat Lam confirmed the injury, stating that the winger felt his knee “twinge” during the match. The 25-year-old, who starred during the November series, now joins a growing list of concerns for the national side. Ospreys scrum-half Reuben Morgan-Williams also faces a fitness wait after suffering a groin injury in Friday's loss to Leinster.",
-      "source": "BBC Rugby Union",
+      "heading": "Reuben Morgan-Williams joins growing injury list as Wales face uncertainty",
+      "kicker": "Injury blow",
+      "body": "Wales scrum-half Reuben Morgan-Williams faces an uncertain recovery timeline after sustaining a groin injury during Ospreys’ defeat to Leinster. Head coach Mark Jones described the 28-year-old’s condition as \"not very good\" following his departure before half-time. The injury compounds selection concerns for the national side, who are already managing an ankle injury to fly-half Dan Edwards and a long-term knee issue for Kieran Hardy. Medical staff are expected to provide a full diagnosis as regional sides navigate a congested pre-Six Nations schedule.",
+      "source": "OnRugby",
       "lead": {
-        "candidate": 1,
-        "why": "The report of a knee injury to a key starter like Louis Rees-Zammit ahead of the Six Nations is the most urgent news for Welsh fans."
+        "candidate": 2,
+        "why": "The injury to Morgan-Williams represents a distinct, fresh development in the national team's injury crisis that was not the focus of the previous day's headline."
       },
-      "leadLink": "https://www.bbc.co.uk/sport/rugby-union/articles/cw053v7j072zo?at_medium=RSS&at_campaign=rss",
+      "leadLink": "https://www.onrugby.it/2026/12/05/infortunio-al-ginocchio-per-louis-rees-zammit-il-galles-trema/",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "Rees-Zammit adds to Wales' Six Nations injury worry",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cw053v7j072zo?at_medium=RSS&at_campaign=rss",
-          "score": 38.4,
+          "score": 37.4,
           "corroboration": 1,
           "outlets": [
             "bbc"
@@ -478,19 +487,9 @@
           "fresh": true
         },
         {
-          "title": "Ospreys soundly beaten by Leinster as Wales star limps off",
-          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-soundly-beaten-leinster-wales-35013602",
-          "score": 33,
-          "corroboration": 1,
-          "outlets": [
-            "walesonline"
-          ],
-          "fresh": true
-        },
-        {
           "title": "Infortunio al ginocchio per Louis Rees-Zammit, il Galles trema",
           "link": "https://www.onrugby.it/2026/12/05/infortunio-al-ginocchio-per-louis-rees-zammit-il-galles-trema/",
-          "score": 21.8,
+          "score": 20.7,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -500,7 +499,7 @@
         {
           "title": "Welsh rugby has chance to draw a line, says Jones",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/ck62p0gy733ro?at_medium=RSS&at_campaign=rss",
-          "score": 36.8,
+          "score": 36.2,
           "corroboration": 1,
           "outlets": [
             "bbc"
@@ -508,86 +507,22 @@
           "fresh": false
         },
         {
+          "title": "Ospreys soundly beaten by Leinster as Wales star limps off",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ospreys-soundly-beaten-leinster-wales-35013602",
+          "score": 32.2,
+          "corroboration": 1,
+          "outlets": [
+            "walesonline"
+          ],
+          "fresh": false
+        },
+        {
           "title": "Tickets now on sale for Wales’s two home fixtures in men’s U20 Six Nations",
           "link": "https://www.wru.wales/2026/12/tickets-now-on-sale-for-waless-two-home-fixtures-in-mens-u20-six-nations/",
-          "score": 25.5,
+          "score": 24.8,
           "corroboration": 1,
           "outlets": [
             "wru"
-          ],
-          "fresh": false
-        }
-      ]
-    },
-    {
-      "team": "Argentina",
-      "quiet": false,
-      "rung": "news",
-      "storyline": null,
-      "dataAngle": null,
-      "heading": "USA to host Argentina versus New Zealand in 2027 Championship match",
-      "kicker": "Future fixtures",
-      "body": "Argentina are set to play New Zealand in the United States as part of the 2027 Rugby Championship. Reports indicate Miami is the intended venue for one of the two scheduled fixtures against the All Blacks, provisionally set for August. These matches will form part of the final rounds of an expanded tournament schedule, which commences earlier than traditional July tours. Argentina’s campaign will open with consecutive tests against Australia in Sydney and Townsville before facing South Africa.",
-      "source": "Americas Rugby News",
-      "lead": {
-        "candidate": 2,
-        "why": "The confirmed report of a high-profile 2027 Rugby Championship fixture in Miami is a significant development for the team's future schedule."
-      },
-      "leadLink": "https://www.americasrugbynews.com/2026/12/03/usa-to-host-argentina-pumas-vs-new-zealand-all-blacks-2027/",
-      "repeatLead": {
-        "date": "2026-12-05",
-        "heading": "Argentina to face New Zealand in Miami during 2027 Championship",
-        "reason": "same source article"
-      },
-      "noveltyRevised": false,
-      "candidates": [
-        {
-          "title": "Unbeaten Blitzboks outclass Argentina",
-          "link": "https://www.sarugbymag.co.za/unbeaten-blitzboks-outclass-argentina/",
-          "score": 26.2,
-          "corroboration": 1,
-          "outlets": [
-            "sarugbymag"
-          ],
-          "fresh": true
-        },
-        {
-          "title": "USA to host Argentina Pumas vs New Zealand All Blacks 2027",
-          "link": "https://www.americasrugbynews.com/2026/12/03/usa-to-host-argentina-pumas-vs-new-zealand-all-blacks-2027/",
-          "score": 27.3,
-          "corroboration": 1,
-          "outlets": [
-            "americasrugbynews"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Los Pumas 7's Claim Silver in Dubai",
-          "link": "https://www.americasrugbynews.com/2026/11/29/los-pumas-7s-claim-silver-in-dubai/",
-          "score": 4.2,
-          "corroboration": 1,
-          "outlets": [
-            "americasrugbynews"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Argentina Conclude 2026 in fine form with good win over Scotland",
-          "link": "https://www.americasrugbynews.com/2026/11/29/argentina-conclude-2026-in-fine-form-with-good-win-over-scotland/",
-          "score": 3.6,
-          "corroboration": 1,
-          "outlets": [
-            "americasrugbynews"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Championnat des Nations - \"Le coup de griffe des Pumas\" : l&#039;Argentine s&#039;est reprise face à l&#039;Écosse",
-          "link": "https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-le-coup-de-griffe-des-pumas-largentine-sest-reprise-face-a-lecosse-13677339.php",
-          "score": 3.3,
-          "corroboration": 1,
-          "outlets": [
-            "rugbyrama"
           ],
           "fresh": false
         }
@@ -599,32 +534,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Critics label Wallabies a pale imitation following Nations Championship campaign exit",
-      "kicker": "Team performance",
-      "body": "The Wallabies have been described as a pale imitation of a successful side after a Nations Championship campaign that saw them struggle for impact. While players have shown significant effort, commentators suggest the team lacks the real talent necessary to compete at a high level. Following losses to England, Scotland and Ireland, and a single win over Wales, the national setup faces ongoing scrutiny regarding its identity and the depth of its pathways as preparations continue for next year's home World Cup.",
-      "source": "Planet Rugby",
+      "heading": "Fraser McReight and Wallabies squad honour fallen soldiers at Gallipoli",
+      "kicker": "ANZAC Test",
+      "body": "Wallabies flanker Fraser McReight joined head coach Les Kiss and teammates Josh Canham and Josh Nasser to visit Anzac Cove and historic gravesites this week. The sombre tour aimed to provide the squad with a deeper understanding of the history ahead of the historic Bledisloe Cup Test on ANZAC Day in Brisbane. Reflecting on the visit, McReight stated, “Now to come here and to understand the history, it’s going to add so much more power to the chance to play.”",
+      "source": null,
       "lead": {
-        "candidate": 1,
-        "why": "This is a new opinion piece addressing the team's broader performance issues following the conclusion of the Nations Championship."
+        "candidate": 4,
+        "why": "This is the most recent significant event regarding the senior national squad, detailing their visit to Gallipoli to prepare for the upcoming ANZAC Test."
       },
-      "leadLink": "https://www.planetrugby.com/news/opinion-wallabies-a-pale-imitation-of-a-good-team-as-dinosaurs-only-critical-because-they-care",
+      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148b72086e402993d379bfc24533cd&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
       "repeatLead": {
-        "date": "2026-12-06",
-        "heading": "Simon Poidevin urges Wallabies to revive traditional Australian running rugby style",
+        "date": "2026-12-04",
+        "heading": "Fraser McReight reflects on Wallabies' recent Gallipoli tour before historic Test",
         "reason": "same source article"
       },
       "noveltyRevised": true,
       "candidates": [
-        {
-          "title": "Opinion: Wallabies a pale imitation of a good team as 'dinosaurs' only critical because they care",
-          "link": "https://www.planetrugby.com/news/opinion-wallabies-a-pale-imitation-of-a-good-team-as-dinosaurs-only-critical-because-they-care",
-          "score": 24.3,
-          "corroboration": 1,
-          "outlets": [
-            "planetrugby"
-          ],
-          "fresh": true
-        },
         {
           "title": "Is Australia ready for biggest World Cup ever with Wallabies well and truly stuck in second tier of teams",
           "link": "https://www.theroar.com.au/2026/01/22/is-australia-ready-for-biggest-world-cup-ever-with-wallabies-well-and-truly-stuck-in-second-tier-of-teams/",
@@ -632,6 +557,16 @@
           "corroboration": 1,
           "outlets": [
             "theroar"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Opinion: Wallabies a pale imitation of a good team as 'dinosaurs' only critical because they care",
+          "link": "https://www.planetrugby.com/news/opinion-wallabies-a-pale-imitation-of-a-good-team-as-dinosaurs-only-critical-because-they-care",
+          "score": 23.4,
+          "corroboration": 1,
+          "outlets": [
+            "planetrugby"
           ],
           "fresh": false
         },
@@ -647,8 +582,8 @@
         },
         {
           "title": "Wallabies soak up Gallipoli experience ahead of ANZAC Test",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b14712f04e54e86aaf30898dce7953b&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
-          "score": 5.7,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148b72086e402993d379bfc24533cd&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2fwallabies-soak-up-gallipoli-experience-ahead-of-anzac-test-2026122&c=809944089252382696&mkt=en-us",
+          "score": 5.5,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -657,8 +592,8 @@
         },
         {
           "title": "Rhani Hagan in line for Australia Sevens debut in Cape Town",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b14712f04e54e86aaf30898dce7953b&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2frhani-hagan-in-line-for-australia-sevens-debut-in-cape-town-2026122&c=16808753101465384664&mkt=en-us",
-          "score": 4.3,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148b72086e402993d379bfc24533cd&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2frhani-hagan-in-line-for-australia-sevens-debut-in-cape-town-2026122&c=16808753101465384664&mkt=en-us",
+          "score": 4.2,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -673,20 +608,16 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Timothy Lafaele and Japan-based stars face uncertain League One future",
-      "kicker": "Eligibility crisis",
-      "body": "Former Japan international Timothy Lafaele remains in limbo as new domestic rules threaten the playing future of naturalised stars. Under proposals set to take effect this December, players who do not meet strict residency requirements during their formative school years will be classified as foreigners. This shift limits opportunities for experienced talent within Japanese professional clubs. Representing 24 players in a pending legal challenge, lawyer Seiji Makino remains hopeful of a resolution through ongoing negotiations before the League One season commences.",
-      "source": null,
+      "heading": "Japan navigate player absences following Nations Championship campaign conclusion in London",
+      "kicker": "Squad update",
+      "body": "The Brave Blossoms conclude their Nations Championship campaign with notable personnel changes to the group. Following the tournament, it was confirmed that Dylan Riley left the squad for the birth of his son, while Ryosuke Iwaihara and Seina Kimura were ruled out following the previous loss to Scotland. Despite defensive challenges throughout the tournament, Japan maintained a competition-leading 93.9% lineout success rate, with Ben Gunter finishing as the team’s leader in both dominant tackles and jackals.",
+      "source": "Rugby Asia 247",
       "lead": {
-        "candidate": 3,
-        "why": "The eligibility crisis facing Timothy Lafaele is a significant ongoing development for domestic Japanese rugby ahead of the new League One season."
+        "candidate": 1,
+        "why": "The report provides a summary of internal squad changes and personnel absences following the conclusion of the Nations Championship."
       },
-      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1471581e0c45d1a68ae4af8f386700&url=https%3a%2f%2fwww.asahi.com%2fajw%2farticles%2f16770172&c=17550756643772749719&mkt=en-us",
-      "repeatLead": {
-        "date": "2026-12-04",
-        "heading": "Timothy Lafaele faces eligibility uncertainty as Japan Rugby League One begins",
-        "reason": "heading overlap 0.36"
-      },
+      "leadLink": "https://www.rugbyasia247.com/japan-brave-blossoms-vs-wales-nations-championship-2026-finals-preview/",
+      "repeatLead": null,
       "noveltyRevised": true,
       "candidates": [
         {
@@ -702,9 +633,9 @@
           "fresh": false
         },
         {
-          "title": "10 Players To Watch In Japan Rugby League One This Season",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1471581e0c45d1a68ae4af8f386700&url=https%3a%2f%2fwww.msn.com%2fen-us%2fsports%2frugby%2f10-players-to-watch-in-japan-rugby-league-one-this-season%2far-AA2iPe7V&c=6541378004037897061&mkt=en-us",
-          "score": 7.8,
+          "title": "10 players to watch in Japan Rugby League One this season",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148b9d26864d3c87c8d9bd9a957da4&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2f10-players-to-watch-in-japan-rugby-league-one-this-season%2far-AA2iPe7V&c=1291976806542712309&mkt=en-us",
+          "score": 7.5,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -712,9 +643,9 @@
           "fresh": false
         },
         {
-          "title": "RUGBY/ New rules leave former Japan rugby star Timothy Lafaele in limbo",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1471581e0c45d1a68ae4af8f386700&url=https%3a%2f%2fwww.asahi.com%2fajw%2farticles%2f16770172&c=17550756643772749719&mkt=en-us",
-          "score": 1.3,
+          "title": "Japan date starts pivotal month for Welsh rugby",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148b9d26864d3c87c8d9bd9a957da4&url=https%3a%2f%2fsports.yahoo.com%2farticles%2fjapan-date-starts-pivotal-month-062514832.html&c=12795189616855130737&mkt=en-us",
+          "score": 1.5,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -732,9 +663,9 @@
           "fresh": false
         },
         {
-          "title": "Will Joseph Scores 5 Tries As England Rugby Overwhelms Japan 78-15",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1471581e0c45d1a68ae4af8f386700&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fwill-joseph-scores-5-tries-as-england-rugby-overwhelms-japan-78-15%2far-AA2hrL5H&c=7335992725504959855&mkt=en-us",
-          "score": 0.3,
+          "title": "Scotland thrash Japan 67-5 as McConnell and Graham hit rugby hat tricks",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b148b9d26864d3c87c8d9bd9a957da4&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fscotland-thrash-japan-67-5-as-mcconnell-and-graham-hit-rugby-hat-tricks%2far-AA2hWuDr&c=6663027401162017644&mkt=en-us",
+          "score": 0.6,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -749,22 +680,26 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "All Blacks confirm challenging 2027 build-up before Rugby World Cup tournament",
+      "heading": "All Blacks confirm challenging 2027 build-up towards Rugby World Cup tournament",
       "kicker": "2027 Schedule",
-      "body": "The All Blacks have finalised their 2027 calendar, setting up a rigorous programme ahead of the World Cup in Australia. The international season begins with two home Tests against South Africa on 10 and 17 July, before two clashes with Australia. Further Rugby Championship fixtures in August precede a trip to the United States to face Argentina. New Zealand will then conclude their pre-tournament preparations by hosting Scotland in Dunedin on 18 September.",
+      "body": "New Zealand’s 2027 campaign will feature a demanding series of tests as the team builds toward the Rugby World Cup. The schedule includes a high-profile opening against South Africa at Eden Park in July, followed by two encounters with Australia, including a visit to Brisbane in April. The road to the tournament also features a September home fixture against Scotland in Dunedin, serving as the final test match before the team begins their World Cup group stage journey.",
       "source": "OnRugby",
       "lead": {
         "candidate": 1,
-        "why": "The report confirms the full 2027 international schedule for the All Blacks leading into the World Cup."
+        "why": "It outlines the specific, high-stakes fixture list confirmed for the All Blacks' 2027 World Cup preparation."
       },
       "leadLink": "https://www.onrugby.it/2026/12/05/all-blacks-il-calendario-2027-prima-della-rugby-world-cup-tre-sfide-contro-laustralia/",
-      "repeatLead": null,
+      "repeatLead": {
+        "date": "2026-12-06",
+        "heading": "All Blacks confirm challenging 2027 build-up before Rugby World Cup tournament",
+        "reason": "same source article"
+      },
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "All Blacks, il calendario 2027 prima della Rugby World Cup: tre sfide contro l'Australia",
           "link": "https://www.onrugby.it/2026/12/05/all-blacks-il-calendario-2027-prima-della-rugby-world-cup-tre-sfide-contro-laustralia/",
-          "score": 25.1,
+          "score": 23.9,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -774,7 +709,7 @@
         {
           "title": "England backline's November ratings: Borthwick must 'double down' after stars shone brightly before All Blacks shocker",
           "link": "https://www.planetrugby.com/news/england-backlines-november-ratings-borthwick-must-double-down-after-stars-shone-brightly-before-all-blacks-shocker",
-          "score": 11.3,
+          "score": 10.9,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -784,7 +719,7 @@
         {
           "title": "Springboks fans target All Blacks' partner and plan for Wales star revealed",
           "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/springboks-fans-target-blacks-partner-35012834",
-          "score": 26.7,
+          "score": 25.9,
           "corroboration": 1,
           "outlets": [
             "walesonline"
@@ -794,7 +729,7 @@
         {
           "title": "All Blacks, Ruben Love: \"Durante la serie col Sudafrica i loro tifosi hanno minacciato me e la mia famiglia\"",
           "link": "https://www.onrugby.it/2026/12/04/all-blacks-ruben-love-durante-la-serie-col-sudafrica-i-loro-tifosi-hanno-minacciato-me-e-la-mia-famiglia/",
-          "score": 26.5,
+          "score": 25.7,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -804,7 +739,7 @@
         {
           "title": "All Blacks forwards' November ratings: 'Stellar' Peter Lakai while Wallace Sititi impresses in Ardie Savea's absence",
           "link": "https://www.planetrugby.com/news/all-blacks-forwards-november-ratings-stellar-peter-lakai-while-wallace-sititi-impresses-in-ardie-saveas-absence",
-          "score": 20.2,
+          "score": 19.3,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -819,22 +754,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Nigel Owens claims Ox Nché deserved red card in final defeat",
-      "kicker": "Disciplinary review",
-      "body": "Nigel Owens has asserted that Springboks prop Ox Nché should have been dismissed with a 20-minute red card following his ruck clear-out on Régis Montagne during last Sunday’s Nations Championship final. While Nché was only sin-binned, Owens suggested that teammate Lood de Jager was also lucky to escape review for his own reckless involvement in the same incident. Despite these controversies, the former referee praised both teams for contributing to what he described as one of the all-time great Test matches.",
-      "source": "Planet Rugby",
+      "heading": "Willie le Roux dismisses retirement rumours despite missing Springbok squad selection",
+      "kicker": "International future",
+      "body": "Willie le Roux has confirmed he is not retiring from international rugby despite being overlooked by Rassie Erasmus throughout the 2026 season. The 37-year-old Bulls fullback stated he will always have the ambition to represent the Springboks, noting it is a jersey one always wants to wear regardless of the number of caps earned. While he admits to questioning why coaches would select an older player, he remains focused on club form to keep his World Cup aspirations alive.",
+      "source": "OnRugby",
       "lead": {
-        "candidate": 3,
-        "why": "Nigel Owens' high-profile assessment of the disciplinary decisions in the Nations Championship final is a significant talking point from the weekend."
+        "candidate": 2,
+        "why": "The veteran fullback has publicly addressed his international future following a season of exclusion from the national squad."
       },
-      "leadLink": "https://www.planetrugby.com/news/nigel-owens-ox-nche-should-have-been-red-carded-as-another-springbok-was-lucky",
+      "leadLink": "https://www.onrugby.it/2026/12/05/sudafrica-ritiro-dalla-scena-internazionale-willie-le-roux-ha-preso-una-decisione/",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Lions v Bulls: Five takeaways as overlooked Springbok shines for recharged hosts roar after tragic October",
           "link": "https://www.planetrugby.com/news/lions-v-bulls-five-takeaways-as-overlooked-springbok-shines-for-recharged-hosts-roar-after-tragic-october",
-          "score": 30.9,
+          "score": 29.8,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -844,7 +779,7 @@
         {
           "title": "Sudafrica, ritiro dalla scena internazionale? Willie Le Roux ha preso una decisione",
           "link": "https://www.onrugby.it/2026/12/05/sudafrica-ritiro-dalla-scena-internazionale-willie-le-roux-ha-preso-una-decisione/",
-          "score": 26.2,
+          "score": 25,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -854,7 +789,7 @@
         {
           "title": "Nigel Owens: Ox Nché should have been red-carded and another Springbok was ‘lucky’",
           "link": "https://www.planetrugby.com/news/nigel-owens-ox-nche-should-have-been-red-carded-as-another-springbok-was-lucky",
-          "score": 22.8,
+          "score": 21.8,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -864,7 +799,7 @@
         {
           "title": "Mallett: Boks must get flyhalf call right",
           "link": "https://www.sarugbymag.co.za/mallett-boks-must-get-flyhalf-call-right/",
-          "score": 35.7,
+          "score": 35.1,
           "corroboration": 1,
           "outlets": [
             "sarugbymag"
@@ -874,7 +809,7 @@
         {
           "title": "Springboks legend: 'Malcolm Marx makes me think of Richie McCaw'",
           "link": "https://www.planetrugby.com/news/springboks-legend-malcolm-marx-makes-me-think-of-richie-mccaw",
-          "score": 31.2,
+          "score": 30.9,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -886,23 +821,23 @@
   ],
   "world": [
     {
+      "team": "Scotland",
+      "text": "Scotland appoint David Nucifora as high performance director until 2027."
+    },
+    {
+      "team": "Fiji",
+      "text": "Fiji Rugby Union targets European venues for 2028 home fixtures."
+    },
+    {
       "team": "France",
-      "text": "France announce CMA CGM as main shirt sponsor from July 2027."
-    },
-    {
-      "team": "Wales",
-      "text": "Wales winger Louis Rees-Zammit sidelined by knee injury at Bristol."
-    },
-    {
-      "team": "New Zealand",
-      "text": "All Blacks finalise 2027 World Cup warm-up fixtures."
+      "text": "TMO confirms disallowed Dupont try in Nations Championship final."
     }
   ],
   "model": {
     "servedBy": "gemini-3.1-flash-lite",
     "onLastRung": false,
-    "calls": 46,
-    "rejections": 10,
+    "calls": 51,
+    "rejections": 6,
     "plan": {
       "writer": "gemini",
       "checker": "gemini",
@@ -913,8 +848,8 @@
     },
     "anthropic": null,
     "gemini": {
-      "calls": 46,
-      "rejections": 10,
+      "calls": 51,
+      "rejections": 6,
       "servedBy": "gemini-3.1-flash-lite",
       "onLastRung": false
     }
