@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: OK — every watched job is current and no editorial signal is up.**
+**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
 
 ## Paging Nico
 
@@ -12,7 +12,7 @@ _All times Sydney time._
 
 ## Overdue jobs and self-heal
 
-- Every watched job has a recent successful run.
+- **Team events (Team pages)** (`team-events.yml`, user-facing) — last success Fri 4 Dec 2026, 12:33 AEDT; limit 26h. Self-heal: re-run dispatched (attempt 1; first Sat 5 Dec 2026, 14:37 AEDT, latest Sat 5 Dec 2026, 14:37 AEDT).
 
 ## Editorial signals (never page)
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Sat 5 Dec 2026, 14:37 AEDT — overdue: team-events.yml
 - Fri 4 Dec 2026, 08:31 AEDT — all clear
 - Thu 3 Dec 2026, 04:25 AEDT — repeat leads: Argentina; model ladder on its last rung
 - Tue 1 Dec 2026, 21:50 AEDT — all clear
@@ -53,4 +54,3 @@ _All times Sydney time._
 - Tue 3 Nov 2026, 07:22 AEDT — repeat leads: Japan
 - Mon 2 Nov 2026, 12:29 AEDT — repeat leads: Argentina
 - Sun 1 Nov 2026, 12:07 AEDT — repeat leads: Scotland
-- Sat 31 Oct 2026, 12:33 AEDT — repeat leads: Italy, Japan

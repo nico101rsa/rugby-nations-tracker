@@ -1,21 +1,36 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "ok",
+ "state": "attention",
  "paging": [],
  "page": null,
- "overdue": [],
+ "overdue": [
+  {
+   "workflow": "team-events.yml",
+   "label": "Team events (Team pages)",
+   "userFacing": true,
+   "maxAgeHours": 26,
+   "lastSuccessAt": "2026-12-04T01:33:17.000Z",
+   "paging": false
+  }
+ ],
  "unknown": [],
- "heals": {},
+ "heals": {
+  "team-events.yml": {
+   "firstAt": "2026-12-05T03:37:43.624Z",
+   "lastAt": "2026-12-05T03:37:43.624Z",
+   "attempts": 1,
+   "outcome": "re-run dispatched",
+   "streak": 1,
+   "streakSince": "2026-12-05T03:37:43.624Z",
+   "lastDispatchAt": "2026-12-05T03:37:43.624Z"
+  }
+ },
  "signals": {
   "repeatLeads": [],
   "ladderLastRung": null,
   "squadGaps": []
  },
  "history": [
-  {
-   "at": "2026-10-31T01:33:58.863Z",
-   "summary": "repeat leads: Italy, Japan"
-  },
   {
    "at": "2026-11-01T01:07:17.891Z",
    "summary": "repeat leads: Scotland"
@@ -107,6 +122,10 @@
   {
    "at": "2026-12-03T21:31:13.904Z",
    "summary": "all clear"
+  },
+  {
+   "at": "2026-12-05T03:37:43.624Z",
+   "summary": "overdue: team-events.yml"
   }
  ]
 }
