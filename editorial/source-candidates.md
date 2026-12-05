@@ -1,6 +1,6 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-05._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-06._
 
 ## Ready — carried stories about the team they were proposed for
 
@@ -8,23 +8,19 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 
 ## Being probed
 
-- **Fiji Rugby Union** (fijirugby.com) — proposed 2026-11-30 for Fiji: Official source to address the persistent lack of 15s-specific news in current retrieval feeds for Fiji.
-  - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **The Sydney Morning Herald** (smh.com.au) — proposed 2026-12-01 for Australia: Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.
-  - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
+  - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **Kyodo News** (english.kyodonews.net) — proposed 2026-12-01 for Japan: Provides dedicated coverage of Japanese sport including the national rugby team to supplement limited international feeds.
-  - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
+  - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **The Offside Line** (theoffsideline.com) — proposed 2026-12-02 for Scotland: Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.
-  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
+  - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
 - **La Gazzetta dello Sport (Rugby)** (gazzetta.it) — proposed 2026-12-05 for Italy: It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 - **Japan Rugby League One (Official News)** (league-one.jp) — proposed 2026-12-05 for Japan: Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
-- **Fiji Sun** (fijisun.com.fj) — proposed 2026-11-08 for Fiji: Fiji's pack had no NEW Fiji-centred story, and a Fiji-based daily's rugby desk could supply named selection and debut detail.
-  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Scottish Rugby (official news)** (scottishrugby.org) — proposed 2026-11-09 for Scotland: Scotland's whole shortlist was BACKGROUND match coverage; the union's own news page could supply squad, injury and selection items.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Irish Rugby (IRFU official news)** (irishrugby.ie) — proposed 2026-11-09 for Ireland: Ireland's only NEW candidate was a women's GAA story, so the union's own news could provide squad and injury updates.
@@ -42,6 +38,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 - **RNZ Sport** (rnz.co.nz) — proposed 2026-11-25 for New Zealand: NZ's NEW items were all opinion columns; a free public-broadcaster sports desk could supply straight All Blacks news.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Sport24** (news24.com) — proposed 2026-11-25 for South Africa: South Africa's shortlist was all opinion and previews; a national sports desk could add Springbok squad and injury news.
+  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
+- **Fiji Rugby Union** (fijirugby.com) — proposed 2026-11-30 for Fiji: Official source to address the persistent lack of 15s-specific news in current retrieval feeds for Fiji.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 
 ## Adopted

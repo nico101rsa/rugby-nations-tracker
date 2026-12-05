@@ -2,49 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "Fiji Sun",
-      "host": "fijisun.com.fj",
-      "homepage": "https://fijisun.com.fj",
-      "teams": [
-        "Fiji"
-      ],
-      "why": "Fiji's pack had no NEW Fiji-centred story, and a Fiji-based daily's rugby desk could supply named selection and debut detail.",
-      "proposed": "2026-11-08",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-08",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried; homepage The operation was aborted due to timeout)"
-        },
-        {
-          "date": "2026-11-11",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-12",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-13",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-14",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-14"
-    },
-    {
       "outlet": "Scottish Rugby (official news)",
       "host": "scottishrugby.org",
       "homepage": "https://www.scottishrugby.org",
@@ -444,7 +401,7 @@
       ],
       "why": "Official source to address the persistent lack of 15s-specific news in current retrieval feeds for Fiji.",
       "proposed": "2026-11-30",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -470,8 +427,13 @@
         {
           "date": "2026-12-05",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-06",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
-      ]
+      ],
+      "decided": "2026-12-06"
     },
     {
       "outlet": "The Sydney Morning Herald",
@@ -503,6 +465,10 @@
         },
         {
           "date": "2026-12-05",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-06",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -538,6 +504,10 @@
         {
           "date": "2026-12-05",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-06",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -568,6 +538,10 @@
         {
           "date": "2026-12-05",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-06",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -586,6 +560,10 @@
         {
           "date": "2026-12-05",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-06",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -603,6 +581,10 @@
       "probes": [
         {
           "date": "2026-12-05",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-06",
           "error": "no feed found (8 tried)"
         }
       ]
