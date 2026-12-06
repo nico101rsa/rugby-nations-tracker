@@ -2,92 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "Scottish Rugby (official news)",
-      "host": "scottishrugby.org",
-      "homepage": "https://www.scottishrugby.org",
-      "teams": [
-        "Scotland"
-      ],
-      "why": "Scotland's whole shortlist was BACKGROUND match coverage; the union's own news page could supply squad, injury and selection items.",
-      "proposed": "2026-11-09",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-11",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-12",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-13",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-14",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-15",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-15"
-    },
-    {
-      "outlet": "Irish Rugby (IRFU official news)",
-      "host": "irishrugby.ie",
-      "homepage": "https://www.irishrugby.ie",
-      "teams": [
-        "Ireland"
-      ],
-      "why": "Ireland's only NEW candidate was a women's GAA story, so the union's own news could provide squad and injury updates.",
-      "proposed": "2026-11-09",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-11",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-12",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-13",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-14",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-15",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-15"
-    },
-    {
       "outlet": "RugbyPass",
       "host": "rugbypass.com",
       "homepage": "https://www.rugbypass.com",
@@ -444,7 +358,7 @@
       ],
       "why": "Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.",
       "proposed": "2026-12-01",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -470,8 +384,13 @@
         {
           "date": "2026-12-06",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-07",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-07"
     },
     {
       "outlet": "Kyodo News",
@@ -482,7 +401,7 @@
       ],
       "why": "Provides dedicated coverage of Japanese sport including the national rugby team to supplement limited international feeds.",
       "proposed": "2026-12-01",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -508,8 +427,13 @@
         {
           "date": "2026-12-06",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-07",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-07"
     },
     {
       "outlet": "The Offside Line",
@@ -542,6 +466,10 @@
         {
           "date": "2026-12-06",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-07",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -563,6 +491,10 @@
         },
         {
           "date": "2026-12-06",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-07",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -586,6 +518,10 @@
         {
           "date": "2026-12-06",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-07",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -603,6 +539,10 @@
       "probes": [
         {
           "date": "2026-12-06",
+          "error": "no feed found (8 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-07",
           "error": "no feed found (8 tried; homepage fetch failed)"
         }
       ]
