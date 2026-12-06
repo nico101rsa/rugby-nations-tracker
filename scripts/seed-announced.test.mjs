@@ -104,7 +104,9 @@ test("announcedNext: South Africa's games from South Africa's side, in the team-
     assert.equal(e.opponent, CODE_NAMES[e.opponentCode]);
     assert.deepEqual([e.us, e.them, e.result], [null, null, null]);
   }
-  assert.ok(!("venue" in out[0]), "no venue until a union names one");
+  const sorted = [...out].sort((a, b) => a.date.localeCompare(b.date));
+  assert.equal(sorted[0].venue, "Eden Park, Auckland", "the venue the union named (NZR, 7 Dec 2026)");
+  assert.ok(!("venue" in out.find((e) => e.opponentCode === "ARG")), "no venue until a union names one");
   assert.equal(out.find((e) => e.opponentCode === "FIJ").venue, "Central Coast Stadium, Gosford");
   assert.equal(announcedNext("AUS", [], { now: NOW }).find((e) => e.opponentCode === "IRE").homeAway, "H");
   assert.deepEqual(announcedNext("WAL", [], { now: NOW }), []);

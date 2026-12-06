@@ -76,13 +76,17 @@ const ANNOUNCED = [
     "Rugby Australia, 29 Sep 2026"],
   ["2027-07-31T09:45:00Z", "AUS", "NZL", TRC_2027, "Melbourne Cricket Ground, Melbourne",
     "Rugby Australia, 25 Oct 2026"],
-  // New Zealand v South Africa on the same two Saturdays (see WHAT MAY GO
-  // IN). All Blacks coach Dave Rennie named Auckland and Christchurch on 1 Oct
-  // 2026; New Zealand Rugby has announced neither, so no venue.
-  ["2027-07-10T07:05:00Z", "NZL", "RSA", TRC_2027, null,
-    "follows from Rugby Australia's rounds 1-2; Rennie, 1 Oct 2026"],
-  ["2027-07-17T07:05:00Z", "NZL", "RSA", TRC_2027, null,
-    "follows from Rugby Australia's rounds 1-2; Rennie, 1 Oct 2026"],
+  // New Zealand's four home Tests. New Zealand Rugby, 7 Dec 2026 ("All
+  // Blacks host South Africa, Australia and Scotland in 2027"): every one at
+  // 19:10 NZST (07:10 UTC). Still timeTBC, as every seed row is.
+  ["2027-07-10T07:10:00Z", "NZL", "RSA", TRC_2027, "Eden Park, Auckland",
+    "New Zealand Rugby, 7 Dec 2026"],
+  ["2027-07-17T07:10:00Z", "NZL", "RSA", TRC_2027, "One New Zealand Stadium, Christchurch",
+    "New Zealand Rugby, 7 Dec 2026"],
+  ["2027-08-07T07:10:00Z", "NZL", "AUS", TRC_2027, "Eden Park, Auckland",
+    "New Zealand Rugby, 7 Dec 2026"],
+  ["2027-09-17T07:10:00Z", "NZL", "SCO", TEST, "Forsyth Barr Stadium, Dunedin",
+    "New Zealand Rugby, 7 Dec 2026 (Friday)"],
 
   // World Cup warm-ups, both on Sat 18 Sep 2027.
   ["2027-09-18T08:00:00Z", "FIJ", "RSA", TEST, "Central Coast Stadium, Gosford",
@@ -96,19 +100,17 @@ const ANNOUNCED = [
   // the shape: Australia twice in South Africa, New Zealand twice in
   // Argentina. No venue is given for any of these.
   ["2027-07-31T15:00:00Z", "RSA", "ARG", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
-  ["2027-08-07T07:05:00Z", "NZL", "AUS", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
   ["2027-08-07T19:00:00Z", "ARG", "RSA", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
   ["2027-08-21T15:00:00Z", "RSA", "AUS", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
   ["2027-08-21T19:00:00Z", "ARG", "NZL", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
   ["2027-08-28T15:00:00Z", "RSA", "AUS", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
   ["2027-08-28T19:00:00Z", "ARG", "NZL", TRC_2027, null, "Wikipedia, 2027 Rugby Championship"],
-  // World Cup warm-ups in Europe and Dunedin.
+  // World Cup warm-ups in Europe.
   ["2027-08-29T14:00:00Z", "SCO", "FRA", TEST, "Scottish Gas Murrayfield, Edinburgh", "Wikipedia, 2027 Rugby World Cup warm-up matches"],
   ["2027-09-04T19:00:00Z", "FRA", "SCO", TEST, "Stade de France, Saint-Denis", "Wikipedia, 2027 Rugby World Cup warm-up matches"],
   ["2027-09-04T14:00:00Z", "ENG", "IRE", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
   ["2027-09-11T14:00:00Z", "ENG", "FRA", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
   ["2027-09-18T14:00:00Z", "ENG", "ITA", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
-  ["2027-09-18T07:05:00Z", "NZL", "SCO", TEST, "Forsyth Barr Stadium, Dunedin", "Wikipedia; Dunedin reported by NZ press"],
 ];
 
 // WATCHED: what still needs a union's word. Two kinds: games shown above on
@@ -119,10 +121,9 @@ const ANNOUNCED = [
 // daily check looks them up, then corrects the row above or pushes the day on.
 // [what, where the date came from, recheckBy]
 export const WATCHED = [
-  ["SHOWN on Wikipedia's date: Rugby Championship rounds 3 to 6 (South Africa v Argentina 31 Jul; New Zealand v Australia and Argentina v South Africa 7 Aug; South Africa v Australia and Argentina v New Zealand 21 and 28 Aug 2027). Confirm days and hosts with SANZAAR", "Wikipedia; Rugby Australia says its away dates are to be confirmed", "2026-12-18"],
+  ["SHOWN on Wikipedia's date: Rugby Championship rounds 3 to 6 (South Africa v Argentina 31 Jul; Argentina v South Africa 7 Aug; South Africa v Australia and Argentina v New Zealand 21 and 28 Aug 2027). Confirm days and hosts with SANZAAR", "Wikipedia; Rugby Australia says its away dates are to be confirmed", "2026-12-18"],
   ["SHOWN on Wikipedia's date: England v Ireland (4 Sep), v France (11 Sep), v Italy (18 Sep 2027) at Twickenham. Confirm with the RFU", "opponents reported by The Times; dates from Wikipedia", "2026-12-18"],
   ["SHOWN on Wikipedia's date: Scotland v France (29 Aug, Murrayfield) and France v Scotland (4 Sep 2027, Stade de France). Confirm with Scottish Rugby or the FFR", "Wikipedia", "2026-12-18"],
-  ["SHOWN on Wikipedia's date: New Zealand v Scotland, Dunedin, 18 Sep 2027. Confirm with New Zealand Rugby", "Wikipedia; NZ press", "2026-12-18"],
   ["NOT SHOWN: Japan v Georgia, listed for both 11 and 18 Sep 2027 with no venue (one entry looks like a duplicate)", "Wikipedia", "2026-12-18"],
   ["NOT SHOWN: Japan's and Fiji's games before the World Cup (July to September 2027). Both played the Pacific Nations Cup in those months in 2026; no 2027 edition or warm-up has been dated. Check World Rugby, the JRFU and Fiji Rugby; the empty months are acknowledged in fixture-acks.json until then", "nothing announced as of 5 Dec 2026", "2026-12-18"],
 ].map(([what, from, recheckBy]) => ({ what, from, recheckBy }));
