@@ -18,6 +18,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 - **Japan Rugby League One (Official News)** (league-one.jp) — proposed 2026-12-05 for Japan: Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.
   - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+- **Japan Rugby** (japanrugby.jp) — proposed 2026-12-06 for Japan: Provides official and timely updates on the Brave Blossoms that currently do not surface in the international feed mix.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
