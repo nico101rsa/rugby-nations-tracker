@@ -3,38 +3,28 @@
  "state": "attention",
  "paging": [],
  "page": null,
- "overdue": [
-  {
-   "workflow": "team-events.yml",
-   "label": "Team events (Team pages)",
-   "userFacing": true,
-   "maxAgeHours": 26,
-   "lastSuccessAt": "2026-12-04T01:33:17.000Z",
-   "paging": false
-  }
- ],
+ "overdue": [],
  "unknown": [],
- "heals": {
-  "team-events.yml": {
-   "firstAt": "2026-12-05T03:37:43.624Z",
-   "lastAt": "2026-12-05T03:37:43.624Z",
-   "attempts": 1,
-   "outcome": "re-run dispatched",
-   "streak": 1,
-   "streakSince": "2026-12-05T03:37:43.624Z",
-   "lastDispatchAt": "2026-12-05T03:37:43.624Z"
-  }
- },
+ "heals": {},
  "signals": {
-  "repeatLeads": [],
+  "repeatLeads": [
+   {
+    "team": "Argentina",
+    "since": "2026-12-05",
+    "heading": "Argentina to face New Zealand in Miami during 2027 Championship",
+    "flagged": true
+   },
+   {
+    "team": "Australia",
+    "since": "2026-12-05",
+    "heading": "Critics question Wallabies' identity after Nations Championship campaign concludes with losses",
+    "flagged": true
+   }
+  ],
   "ladderLastRung": null,
   "squadGaps": []
  },
  "history": [
-  {
-   "at": "2026-11-01T01:07:17.891Z",
-   "summary": "repeat leads: Scotland"
-  },
   {
    "at": "2026-11-02T01:29:25.545Z",
    "summary": "repeat leads: Argentina"
@@ -126,6 +116,10 @@
   {
    "at": "2026-12-05T03:37:43.624Z",
    "summary": "overdue: team-events.yml"
+  },
+  {
+   "at": "2026-12-06T03:12:50.642Z",
+   "summary": "repeat leads: Argentina, Australia"
   }
  ]
 }
