@@ -2,51 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "RugbyPass",
-      "host": "rugbypass.com",
-      "homepage": "https://www.rugbypass.com",
-      "teams": [
-        "Scotland",
-        "Japan",
-        "Fiji"
-      ],
-      "why": "A dedicated global rugby news site that could supply own-team stories where Scotland, Japan and Fiji were starved today.",
-      "proposed": "2026-11-10",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-10",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-11",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-12",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-13",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-14",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-15",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-16",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-16"
-    },
-    {
       "outlet": "Fiji Village",
       "host": "fijivillage.com",
       "homepage": "https://www.fijivillage.com",
@@ -444,7 +399,7 @@
       ],
       "why": "Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.",
       "proposed": "2026-12-02",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -470,8 +425,13 @@
         {
           "date": "2026-12-07",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-08",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
-      ]
+      ],
+      "decided": "2026-12-08"
     },
     {
       "outlet": "La Gazzetta dello Sport (Rugby)",
@@ -495,6 +455,10 @@
         },
         {
           "date": "2026-12-07",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-08",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -522,6 +486,10 @@
         {
           "date": "2026-12-07",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-08",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -543,6 +511,10 @@
         },
         {
           "date": "2026-12-07",
+          "error": "no feed found (8 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-08",
           "error": "no feed found (8 tried; homepage fetch failed)"
         }
       ]

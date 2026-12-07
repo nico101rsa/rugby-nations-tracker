@@ -1,6 +1,6 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-07._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-08._
 
 ## Ready — carried stories about the team they were proposed for
 
@@ -8,19 +8,15 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 
 ## Being probed
 
-- **The Offside Line** (theoffsideline.com) — proposed 2026-12-02 for Scotland: Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.
-  - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **La Gazzetta dello Sport (Rugby)** (gazzetta.it) — proposed 2026-12-05 for Italy: It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.
-  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
+  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **Japan Rugby League One (Official News)** (league-one.jp) — proposed 2026-12-05 for Japan: Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.
-  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
+  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **Japan Rugby** (japanrugby.jp) — proposed 2026-12-06 for Japan: Provides official and timely updates on the Brave Blossoms that currently do not surface in the international feed mix.
-  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
-- **RugbyPass** (rugbypass.com) — proposed 2026-11-10 for Scotland, Japan, Fiji: A dedicated global rugby news site that could supply own-team stories where Scotland, Japan and Fiji were starved today.
-  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Fiji Village** (fijivillage.com) — proposed 2026-11-15 for Fiji: Fiji's pack held only Ireland-centric previews and no Fiji-first reporting; a Fijian news site with regular Flying Fijians coverage could fill the gap.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Sky Sports Rugby Union** (skysports.com) — proposed 2026-11-17 for England, Scotland, Wales: England and Scotland had no fresh own-team reported news today, and Sky's free rugby desk covers selection and injury news for both.
@@ -38,6 +34,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 - **The Sydney Morning Herald** (smh.com.au) — proposed 2026-12-01 for Australia: Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Kyodo News** (english.kyodonews.net) — proposed 2026-12-01 for Japan: Provides dedicated coverage of Japanese sport including the national rugby team to supplement limited international feeds.
+  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
+- **The Offside Line** (theoffsideline.com) — proposed 2026-12-02 for Scotland: Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 
 ## Adopted
