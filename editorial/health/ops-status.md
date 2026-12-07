@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
+**State: OK — every watched job is current and no editorial signal is up.**
 
 ## Paging Nico
 
@@ -18,8 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Argentina — same lead story since Sat 5 Dec, first run as "Argentina to face New Zealand in Miami during 2027 Championship" — the novelty gate flagged the latest edition and published anyway
-- Australia — same lead story since Sat 5 Dec, first run as "Critics question Wallabies' identity after Nations Championship campaign concludes with losses" — the novelty gate flagged the latest edition and published anyway
+- None — every briefing moved on.
 
 **Model ladder**
 
@@ -31,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Mon 7 Dec 2026, 14:25 AEDT — all clear
 - Sun 6 Dec 2026, 14:12 AEDT — repeat leads: Argentina, Australia
 - Sat 5 Dec 2026, 14:37 AEDT — overdue: team-events.yml
 - Fri 4 Dec 2026, 08:31 AEDT — all clear
@@ -54,4 +54,3 @@ _All times Sydney time._
 - Sun 8 Nov 2026, 03:26 AEDT — repeat leads: Fiji, Ireland
 - Tue 3 Nov 2026, 14:27 AEDT — all clear
 - Tue 3 Nov 2026, 07:22 AEDT — repeat leads: Japan
-- Mon 2 Nov 2026, 12:29 AEDT — repeat leads: Argentina

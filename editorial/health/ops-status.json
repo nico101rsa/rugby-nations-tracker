@@ -1,34 +1,17 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "attention",
+ "state": "ok",
  "paging": [],
  "page": null,
  "overdue": [],
  "unknown": [],
  "heals": {},
  "signals": {
-  "repeatLeads": [
-   {
-    "team": "Argentina",
-    "since": "2026-12-05",
-    "heading": "Argentina to face New Zealand in Miami during 2027 Championship",
-    "flagged": true
-   },
-   {
-    "team": "Australia",
-    "since": "2026-12-05",
-    "heading": "Critics question Wallabies' identity after Nations Championship campaign concludes with losses",
-    "flagged": true
-   }
-  ],
+  "repeatLeads": [],
   "ladderLastRung": null,
   "squadGaps": []
  },
  "history": [
-  {
-   "at": "2026-11-02T01:29:25.545Z",
-   "summary": "repeat leads: Argentina"
-  },
   {
    "at": "2026-11-02T20:22:03.801Z",
    "summary": "repeat leads: Japan"
@@ -120,6 +103,10 @@
   {
    "at": "2026-12-06T03:12:50.642Z",
    "summary": "repeat leads: Argentina, Australia"
+  },
+  {
+   "at": "2026-12-07T03:25:46.541Z",
+   "summary": "all clear"
   }
  ]
 }
