@@ -1,25 +1,30 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "ok",
+ "state": "attention",
  "paging": [],
  "page": null,
  "overdue": [],
  "unknown": [],
  "heals": {},
  "signals": {
-  "repeatLeads": [],
+  "repeatLeads": [
+   {
+    "team": "Italy",
+    "since": "2026-12-07",
+    "heading": "Batista try seals dramatic late Viadana comeback win over champions Valorugby",
+    "flagged": true
+   },
+   {
+    "team": "Wales",
+    "since": "2026-12-07",
+    "heading": "Louis Rees-Zammit faces fitness uncertainty after sustaining knee injury for Bristol",
+    "flagged": true
+   }
+  ],
   "ladderLastRung": null,
   "squadGaps": []
  },
  "history": [
-  {
-   "at": "2026-11-02T20:22:03.801Z",
-   "summary": "repeat leads: Japan"
-  },
-  {
-   "at": "2026-11-03T03:27:51.388Z",
-   "summary": "all clear"
-  },
   {
    "at": "2026-11-07T16:26:02.833Z",
    "summary": "repeat leads: Fiji, Ireland"
@@ -107,6 +112,10 @@
   {
    "at": "2026-12-07T03:25:46.541Z",
    "summary": "all clear"
+  },
+  {
+   "at": "2026-12-08T07:39:39.062Z",
+   "summary": "repeat leads: Italy, Wales"
   }
  ]
 }
