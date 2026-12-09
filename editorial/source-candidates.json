@@ -464,6 +464,10 @@
         {
           "date": "2026-12-09",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-10",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -498,6 +502,10 @@
         {
           "date": "2026-12-09",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-10",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -528,6 +536,28 @@
         {
           "date": "2026-12-09",
           "error": "no feed found (8 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-10",
+          "error": "no feed found (8 tried; homepage fetch failed)"
+        }
+      ]
+    },
+    {
+      "outlet": "The Age (Rugby Union)",
+      "host": "theage.com.au",
+      "homepage": "https://www.theage.com.au/sport/rugby-union",
+      "teams": [
+        "Australia"
+      ],
+      "why": "Provides consistent professional coverage of the Wallabies to supplement the current background-heavy retrieval for Australia.",
+      "proposed": "2026-12-10",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-10",
+          "error": "no feed found (8 tried)"
         }
       ]
     }
