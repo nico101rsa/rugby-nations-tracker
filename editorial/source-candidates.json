@@ -442,7 +442,7 @@
       ],
       "why": "It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.",
       "proposed": "2026-12-05",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -468,8 +468,13 @@
         {
           "date": "2026-12-10",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-11",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-11"
     },
     {
       "outlet": "Japan Rugby League One (Official News)",
@@ -480,7 +485,7 @@
       ],
       "why": "Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.",
       "proposed": "2026-12-05",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -506,8 +511,13 @@
         {
           "date": "2026-12-10",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-11",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-11"
     },
     {
       "outlet": "Japan Rugby",
@@ -540,6 +550,10 @@
         {
           "date": "2026-12-10",
           "error": "no feed found (8 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-11",
+          "error": "no feed found (8 tried; homepage fetch failed)"
         }
       ]
     },
@@ -557,6 +571,10 @@
       "probes": [
         {
           "date": "2026-12-10",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-11",
           "error": "no feed found (8 tried)"
         }
       ]

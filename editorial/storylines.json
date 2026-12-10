@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10T08:39:15.787Z",
+  "updatedAt": "2026-12-10T20:00:48.369Z",
   "note": "Open editorial storylines — the quiet-day backlog. See docs/adr/0002 in the app repo. Relevance is re-checked by a live search at use time; the dates here are housekeeping only.",
-  "count": 207,
+  "count": 212,
   "storylines": [
     {
       "id": "wru-proposal-for-welsh-t8ii9f",
@@ -4533,8 +4533,8 @@
       ],
       "firstSeen": "2026-12-07",
       "lastSeen": "2026-12-09",
-      "uses": 1,
-      "lastUsed": "2026-12-10"
+      "uses": 2,
+      "lastUsed": "2026-12-11"
     },
     {
       "id": "ruben-love-s-claims-3x5z4w",
@@ -4646,7 +4646,7 @@
         }
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "uses": 0
     },
     {
@@ -4664,7 +4664,7 @@
         }
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "uses": 0
     },
     {
@@ -4704,8 +4704,8 @@
       ],
       "firstSeen": "2026-12-08",
       "lastSeen": "2026-12-08",
-      "uses": 1,
-      "lastUsed": "2026-12-09"
+      "uses": 2,
+      "lastUsed": "2026-12-11"
     },
     {
       "id": "reuben-morgan-williams-knee-sd2p1c",
@@ -5030,7 +5030,8 @@
       "id": "jacques-nienaber-s-coaching-7gowlu",
       "subject": "Jacques Nienaber's coaching future beyond Leinster",
       "teams": [
-        388
+        388,
+        467
       ],
       "resolution": "until Nienaber confirms his next career move or signs a new contract",
       "sources": [
@@ -5051,7 +5052,7 @@
         }
       ],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-09",
+      "lastSeen": "2026-12-11",
       "uses": 0
     },
     {
@@ -5081,6 +5082,11 @@
       "resolution": "until Scottish Rugby appoints a new permanent head coach to take over after the 2027 World Cup",
       "sources": [
         {
+          "title": "Search for Townsend's successor under way, says SRU",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/c5lykplp4kr0o?at_medium=RSS&at_campaign=rss",
+          "feedName": "BBC Rugby Union"
+        },
+        {
           "title": "Gregor Townsend to stand down as Scotland coach after World Cup",
           "link": "https://www.the42.ie/gregor-townsend-4-7253297-Dec2026/",
           "feedName": "The42"
@@ -5089,15 +5095,10 @@
           "title": "Gregor Townsend’s successor: 10 candidates including clear front-runner and the highest-upside gamble",
           "link": "https://www.planetrugby.com/news/gregor-townsends-successor-10-candidates-including-clear-front-runner-and-the-highest-upside-gamble",
           "feedName": "Planet Rugby"
-        },
-        {
-          "title": "Scotland confirm Gregor Townsend's fate as global search for his successor begins",
-          "link": "https://www.planetrugby.com/news/scotland-confirm-gregor-townsends-fate-as-global-search-for-his-successor-begins",
-          "feedName": "Planet Rugby"
         }
       ],
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "uses": 0
     },
     {
@@ -5252,6 +5253,132 @@
       ],
       "firstSeen": "2026-12-10",
       "lastSeen": "2026-12-10",
+      "uses": 0
+    },
+    {
+      "id": "rg-snyman-s-return-17l963r",
+      "subject": "RG Snyman's return to play and potential Top 14 transfer rumors",
+      "teams": [
+        467
+      ],
+      "resolution": "until Snyman completes his return to match fitness and decides on his future club",
+      "sources": [
+        {
+          "title": "RG Snyman 'integrated' into Leinster training for first time since latest ACL tear amid Top 14 rumours",
+          "link": "https://www.planetrugby.com/news/rg-snyman-integrated-into-leinster-training-for-first-time-since-latest-acl-tear-amid-top-14-rumours",
+          "feedName": "Planet Rugby"
+        },
+        {
+          "title": "Bok lock edges closer to comeback",
+          "link": "https://www.sarugbymag.co.za/bok-lock-edges-closer-comeback/",
+          "feedName": "SA Rugby Magazine"
+        },
+        {
+          "title": "RG Snyman returns to training for Leinster following ACL recovery",
+          "link": "https://www.the42.ie/rg-snyman-leinster-training-7250593-Dec2026/",
+          "feedName": "The42"
+        }
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "uses": 0
+    },
+    {
+      "id": "wales-professional-team-cut-bk62kn",
+      "subject": "Wales' professional team cut review",
+      "teams": [
+        391
+      ],
+      "resolution": "until the WRU concludes its review and announces whether a professional region will be cut",
+      "sources": [
+        {
+          "title": "WRU bosses face Senedd committee over team cut plan - live updates",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/wru-bosses-face-senedd-committee-35021509",
+          "feedName": "WalesOnline"
+        },
+        {
+          "title": "WRU denies using contract clauses to stop criticism",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cmx2x6e4pknro?at_medium=RSS&at_campaign=rss",
+          "feedName": "BBC Rugby Union"
+        },
+        {
+          "title": "New WRU boss opens door to keeping four regions as new 'information' emerges",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/new-wru-boss-opens-door-35023329",
+          "feedName": "WalesOnline"
+        }
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "uses": 0
+    },
+    {
+      "id": "ruben-love-s-death-1tqtkkk",
+      "subject": "Ruben Love's death threat claims regarding the All Blacks tour",
+      "teams": [
+        465,
+        467
+      ],
+      "resolution": "until an investigation or definitive statement concludes the validity of the claims",
+      "sources": [
+        {
+          "title": "‘If it was true, All Blacks would’ve reported it’ – Rugby boss questions Ruben Love’s death threats claim",
+          "link": "https://www.planetrugby.com/news/if-it-was-true-all-blacks-wouldve-reported-it-rugby-boss-questions-ruben-loves-death-threats-claim",
+          "feedName": "Planet Rugby"
+        },
+        {
+          "title": "La Federazione Sudafricana contro Ruben Love: \"Fosse stato vero, gli All Blacks lo avrebbero segnalato\"",
+          "link": "https://www.onrugby.it/2026/12/07/la-federazione-sudafricana-contro-ruben-love-fosse-stato-vero-gli-all-blacks-lo-avrebbero-segnalato/",
+          "feedName": "OnRugby"
+        }
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "uses": 0
+    },
+    {
+      "id": "mzwandile-stick-s-suspension-prfl6",
+      "subject": "Mzwandile Stick's suspension and the integrity of SA Rugby disciplinary proceedings",
+      "teams": [
+        467
+      ],
+      "resolution": "until Stick's two-match ban is served and the dispute regarding his comments is resolved",
+      "sources": [
+        {
+          "title": "Mzwandile Stick's statement: I did not intend to suggest that South African players were discriminated against",
+          "link": "https://www.planetrugby.com/news/mzwandile-sticks-statement-i-did-not-intend-to-suggest-that-south-african-players-were-discriminated-against",
+          "feedName": "Planet Rugby"
+        },
+        {
+          "title": "Mzwandile Stick's ban confirms crucial detail about Rassie Erasmus' suspension",
+          "link": "https://www.planetrugby.com/news/mzwandile-sticks-ban-confirms-crucial-detail-about-rassie-erasmus-suspension",
+          "feedName": "Planet Rugby"
+        },
+        {
+          "title": "Springboks coach banned along with Rassie Erasmus for All Blacks Tests after controversial comments",
+          "link": "https://www.planetrugby.com/news/springboks-coach-banned-along-with-rassie-erasmus-for-all-blacks-tests-after-controversial-comments",
+          "feedName": "Planet Rugby"
+        }
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "uses": 0
+    },
+    {
+      "id": "western-province-rugby-football-76xuid",
+      "subject": "Western Province Rugby Football Union's potential liquidation",
+      "teams": [
+        467
+      ],
+      "resolution": "until the financial crisis is resolved or the liquidation process is finalized",
+      "sources": [
+        {
+          "title": "WPRFU faces liquidation",
+          "link": "https://www.sarugbymag.co.za/wprfu-faces-liquidation/",
+          "feedName": "SA Rugby Magazine"
+        }
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
       "uses": 0
     }
   ]
