@@ -1,6 +1,6 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "ok",
+ "state": "attention",
  "paging": [],
  "page": null,
  "overdue": [],
@@ -8,7 +8,10 @@
  "heals": {},
  "signals": {
   "repeatLeads": [],
-  "ladderLastRung": null,
+  "ladderLastRung": {
+   "model": "gemini-3.5-flash-lite",
+   "since": "2026-12-10"
+  },
   "squadGaps": []
  },
  "history": [
@@ -107,6 +110,10 @@
   {
    "at": "2026-12-09T06:42:52.687Z",
    "summary": "all clear"
+  },
+  {
+   "at": "2026-12-10T10:21:47.068Z",
+   "summary": "model ladder on its last rung"
   }
  ]
 }
