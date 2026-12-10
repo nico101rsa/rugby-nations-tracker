@@ -1,113 +1,44 @@
 {
   "date": "2026-12-10",
   "counts": {
-    "editions": 12,
+    "editions": 11,
     "quiet": 1,
     "storyline": 1,
     "dataEdition": 0,
-    "failed": 0,
+    "failed": 1,
     "noLead": 0,
-    "repeatLead": 1,
-    "world": 4
+    "repeatLead": 3,
+    "world": 2
   },
-  "failed": [],
-  "teams": [
+  "failed": [
     {
       "team": "Fiji",
-      "quiet": true,
-      "rung": "storyline",
-      "storyline": {
-        "subject": "Mark Nawaqanitawase's international allegiance decision",
-        "resolution": "until Nawaqanitawase makes his next senior international appearance",
-        "recheckHits": 6
-      },
-      "dataAngle": null,
-      "heading": "Wallabies winger Mark Nawaqanitawase weighs up Fiji switch before decision next year",
-      "kicker": "Eligibility Switch",
-      "body": "Fijian union officials are emphasising national pride alongside the prospect of an Olympic sevens tilt to persuade former Australia back Mark Nawaqanitawase to change international allegiance. The winger, who scored against Fiji for the Wallabies during the 2023 Rugby World Cup, qualifies through his heritage under World Rugby eligibility rules. Fiji have opted against entering a financial bidding war, relying instead on cultural connection and sevens ambition. Nawaqanitawase is due to decide his long-term Test future next year.",
-      "source": "Planet Rugby",
-      "lead": {
-        "candidate": 5,
-        "why": "Updates on the ongoing storyline surrounding Mark Nawaqanitawase's potential international switch to Fiji."
-      },
-      "leadLink": "https://www.rte.ie/sport/rugby/2026/1127/1600958-italy-halt-losing-streak-in-defeat-of-fiji/",
-      "repeatLead": null,
-      "noveltyRevised": false,
-      "candidates": [
-        {
-          "title": "Fiji Rugby chair hits out at NZ Rugby over lack of support",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b375a81e47fbb20df7fb46147219&url=https%3a%2f%2fwww.msn.com%2fen-nz%2fnews%2fnational%2ffiji-rugby-chair-hits-out-at-nz-rugby-over-lack-of-support%2far-AA2j9xvb&c=14743096041242271110&mkt=en-us",
-          "score": 16.4,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Italy snap 7-match skid and survive late Fiji charge for Nations Championship rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b375a81e47fbb20df7fb46147219&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
-          "score": 1.3,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "How Fiji’s historic Rugby World Cup victory left Australia facing the prospect of early elimination",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b375a81e47fbb20df7fb46147219&url=https%3a%2f%2fwww.cnn.com%2f2023%2f09%2f18%2fsport%2ffiji-australia-rugby-world-cup-spt-intl&c=11727853525055730916&mkt=en-us",
-          "score": 1.3,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Fiji Defeats New Zealand, Clinches Back-To-Back Gold Medals in Rugby 7s",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b375a81e47fbb20df7fb46147219&url=https%3a%2f%2fwww.nbcolympics.com%2fnews%2ffiji-defeats-new-zealand-clinches-back-back-gold-medals-rugby-7s&c=3883552262699688430&mkt=en-us",
-          "score": 1.1,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Italy halt losing streak in defeat of Fiji",
-          "link": "https://www.rte.ie/sport/rugby/2026/1127/1600958-italy-halt-losing-streak-in-defeat-of-fiji/",
-          "score": 0.3,
-          "corroboration": 1,
-          "outlets": [
-            "rte"
-          ],
-          "fresh": false
-        }
-      ]
-    },
+      "reason": "fetch failed"
+    }
+  ],
+  "teams": [
     {
       "team": "England",
       "quiet": false,
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Immanuel Feyi-Waboso undergoes secondary jaw surgery as Exeter clarify return timeline",
-      "kicker": "Injury Update",
-      "body": "The Exeter Chiefs winger had a metal plate removed from his jaw due to an infection, but director of rugby Rob Baxter confirmed the operation will not delay his comeback. Feyi-Waboso, who also suffered an ankle injury against Australia in November, missed a couple of rehab sessions following the procedure. However, Baxter reassured supporters that \"it certainly hasn’t lengthened his time for his jaw to heal\", keeping the 23-year-old on schedule for an early January return ahead of England's Six Nations opener against Ireland.",
+      "heading": "Theo Dan signs two-year Saracens contract extension to remain in England",
+      "kicker": "CONTRACT NEWS",
+      "body": "England hooker Theo Dan has finalised a new deal at the StoneX Stadium, committing to a two-year contract extension with Saracens. The 25-year-old, who has earned 21 caps, has become a regular fixture in Steve Borthwick’s matchday squads since his international breakthrough in 2023. Dan stated he has \"still so much more to give\" at his boyhood club following England's recent Nations Championship campaign. Head coach Joe Shaw praised the explosive ball-carrier, noting he \"drives standards for the younger players around him.\"",
       "source": "Planet Rugby",
       "lead": {
-        "candidate": 1,
-        "why": "Fresh medical update confirming Immanuel Feyi-Waboso's latest procedure will not delay his return timeline."
+        "candidate": 5,
+        "why": "Candidate 1 was already reported in today's briefing and Candidate 3 is primarily an Australian storyline."
       },
-      "leadLink": "https://www.planetrugby.com/news/immanuel-feyi-waboso-update-issued-as-england-star-undergoes-fresh-procedure",
+      "leadLink": "https://www.planetrugby.com/news/rugby-transfers-england-hooker-makes-decision-on-future-as-argentina-stars-recommit-to-prem-club",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Immanuel Feyi-Waboso update issued as England star undergoes fresh procedure",
           "link": "https://www.planetrugby.com/news/immanuel-feyi-waboso-update-issued-as-england-star-undergoes-fresh-procedure",
-          "score": 41.4,
+          "score": 35.1,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -117,7 +48,7 @@
         {
           "title": "Inghilterra: un \"Big\" sotto ai ferri. Addirittura per 2 operazioni",
           "link": "https://www.onrugby.it/2026/12/09/inghilterra-un-big-sotto-ai-ferri-addirittura-per-2-operazioni/",
-          "score": 33.5,
+          "score": 26.1,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -126,8 +57,8 @@
         },
         {
           "title": "Australian rugby star open to switch to England",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b3a0a0504a289cf8c0a8a307f81d&url=https%3a%2f%2fwww.msn.com%2fen-au%2fnews%2fother%2faustralian-rugby-star-open-to-switch-to-england%2far-AA2jcB8P&c=5566433018353906793&mkt=en-us",
-          "score": 13,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6685451c4ee99530f8efd6d381d5&url=https%3a%2f%2fwww.msn.com%2fen-au%2fnews%2fother%2faustralian-rugby-star-open-to-switch-to-england%2far-AA2jcB8P&c=5566433018353906793&mkt=en-us",
+          "score": 9.1,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -149,7 +80,7 @@
         {
           "title": "Rugby transfers: England hooker makes decision on future as Argentina stars recommit to PREM club",
           "link": "https://www.planetrugby.com/news/rugby-transfers-england-hooker-makes-decision-on-future-as-argentina-stars-recommit-to-prem-club",
-          "score": 39,
+          "score": 34.9,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -164,22 +95,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Antoine Dupont image rights deal prompts salary cap investigation into Toulouse",
-      "kicker": "Salary cap probe",
-      "body": "French rugby's salary cap regulator has opened an official investigation into an undisclosed commercial agreement involving France captain Antoine Dupont. According to L’Équipe, an annual deal worth around €100,000 between club shareholder Fiducial and marketing agency Bros — in which Dupont holds a minority stake through AD9 Conseils — was never declared within the required 15-day window. Stade Toulousain insist they only learned of the arrangement retrospectively and denied it provided extra compensation, noting Dupont's share in Bros is under two per cent.",
-      "source": "OnRugby",
+      "heading": "Peter Lakai rejects Top 14 interest to sign New Zealand contract extension",
+      "kicker": "TRANSFER MARKET",
+      "body": "Peter Lakai has formalised a long-term commitment to New Zealand Rugby, ending any immediate prospect of a move to the Top 14. The Hurricanes back-rower was a transfer target for both Bayonne and Stade Français after a breakthrough year featuring 12 appearances for the All Blacks. His decision to remain in Wellington until 2029 stalls the influx of Kiwi loose forwards to the French league, which has recently seen Luke Jacobson join Bayonne and Wallace Sititi commit to Stade Français.",
+      "source": "Rugbyrama",
       "lead": {
-        "candidate": 1,
-        "why": "Antoine Dupont's undisclosed image rights contract with a Toulouse shareholder has triggered a formal salary cap investigation."
+        "candidate": 2,
+        "why": "This is a fresh transfer development involving interest from two major French clubs that has not yet been featured as a lead."
       },
-      "leadLink": "https://www.onrugby.it/2026/12/09/lo-stipendio-di-antoine-dupont-e-un-problema-per-lo-stade-toulousain-e-forse-anche-per-la-francia/",
+      "leadLink": "https://www.rugbyrama.fr/2026/12/09/transferts-pas-daventure-en-france-pour-le-all-black-peter-lakai-qui-decide-de-prolonger-avec-sa-federation-neo-zelandaise-13693948.php",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
           "title": "Lo stipendio di Antoine Dupont è un problema per lo Stade Toulousain e forse anche per la Francia",
           "link": "https://www.onrugby.it/2026/12/09/lo-stipendio-di-antoine-dupont-e-un-problema-per-lo-stade-toulousain-e-forse-anche-per-la-francia/",
-          "score": 30.8,
+          "score": 24.6,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -187,19 +118,9 @@
           "fresh": true
         },
         {
-          "title": "Comme le XV de France, les All Blacks remercient Altrad et signent un partenariat avec un (très) gros sponsor",
-          "link": "https://www.rugbyrama.fr/2026/12/09/comme-le-xv-de-france-les-all-blacks-remercient-altrad-et-signent-un-partenariat-avec-un-tres-gros-sponsor-13693750.php",
-          "score": 28,
-          "corroboration": 1,
-          "outlets": [
-            "rugbyrama"
-          ],
-          "fresh": true
-        },
-        {
           "title": "Transferts - Pas d&#039;aventure en France pour le All Black Peter Lakai, qui décide de prolonger avec sa fédération néo-zélandaise",
           "link": "https://www.rugbyrama.fr/2026/12/09/transferts-pas-daventure-en-france-pour-le-all-black-peter-lakai-qui-decide-de-prolonger-avec-sa-federation-neo-zelandaise-13693948.php",
-          "score": 25.2,
+          "score": 18.3,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
@@ -207,24 +128,34 @@
           "fresh": true
         },
         {
-          "title": "XV de France féminin. \"Quand le rugby devient mère\" : la chronique de Morgane Bourgeois",
-          "link": "https://www.rugbyrama.fr/2026/12/09/xv-de-france-feminin-quand-le-rugby-devient-mere-la-chronique-de-morgane-bourgeois-13689755.php",
-          "score": 23.1,
-          "corroboration": 1,
+          "title": "France score sensational last-gasp try to win Nations Championship",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/videos/ckge35yqj8j5o?at_medium=RSS&at_campaign=rss",
+          "score": 43.2,
+          "corroboration": 2,
           "outlets": [
-            "rugbyrama"
+            "bbc",
+            "search"
           ],
-          "fresh": true
+          "fresh": false
         },
         {
           "title": "Who won the Nations Championship Final? France seal title at the death against Springboks",
           "link": "https://www.rugbyworld.com/countries/france-countries/who-won-the-nations-championship-final-france-seal-title-at-the-death-against-springboks-187087",
-          "score": 54.1,
-          "corroboration": 3,
+          "score": 35.4,
+          "corroboration": 2,
           "outlets": [
-            "bbc",
             "rugbyworld",
             "search"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "XV de France - Régis Montagne (Clermont) en verve, Mickaël Guillard (Lyon) sur sa lancée... Le week-end des Bleus en Top 14",
+          "link": "https://www.rugbyrama.fr/2026/12/07/xv-de-france-regis-montagne-clermont-en-verve-mickael-guillard-lyon-sur-sa-lancee-le-week-end-des-bleus-en-top-14-13690850.php",
+          "score": 30.4,
+          "corroboration": 1,
+          "outlets": [
+            "rugbyrama"
           ],
           "fresh": false
         }
@@ -236,22 +167,26 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Stuart McCloskey points to age and experience after standout Ireland season",
-      "kicker": "Player focus",
-      "body": "The 34-year-old centre featured in all four of Ireland's Nations Championship victories over Argentina, Fiji, South Africa and Australia, capping a year in which he also earned a Six Nations player of the tournament nomination. Having secured a regular spot in Andy Farrell's side after waiting years for his international breakthrough, the Ulster midfielder believes longevity has brought composure to his game. \"I don't feel as stressed as I used to when I was younger,\" McCloskey noted, aiming to maintain his top-level form for another couple of years.",
+      "heading": "Stuart McCloskey and Ireland stars attend Dior fashion show in Dublin",
+      "kicker": "SQUAD OFF-FIELD",
+      "body": "Ulster centre Stuart McCloskey joined Robert Baloucoune, Dan Sheehan, and Caelan Doris at Trinity College for Dior’s high-profile fashion show on Friday. Invited by creative director Jonathan Anderson—son of former Ireland captain Willie Anderson—the players swapped jerseys for suits, with McCloskey opting for a bold knitted jumper to contrast Baloucoune’s sophisticated style. The 34-year-old, who started all four Nations Championship victories last month, described the experience as incredible after cementing his place in Andy Farrell’s preferred starting XV throughout a standout 2026.",
       "source": "BBC Rugby Union",
       "lead": {
         "candidate": 1,
-        "why": "Stuart McCloskey reflects on his breakthrough 2026 season and career longevity with Ireland."
+        "why": "It is a NEW report regarding a high-profile social event involving multiple senior Ireland players and a direct link to national rugby heritage."
       },
       "leadLink": "https://www.bbc.co.uk/sport/rugby-union/articles/cwr5gp2leyq5o?at_medium=RSS&at_campaign=rss",
-      "repeatLead": null,
+      "repeatLead": {
+        "date": "2026-12-10",
+        "heading": "Stuart McCloskey points to age and experience after standout Ireland season",
+        "reason": "same source article"
+      },
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "The tale of an Ireland legend, Christian Dior & style icon McCloskey",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cwr5gp2leyq5o?at_medium=RSS&at_campaign=rss",
-          "score": 30.3,
+          "score": 23.2,
           "corroboration": 1,
           "outlets": [
             "bbc"
@@ -259,46 +194,44 @@
           "fresh": true
         },
         {
+          "title": "How to watch Ireland vs Australia: Free Streams, TV Channels and Broadcaster Info for Nations Championship 5th-place playoff",
+          "link": "https://www.rugbyworld.com/how-to-watch/ireland-vs-australia-nations-championship-5th-place-playoff-free-187005",
+          "score": 65.7,
+          "corroboration": 3,
+          "outlets": [
+            "rugbyworld",
+            "rte",
+            "search"
+          ],
+          "fresh": false
+        },
+        {
           "title": "Stick handed two-game ban for pre-match Ireland comments",
           "link": "https://www.rte.ie/sport/rugby/2026/1209/1602251-stick-handed-two-game-ban-for-pre-match-ireland-comments/",
-          "score": 22.4,
+          "score": 17.3,
           "corroboration": 1,
           "outlets": [
             "rte"
           ],
-          "fresh": true
+          "fresh": false
         },
         {
-          "title": "Ireland rugby star Jack Crowley admits he could barely walk his dog amid health scare",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b3ed1e4341e7b37e63af7daf9898&url=https%3a%2f%2fwww.msn.com%2fen-ie%2fsports%2frugby%2fireland-rugby-star-jack-crowley-admits-he-could-barely-walk-his-dog-amid-health-scare%2far-AA2jaSDP&c=12587836832787759973&mkt=en-us",
-          "score": 19.1,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": true
-        },
-        {
-          "title": "All Blacks star inks New Zealand Rugby extension through to British &#038; Irish Lions tour",
-          "link": "https://www.planetrugby.com/news/all-blacks-star-inks-new-zealand-rugby-extension-through-to-british-irish-lions-tour",
-          "score": 22.4,
+          "title": "Ex-Irish ref boss: It's 'clear' World Rugby are holding officials to 'account' more than people think",
+          "link": "https://www.planetrugby.com/news/ex-irish-ref-boss-its-clear-world-rugby-are-holding-officials-to-account-more-than-people-think",
+          "score": 10.4,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
           ],
-          "fresh": true,
-          "otherTeam": "New Zealand"
+          "fresh": false
         },
         {
-          "title": "How to watch Ireland vs Australia: Free Streams, TV Channels and Broadcaster Info for Nations Championship 5th-place playoff",
-          "link": "https://www.rugbyworld.com/how-to-watch/ireland-vs-australia-nations-championship-5th-place-playoff-free-187005",
-          "score": 82.3,
-          "corroboration": 4,
+          "title": "Top 10 hookers in rugby: Springboks stalwart tops chart from Ireland's carrying king while England vet leads the pack",
+          "link": "https://www.planetrugby.com/news/best-hookers-in-rugby-union",
+          "score": 9.2,
+          "corroboration": 1,
           "outlets": [
-            "bbc",
-            "rugbyworld",
-            "rte",
-            "search"
+            "planetrugby"
           ],
           "fresh": false
         }
@@ -310,15 +243,15 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Andrea Zambonin secures tenth place in Planet Rugby global lock rankings",
-      "kicker": "Global recognition",
-      "body": "Exeter Chiefs and Italy lock Andrea Zambonin has been named tenth in Planet Rugby's list of the top ten locks in world rugby. Journalist Jack Tunney highlighted the 2.02-metre forward as a true workhorse who consistently leads defensive statistics and excels in the lineout since joining Exeter from Zebre in 2025. Zambonin joins prop Danilo Fischetti as Azzurri forwards recognised by the publication in their positional rankings.",
-      "source": "OnRugby",
+      "heading": "Italy and Fiji met at Twickenham for the 11th-place playoff",
+      "kicker": "Tournament Review",
+      "body": "The two lowest-ranked sides in the competition met at Allianz Stadium, Twickenham, to decide the final standings after propping up their respective northern and southern hemisphere tables. Gonzalo Quesada guided his squad into the fixture following a previous 21-16 defeat against the same opponents in Udine. The tournament curtain-raiser brought together the competition's bottom-placed sides on finals weekend.",
+      "source": "Rugby World",
       "lead": {
-        "candidate": 3,
-        "why": "Andrea Zambonin has been named among the top ten locks in world rugby by Planet Rugby."
+        "candidate": 1,
+        "why": "It is the only fresh substantive fixture and squad-context piece currently available in the pack."
       },
-      "leadLink": "https://www.onrugby.it/2026/12/08/planet-rugby-italia-presente-con-un-azzurro-nella-classifica-delle-10-seconde-linee-piu-forti-al-mondo/",
+      "leadLink": "https://www.rugbyworld.com/countries/italy/watch-italy-fiji-nations-championship-finals-weekend-2026-free-2-187007",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
@@ -334,19 +267,9 @@
           "fresh": false
         },
         {
-          "title": "Serie A Elite Maschile, Viadana ferma i Campioni d’Italia nel posticipo del quinto turno",
-          "link": "https://www.federugby.it/serie-a-elite-maschile-viadana-ferma-i-campioni-ditalia-nel-posticipo-del-quinto-turno/",
-          "score": 22.9,
-          "corroboration": 1,
-          "outlets": [
-            "federugby"
-          ],
-          "fresh": false
-        },
-        {
           "title": "Planet Rugby: Italia presente con un Azzurro nella classifica delle 10 seconde linee più forti al mondo",
           "link": "https://www.onrugby.it/2026/12/08/planet-rugby-italia-presente-con-un-azzurro-nella-classifica-delle-10-seconde-linee-piu-forti-al-mondo/",
-          "score": 15,
+          "score": 11.6,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -356,7 +279,7 @@
         {
           "title": "Rugby World Cup Hidden Gems – Canada vs Italy – RWC 2015",
           "link": "https://www.americasrugbynews.com/2026/12/03/rugby-world-cup-hidden-gems-canada-vs-italy-rwc-2015/",
-          "score": 3.4,
+          "score": 3.2,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
@@ -365,11 +288,21 @@
         },
         {
           "title": "Italy snap 7-match skid and survive late Fiji charge for Nations Championship rugby win",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b4190182488aa36236671ba6be9d&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6ab931924fe7ab62af01334b0d66&url=https%3a%2f%2fapnews.com%2farticle%2ffiji-italy-nations-rugby-4b53d927189b28ccf6298966365c28a3&c=15201828385126409757&mkt=en-us",
           "score": 1.8,
           "corroboration": 1,
           "outlets": [
             "search"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Italy halt losing streak in defeat of Fiji",
+          "link": "https://www.rte.ie/sport/rugby/2026/1127/1600958-italy-halt-losing-streak-in-defeat-of-fiji/",
+          "score": 0.6,
+          "corroboration": 1,
+          "outlets": [
+            "rte"
           ],
           "fresh": false
         }
@@ -381,33 +314,36 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Franco Smith installed as front-runner to replace Gregor Townsend as Scotland coach",
-      "kicker": "Coaching Search",
-      "body": "Glasgow Warriors head coach Franco Smith leads a 10-man candidate list compiled by Planet Rugby following confirmation that Gregor Townsend will step down after the 2027 World Cup. Smith, who guided Glasgow to the United Rugby Championship title in 2024, is viewed as the prime candidate due to his domestic success and knowledge of the Scottish player pool. Hurricanes boss Clark Laidlaw, cousin of former captain Greig, is also considered a leading contender. Townsend is reportedly linked with a future role at Newcastle Red Bulls.",
-      "source": "Planet Rugby",
+      "heading": "Franco Smith emerges as leading candidate to succeed Gregor Townsend",
+      "kicker": "Contender front-runner",
+      "body": "Glasgow Warriors boss Franco Smith has been installed as the front-runner to replace Gregor Townsend as Scotland head coach following the 2027 Rugby World Cup. Scottish Rugby performance director David Nucifora confirmed that the global search for Townsend's successor is already under way, with an announcement anticipated before the tournament begins in October. Smith has enjoyed significant success with the Warriors since taking over from Danny Wilson, guiding the club to a United Rugby Championship title.",
+      "source": "SA Rugby Magazine",
       "lead": {
-        "candidate": 3,
-        "why": "Planet Rugby identifies Franco Smith as the front-runner to succeed Gregor Townsend."
+        "candidate": 1,
+        "why": "Glasgow Warriors coach Franco Smith emerges as the leading contender to succeed Gregor Townsend."
       },
-      "leadLink": "https://www.planetrugby.com/news/gregor-townsends-successor-10-candidates-including-clear-front-runner-and-the-highest-upside-gamble",
-      "repeatLead": null,
+      "leadLink": "https://www.sarugbymag.co.za/franco-eyes-scotland-job/",
+      "repeatLead": {
+        "date": "2026-12-10",
+        "heading": "Franco Smith installed as front-runner to replace Gregor Townsend as Scotland coach",
+        "reason": "story overlap 0.29"
+      },
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "Future in focus in latest BBC Scotland rugby podcast",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b43d9a434d95bf0f885edb618dd5&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2ffuture-in-focus-in-latest-bbc-scotland-rugby-podcast%2far-AA2jbB7J&c=14151061859436969237&mkt=en-us",
-          "score": 47.7,
-          "corroboration": 2,
+          "title": "Franco eyes Scotland job",
+          "link": "https://www.sarugbymag.co.za/franco-eyes-scotland-job/",
+          "score": 28.2,
+          "corroboration": 1,
           "outlets": [
-            "bbc",
-            "search"
+            "sarugbymag"
           ],
           "fresh": true
         },
         {
           "title": "La Scozia guarda al futuro: si cerca il successore di Gregor Townsend",
           "link": "https://www.onrugby.it/2026/12/09/la-scozia-guarda-al-futuro-si-cerca-il-successore-di-gregor-townsend/",
-          "score": 29.9,
+          "score": 22.9,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -417,7 +353,7 @@
         {
           "title": "Gregor Townsend’s successor: 10 candidates including clear front-runner and the highest-upside gamble",
           "link": "https://www.planetrugby.com/news/gregor-townsends-successor-10-candidates-including-clear-front-runner-and-the-highest-upside-gamble",
-          "score": 25,
+          "score": 18.3,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -425,24 +361,26 @@
           "fresh": true
         },
         {
-          "title": "Scottish Rugby already looking for Gregor Townsend’s successor – David Nucifora",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b43d9a434d95bf0f885edb618dd5&url=https%3a%2f%2fwww.msn.com%2fen-ie%2fsports%2frugby%2fscottish-rugby-already-looking-for-gregor-townsend-s-successor-david-nucifora%2far-AA2jcMg0&c=10279555686888278035&mkt=en-us",
-          "score": 22.4,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": true
-        },
-        {
           "title": "Transferts - \"Ce poste est ouvert au monde entier\" : le sélectionneur de l&#039;Écosse Gregor Townsend va quitter son poste après la Coupe du monde 2027, le processus de remplacement est lancé",
           "link": "https://www.rugbyrama.fr/2026/12/09/transferts-ce-poste-est-ouvert-au-monde-entier-le-selectionneur-de-lecosse-gregor-townsend-va-quitter-son-poste-apres-la-coupe-du-monde-2027-le-13693785.php",
-          "score": 19.1,
+          "score": 13.9,
           "corroboration": 1,
           "outlets": [
             "rugbyrama"
           ],
           "fresh": true
+        },
+        {
+          "title": "Gregor Townsend to stand down as Scotland coach after World Cup",
+          "link": "https://www.the42.ie/gregor-townsend-4-7253297-Dec2026/",
+          "score": 107,
+          "corroboration": 3,
+          "outlets": [
+            "the42",
+            "rte",
+            "search"
+          ],
+          "fresh": false
         }
       ]
     },
@@ -452,22 +390,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "David Parry Jones leads consortium bid to secure RGC club future",
-      "kicker": "CLUB FUTURE",
-      "body": "Former North Wales captain David Parry Jones is spearheading a business consortium aiming to safeguard the long-term independence of club side RGC. The group has formulated a five-year business plan to complement Welsh Rugby Union funding in Super Rygbi Cymru, alongside plans for a supporters' trust to provide local governance. Their proposal comes amid growing concerns over regional player development, after the North Wales Senior Academy squad was reduced from 15 players to eight.",
+      "heading": "Nant Conwy mourns club director and mum Gwyneth Metcalfe",
+      "kicker": "Tributes",
+      "body": "Tributes have been paid across Welsh rugby following the death of Gwyneth Metcalfe, the mother of Wales internationals Nel and Branwen. Nant Conwy Rugby Club described her as a truly remarkable person with a huge heart who devoted years of her life to the club and wider community. The announcement prompted an outpouring of respect from friends, former pupils, and clubs including RGC and Llanrwst United, with the club noting that the void she leaves behind can never be filled.",
       "source": "WalesOnline",
       "lead": {
-        "candidate": 1,
-        "why": "David Parry Jones is spearheading a new consortium bid to secure the commercial and sporting future of North Wales club RGC."
+        "candidate": 2,
+        "why": "Tributes pour in following the death of Welsh rugby club director and mum of internationals Gwyneth Metcalfe."
       },
-      "leadLink": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ex-player-leads-consortium-bid-35033188",
+      "leadLink": "https://www.walesonline.co.uk/sport/rugby/rugby-news/welsh-rugby-club-director-mum-35034313",
       "repeatLead": null,
-      "noveltyRevised": false,
+      "noveltyRevised": true,
       "candidates": [
         {
-          "title": "Ex-player leads consortium in bid to secure future of north Wales club",
-          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ex-player-leads-consortium-bid-35033188",
-          "score": 63.5,
+          "title": "Get even more Welsh rugby news & analysis for £1 with our Winter Sale",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/even-more-welsh-rugby-news-35033205",
+          "score": 92.9,
           "corroboration": 2,
           "outlets": [
             "walesonline",
@@ -476,32 +414,32 @@
           "fresh": true
         },
         {
-          "title": "The 10 best Welsh rugby players of the year ranked",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b46418764815b087a5f1d6e9fb4a&url=https%3a%2f%2fwww.msn.com%2fen-gb%2fnews%2fother%2fthe-10-best-welsh-rugby-players-of-the-year-ranked%2far-AA2jc0wo&c=10204166333960128021&mkt=en-us",
-          "score": 21,
-          "corroboration": 1,
+          "title": "Welsh rugby club director and mum of Wales internationals dies as tributes paid",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/welsh-rugby-club-director-mum-35034313",
+          "score": 69,
+          "corroboration": 2,
           "outlets": [
+            "walesonline",
             "search"
           ],
           "fresh": true
         },
         {
-          "title": "Dragons' Tuitavuki blow as Wales stars face Cheetahs",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b46418764815b087a5f1d6e9fb4a&url=https%3a%2f%2fwww.msn.com%2fen-us%2fsports%2frugby%2fdragons-tuitavuki-blow-as-wales-stars-face-cheetahs%2far-AA2jcUY5&c=4758651304291411276&mkt=en-us",
-          "score": 18.7,
+          "title": "Ex-player leads consortium in bid to secure future of north Wales club",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/ex-player-leads-consortium-bid-35033188",
+          "score": 25.1,
           "corroboration": 1,
           "outlets": [
-            "search"
+            "walesonline"
           ],
           "fresh": true
         },
         {
           "title": "How to watch Wales v Japan: Free streams, TV channels, preview, line-ups for Nations Championship 9th place showdown",
           "link": "https://www.rugbyworld.com/countries/rest-of-the-world/watch-wales-japan-nations-championship-finals-weekend-2026-free-187029",
-          "score": 65.9,
-          "corroboration": 3,
+          "score": 42.5,
+          "corroboration": 2,
           "outlets": [
-            "rte",
             "rugbyworld",
             "search"
           ],
@@ -510,7 +448,7 @@
         {
           "title": "Welsh rugby has chance to draw a line, says Jones",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/ck62p0gy733ro?at_medium=RSS&at_campaign=rss",
-          "score": 1.9,
+          "score": 1.7,
           "corroboration": 1,
           "outlets": [
             "bbc"
@@ -521,40 +459,30 @@
     },
     {
       "team": "Argentina",
-      "quiet": false,
-      "rung": "news",
-      "storyline": null,
+      "quiet": true,
+      "rung": "storyline",
+      "storyline": {
+        "subject": "The future of the Nations Championship format and its governance",
+        "resolution": "until World Rugby confirms the structure and schedule for the next iteration of the tournament",
+        "recheckHits": 6
+      },
       "dataAngle": null,
-      "heading": "Argentina to face New Zealand in Miami during 2027 Rugby Championship",
-      "kicker": "Schedule Update",
-      "body": "Los Pumas are scheduled to take on the All Blacks on neutral territory in August 2027, with Miami lined up for one of their two Rugby Championship clashes. The home-and-away series between the sides will form the final two rounds of a full six-match tournament prior to the World Cup in Australia. Argentina open with back-to-back fixtures against Australia in Sydney and Townsville before facing South Africa, marking their third Rugby Championship fixture hosted at a neutral venue.",
-      "source": "Americas Rugby News",
+      "heading": "World Rugby Considers Future Structure of the Nations Championship",
+      "kicker": "Tournament Format",
+      "body": "World Rugby continues to evaluate the debut year of the Nations Championship as discussions regarding the tournament structure persist across international rugby. Following the conclusion of the inaugural campaign, administrators are weighing adjustments to the finals model and overall schedule. Argentina finished ninth in the standings during the opening season, claiming victory over Scotland in the seventh-place final after securing two wins from six matches in the competition.",
+      "source": "BBC Rugby Union",
       "lead": {
-        "candidate": 3,
-        "why": "Argentina are set to play New Zealand in Miami during the 2027 Rugby Championship."
+        "candidate": 1,
+        "why": "Men's 15s only rule applies; returning to the open storyline per instructions as the daily press carries no new men's 15s news."
       },
-      "leadLink": "https://www.americasrugbynews.com/2026/12/03/usa-to-host-argentina-pumas-vs-new-zealand-all-blacks-2027/",
-      "repeatLead": {
-        "date": "2026-12-08",
-        "heading": "Argentina to face Canada, Fiji and Spain in 2027 World Cup pool",
-        "reason": "same source article"
-      },
-      "noveltyRevised": true,
+      "leadLink": "https://www.onrugby.it/2026/12/07/svns-series-argentina-nuova-zelanda-cape-town-oro/",
+      "repeatLead": null,
+      "noveltyRevised": false,
       "candidates": [
-        {
-          "title": "Argentina Capture Cape Town SVNS Gold as USA Men Rebound for Seventh",
-          "link": "https://www.americasrugbynews.com/2026/12/06/argentina-capture-cape-town-svns-gold-as-usa-men-rebound-for-seventh/",
-          "score": 29,
-          "corroboration": 1,
-          "outlets": [
-            "americasrugbynews"
-          ],
-          "fresh": false
-        },
         {
           "title": "SVNS Series: Argentina e Nuova Zelanda vincono l'oro a Cape Town",
           "link": "https://www.onrugby.it/2026/12/07/svns-series-argentina-nuova-zelanda-cape-town-oro/",
-          "score": 9.3,
+          "score": 7.6,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -564,7 +492,7 @@
         {
           "title": "USA to host Argentina Pumas vs New Zealand All Blacks in 2027",
           "link": "https://www.americasrugbynews.com/2026/12/03/usa-to-host-argentina-pumas-vs-new-zealand-all-blacks-2027/",
-          "score": 4.8,
+          "score": 4.6,
           "corroboration": 1,
           "outlets": [
             "americasrugbynews"
@@ -573,8 +501,8 @@
         },
         {
           "title": "Argentina Rugby News",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b48b87c34ee3a5ba37b20ee9655b&url=https%3a%2f%2frugby365.com%2fcountries%2fargentina%2f&c=10018615770071815381&mkt=en-us",
-          "score": 1.6,
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b37972643da8592432c82fd5e3f&url=https%3a%2f%2frugby365.com%2fcountries%2fargentina%2f&c=10018615770071815381&mkt=en-us",
+          "score": 1.5,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -582,9 +510,19 @@
           "fresh": false
         },
         {
-          "title": "Argentina vs. Wales Rugby Lineups, Kickoff Times",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b48b87c34ee3a5ba37b20ee9655b&url=https%3a%2f%2fsports.yahoo.com%2farticles%2fargentina-vs-wales-rugby-lineups-180524138.html&c=12992374899430230293&mkt=en-us",
-          "score": 1.5,
+          "title": "Ireland vs. Argentina Live Updates: Pumas Chase History In Dublin",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b37972643da8592432c82fd5e3f&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fireland-vs-argentina-live-updates-pumas-chase-history-in-dublin%2far-AA2gUgKq&c=3809098512679825707&mkt=en-us",
+          "score": 1.3,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": false
+        },
+        {
+          "title": "Argentina rugby fans display Falklands banner in defeat by South Africa",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b37972643da8592432c82fd5e3f&url=https%3a%2f%2fsports.yahoo.com%2farticles%2fargentina-rugby-fans-display-falklands-214017027.html&c=8746594430791508520&mkt=en-us",
+          "score": 1.2,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -599,22 +537,42 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Australia U16s select Toby Bretherton to lead team against Waratahs U17s",
-      "kicker": "Squad update",
-      "body": "Australia U16s head coach Tim Rapp has finalised his matchday squad for the final domestic representative fixture of the year at Forshaw Rugby Park. Ipswich Grammar back-rower Bretherton skippers the national age-grade team in a back row featuring New South Wales Waratahs pair Andrew Larkin and Deon Haynes, while Western Force fly-half Longoatu Jr Vaka starts at ten. Waratahs captain Christopher Suaalii misses out through injury, with Brumbies prop Elliott Brown joining the bench.",
+      "heading": "Australia U16s defeat NSW Waratahs U17s in Sydney finale",
+      "kicker": "Match result",
+      "body": "Tim Rapp's side finished the representative calendar year with a 47-15 victory over the NSW Waratahs U17s at Forshaw Rugby Park. Andrew Larkin opened the scoring inside two minutes before Lorima Seuseu added a second try. Despite a yellow card shown to prop Marcus Grehan and disciplined resistance from the Waratahs, Australia pulled away in the second half through an intercept try by Isaac Kasprowicz and a late score from Travarn Ackerman-Fifita.",
       "source": null,
       "lead": {
-        "candidate": 5,
-        "why": "Fresh squad announcement for the Australia U16s representative match against NSW Waratahs U17s."
+        "candidate": 2,
+        "why": "Australia U16s secured a convincing 47-15 victory over the NSW Waratahs U17s in Sydney."
       },
-      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b4da3cb3457986b7e4fe700a09c0&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2faustralia-u16s-confirms-side-to-face-nsw-waratahs-u17s-at-forshaw-rugby-park-2026128&c=11172161140780113665&mkt=en-us",
+      "leadLink": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b4a905f46c59889bd96eef2f5de&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2faustralia-u16s-show-class-to-put-away-determined-nsw-waratahs-u17s-in-sydney-20261210&c=10674297436237123177&mkt=en-us",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
+          "title": "Tim Rapp ready to see Australia U16 stars take next step after strong showing against Waratahs",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b4a905f46c59889bd96eef2f5de&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2ftim-rapp-ready-to-see-australia-u16-stars-take-next-step-after-strong-showing-against-waratahs-20261210&c=16989959287607765373&mkt=en-us",
+          "score": 20.6,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": true
+        },
+        {
+          "title": "Australia U16s show class to put away determined NSW Waratahs U17s in Sydney",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b4a905f46c59889bd96eef2f5de&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2faustralia-u16s-show-class-to-put-away-determined-nsw-waratahs-u17s-in-sydney-20261210&c=10674297436237123177&mkt=en-us",
+          "score": 20.4,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": true
+        },
+        {
           "title": "Ex-Wallabies star reveals why Len Ikitau and not Joseph Suaalii is Australia's best option at 13",
           "link": "https://www.planetrugby.com/news/ex-wallabies-star-reveals-why-len-ikitau-and-not-joseph-suaalii-is-australias-best-option-at-13",
-          "score": 33,
+          "score": 30.6,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -632,29 +590,9 @@
           "fresh": false
         },
         {
-          "title": "Ex-Wallabies star explains why Australia's 'aura' player has crucial role at World Cup",
-          "link": "https://www.planetrugby.com/news/ex-wallabies-star-explains-why-australias-aura-player-has-crucial-role-at-world-cup",
-          "score": 20.4,
-          "corroboration": 1,
-          "outlets": [
-            "planetrugby"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Ex-Wallabies star offers sevens theory on Mark Nawaqanitawase's possible switch of allegiance",
-          "link": "https://www.planetrugby.com/news/ex-wallabies-star-offers-sevens-theory-on-mark-nawaqanitawases-possible-switch-of-allegiance",
-          "score": 17.4,
-          "corroboration": 1,
-          "outlets": [
-            "planetrugby"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Australia U16s confirms side to face NSW Waratahs U17s at Forshaw Rugby Park",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b4da3cb3457986b7e4fe700a09c0&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2faustralia-u16s-confirms-side-to-face-nsw-waratahs-u17s-at-forshaw-rugby-park-2026128&c=11172161140780113665&mkt=en-us",
-          "score": 17.2,
+          "title": "FULL REPLAY: Australia U16s take down NSW Waratahs U17s at Forshaw Rugby Park",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b4a905f46c59889bd96eef2f5de&url=https%3a%2f%2fwww.rugby.com.au%2fnews%2flive-australia-u16s-take-on-nsw-waratahs-u17s-in-sydney-2026128&c=3232013682857516241&mkt=en-us",
+          "score": 21.5,
           "corroboration": 1,
           "outlets": [
             "search"
@@ -669,22 +607,33 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Toyota Verblitz sign Springbok forward Nicolaas Janse van Rensburg following Du Toit exit",
-      "kicker": "Club Signing",
-      "body": "Japan Rugby League One club Toyota Verblitz have brought in the former Montpellier lock from the Bulls to replace departed Springbok Pieter-Steph du Toit. Janse van Rensburg spent a decade in France, winning the Challenge Cup in 2021 and Top 14 in 2022, before returning to South Africa where knee trouble limited him to four matches. \"I’m incredibly excited and honoured to join Toyota Verblitz,\" he said in a club statement.",
-      "source": "Planet Rugby",
+      "heading": "Eddie Jones retains Japan head coach role through 2027 tournament",
+      "kicker": "Coaching decision",
+      "body": "Eddie Jones will remain in charge of the Brave Blossoms through next year's World Cup in Australia despite November's difficult Nations Championship campaign. The Japanese Rugby Football Union board confirmed the decision following a meeting, noting strong performances earlier in the year including a victory over Italy in July and a Pacific Nations Cup triumph in September. Executive director Takashi Yamagami acknowledged that fans hold varied opinions following heavy defeats to Wales, England and Scotland, but pointed to early-season form as a deciding factor.",
+      "source": "The Japan Times",
       "lead": {
         "candidate": 1,
-        "why": "Candidate 1 is a fresh Japan Rugby League One roster move involving Toyota Verblitz signing Nicolaas Janse van Rensburg."
+        "why": "The JRFU confirmed Eddie Jones will remain coach through the 2027 Rugby World Cup following a board meeting."
       },
-      "leadLink": "https://www.planetrugby.com/news/japanese-club-signs-springboks-forward-to-fill-pieter-steph-du-toits-void",
+      "leadLink": "https://www.japantimes.co.jp/sports/2026/12/10/more-sports/eddie-jones-brave-blossoms/",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
+          "title": "Japan to stick with Eddie Jones as coach through 2027 Rugby World Cup",
+          "link": "https://www.japantimes.co.jp/sports/2026/12/10/more-sports/eddie-jones-brave-blossoms/",
+          "score": 91.4,
+          "corroboration": 2,
+          "outlets": [
+            "japantimes",
+            "search"
+          ],
+          "fresh": true
+        },
+        {
           "title": "Japanese club signs Springboks forward to fill Pieter-Steph du Toit's void",
           "link": "https://www.planetrugby.com/news/japanese-club-signs-springboks-forward-to-fill-pieter-steph-du-toits-void",
-          "score": 29.7,
+          "score": 22.4,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -692,42 +641,32 @@
           "fresh": true
         },
         {
+          "title": "Japan stresses safety and financial stability as it bids to host the 2035 Rugby World Cup",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b5e65264fb6b2947819b52ab908&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fjapan-stresses-safety-and-financial-stability-as-it-bids-to-host-the-2035-rugby-world-cup%2far-AA2jeXB5&c=175243597295621820&mkt=en-us",
+          "score": 22.3,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": true
+        },
+        {
+          "title": "Eddie keeps Japan job",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b5e65264fb6b2947819b52ab908&url=https%3a%2f%2fwww.sarugbymag.co.za%2feddie-keeps-japan-job%2f&c=2764561090350594358&mkt=en-us",
+          "score": 16.2,
+          "corroboration": 1,
+          "outlets": [
+            "search"
+          ],
+          "fresh": true
+        },
+        {
           "title": "Japan Finish 6th at HSBC Cape Town SVNS 2026",
           "link": "https://www.rugbyasia247.com/japan-finish-6th-at-hsbc-cape-town-svns-2026/",
-          "score": 19.8,
+          "score": 17.6,
           "corroboration": 1,
           "outlets": [
             "rugbyasia247"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Japan stresses safety and financial stability as it bids to host the 2035 Rugby World Cup",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b503ddc24b0abb2d2543d02d5dbc&url=https%3a%2f%2fwww.msn.com%2fen-us%2fnews%2fother%2fjapan-stresses-safety-and-financial-stability-as-it-bids-to-host-the-2035-rugby-world-cup%2far-AA2j999B&c=884104055030457444&mkt=en-us",
-          "score": 16.1,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Why To Watch The BlackRams Tokyo: TJ Perenara Is Building Something In Japan",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b503ddc24b0abb2d2543d02d5dbc&url=https%3a%2f%2fwww.msn.com%2fen-us%2fsports%2frugby%2fwhy-to-watch-the-blackrams-tokyo-tj-perenara-is-building-something-in-japan%2far-AA2iWzu3&c=1534857049018410569&mkt=en-us",
-          "score": 3,
-          "corroboration": 1,
-          "outlets": [
-            "search"
-          ],
-          "fresh": false
-        },
-        {
-          "title": "Japan to play Ireland in Australia as part of rugby's Nations Championship in July",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b503ddc24b0abb2d2543d02d5dbc&url=https%3a%2f%2fwww.washingtonpost.com%2fsports%2f2026%2f04%2f22%2fjapan-ireland-rugby-australia-nations-championship%2fc4e95c66-3eb7-11f1-bb46-ed564688d953_story.html&c=8605130278030447483&mkt=en-us",
-          "score": 1.1,
-          "corroboration": 1,
-          "outlets": [
-            "search"
           ],
           "fresh": false
         }
@@ -739,35 +678,22 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "New Zealand Rugby secures Emirates shirt deal to replace Altrad",
-      "kicker": "Sponsorship deal",
-      "body": "New Zealand Rugby has announced a multi-year partnership with Emirates to become the official front-of-shirt sponsor for all national teams starting in 2028. The deal, running through to 2036, sees the airline replace French firm Altrad, whose existing contract concludes at the end of 2027 following the upcoming World Cup campaign. NZR chairman David Kirk thanked Altrad for their backing since 2022 and praised Emirates as an ideal global partner to take the national teams forward.",
-      "source": "Rugbyrama",
+      "heading": "Springboks coach Mzwandile Stick banned for All Blacks Test series",
+      "kicker": "Disciplinary ban",
+      "body": "South Africa assistant coach Mzwandile Stick has received a two-match suspension following comments made in a press conference ahead of his side's fixture against Ireland. An Independent Disciplinary Committee ruled that Stick's remarks regarding the citing of Sam Prendergast constituted an attack on the impartiality and integrity of disciplinary processes. The sanction comes into immediate effect and applies to the next two men's first XV Test matches, ruling him out of the July meetings with New Zealand.",
+      "source": "Planet Rugby",
       "lead": {
-        "candidate": 1,
-        "why": "New Zealand Rugby announced a major long-term shirt sponsorship deal with Emirates from 2028."
+        "candidate": 3,
+        "why": "Mzwandile Stick's ban directly impacts the upcoming 2027 Test series against New Zealand."
       },
-      "leadLink": "https://www.rugbyrama.fr/2026/12/09/comme-le-xv-de-france-les-all-blacks-remercient-altrad-et-signent-un-partenariat-avec-un-tres-gros-sponsor-13693750.php",
+      "leadLink": "https://www.planetrugby.com/news/springboks-coach-banned-along-with-rassie-erasmus-for-all-blacks-tests-after-controversial-comments",
       "repeatLead": null,
       "noveltyRevised": false,
       "candidates": [
         {
-          "title": "Comme le XV de France, les All Blacks remercient Altrad et signent un partenariat avec un (très) gros sponsor",
-          "link": "https://www.rugbyrama.fr/2026/12/09/comme-le-xv-de-france-les-all-blacks-remercient-altrad-et-signent-un-partenariat-avec-un-tres-gros-sponsor-13693750.php",
-          "score": 108,
-          "corroboration": 4,
-          "outlets": [
-            "planetrugby",
-            "sarugbymag",
-            "rugbyrama",
-            "search"
-          ],
-          "fresh": true
-        },
-        {
           "title": "All Blacks: un rinnovo di contratto e una leggenda che non vuole smettere",
           "link": "https://www.onrugby.it/2026/12/09/all-blacks-un-rinnovo-di-contratto-e-una-leggenda-che-non-vuole-smettere/",
-          "score": 52,
+          "score": 44,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -777,7 +703,7 @@
         {
           "title": "Benetton Rugby: annunciato un nuovo numero 8 in arrivo dalla Nuova Zelanda",
           "link": "https://www.onrugby.it/2026/12/09/benetton-rugby-annunciato-un-nuovo-numero-8-in-arrivo-dalla-nuova-zelanda/",
-          "score": 22.6,
+          "score": 17.1,
           "corroboration": 1,
           "outlets": [
             "onrugby"
@@ -787,7 +713,7 @@
         {
           "title": "Springboks coach banned along with Rassie Erasmus for All Blacks Tests after controversial comments",
           "link": "https://www.planetrugby.com/news/springboks-coach-banned-along-with-rassie-erasmus-for-all-blacks-tests-after-controversial-comments",
-          "score": 19.7,
+          "score": 14.4,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -795,14 +721,28 @@
           "fresh": true
         },
         {
-          "title": "New Zealand rugby lands major Emirates sponsorship deal",
-          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b19b531e46c4af581626531d489b762&url=https%3a%2f%2fwww.msn.com%2fen-za%2fnews%2fother%2fnew-zealand-rugby-lands-major-emirates-sponsorship-deal%2far-AA2jaRPy&c=17628051047383193342&mkt=en-us",
-          "score": 18.2,
-          "corroboration": 1,
+          "title": "Comme le XV de France, les All Blacks remercient Altrad et signent un partenariat avec un (très) gros sponsor",
+          "link": "https://www.rugbyrama.fr/2026/12/09/comme-le-xv-de-france-les-all-blacks-remercient-altrad-et-signent-un-partenariat-avec-un-tres-gros-sponsor-13693750.php",
+          "score": 101.6,
+          "corroboration": 4,
           "outlets": [
+            "planetrugby",
+            "sarugbymag",
+            "rugbyrama",
             "search"
           ],
-          "fresh": true
+          "fresh": false
+        },
+        {
+          "title": "All Blacks star inks New Zealand Rugby extension through to British &#038; Irish Lions tour",
+          "link": "https://www.planetrugby.com/news/all-blacks-star-inks-new-zealand-rugby-extension-through-to-british-irish-lions-tour",
+          "score": 76,
+          "corroboration": 2,
+          "outlets": [
+            "planetrugby",
+            "search"
+          ],
+          "fresh": false
         }
       ]
     },
@@ -812,22 +752,26 @@
       "rung": "news",
       "storyline": null,
       "dataAngle": null,
-      "heading": "Mzwandile Stick handed two-match ban for attacking integrity of disciplinary process",
-      "kicker": "Disciplinary blow",
-      "body": "An independent commission suspended the Springboks assistant coach on Wednesday following comments regarding officiating during the Nations Championship. Stick's two-match ban follows his claim that \"if that was a Fijian player\" tackling an Irishman, they would have been sent home. He joins head coach Rassie Erasmus in being sidelined for the two-test series against New Zealand next July. Stick is barred from stadium access, media duties, and player contact on matchdays during the suspension period.",
-      "source": "BBC Rugby Union",
+      "heading": "Mzwandile Stick handed two-match touchline suspension over referee remarks",
+      "kicker": "Disciplinary ban",
+      "body": "South Africa assistant coach Mzwandile Stick has received a two-match ban following remarks regarding officiating during the Nations Championship. An independent disciplinary committee sanctioned the three-quarts coach over comments made regarding Sam Prendergast avoiding suspension for a challenge on Peceli Yato. Stick joins head coach Rassie Erasmus on the sidelines, ruling both coaches out of upcoming fixtures against New Zealand.",
+      "source": "Rugbyrama",
       "lead": {
-        "candidate": 2,
-        "why": "The suspension of assistant coach Mzwandile Stick is a major disciplinary development that leaves the Springboks without their top two coaches for the 2027 All Blacks series."
+        "candidate": 1,
+        "why": "Mzwandile Stick has been handed a two-match ban by an independent disciplinary committee following critical remarks about officiating."
       },
-      "leadLink": "https://www.bbc.co.uk/sport/rugby-union/articles/cr4gn48g8qywo?at_medium=RSS&at_campaign=rss",
-      "repeatLead": null,
+      "leadLink": "https://www.rugbyrama.fr/2026/12/09/championnat-des-nations-apres-rassie-erasmus-son-adjoint-mzwandile-stick-ecope-a-son-tour-dune-suspension-apres-de-nouvelles-critiques-sur-larbitrage-13694012.php",
+      "repeatLead": {
+        "date": "2026-12-10",
+        "heading": "Mzwandile Stick handed two-match ban for attacking integrity of disciplinary process",
+        "reason": "story overlap 0.29"
+      },
       "noveltyRevised": false,
       "candidates": [
         {
           "title": "Championnat des Nations – Après Rassie Erasmus, son adjoint Mzwandile Stick écope à son tour d’une suspension après de (nouvelles) critiques sur l&#039;arbitrage",
           "link": "https://www.rugbyrama.fr/2026/12/09/championnat-des-nations-apres-rassie-erasmus-son-adjoint-mzwandile-stick-ecope-a-son-tour-dune-suspension-apres-de-nouvelles-critiques-sur-larbitrage-13694012.php",
-          "score": 88.4,
+          "score": 81.4,
           "corroboration": 2,
           "outlets": [
             "planetrugby",
@@ -838,7 +782,7 @@
         {
           "title": "Springboks assistant coach banned like Erasmus",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cr4gn48g8qywo?at_medium=RSS&at_campaign=rss",
-          "score": 76.1,
+          "score": 69.1,
           "corroboration": 2,
           "outlets": [
             "planetrugby",
@@ -849,27 +793,27 @@
         {
           "title": "Rugby Transfers: Springbok pair open Bulls talks as Bordeaux-Bègles land Test ace from Top 14 rivals",
           "link": "https://www.planetrugby.com/news/rugby-transfers-springbok-pair-open-bulls-talks-as-bordeaux-begles-land-test-ace-from-top-14-rivals",
-          "score": 34.2,
+          "score": 26.5,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
+          ],
+          "fresh": true
+        },
+        {
+          "title": "Springboks must let the rugby do the talking in a World Cup year after Rassie, Stick bans",
+          "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1a6b83876244cd8d5a20137f62f252&url=https%3a%2f%2fwww.msn.com%2fen-za%2fnews%2fother%2fspringboks-must-let-the-rugby-do-the-talking-in-a-world-cup-year-after-rassie-stick-bans%2far-AA2jfVNf&c=15794440980982183815&mkt=en-us",
+          "score": 25.7,
+          "corroboration": 1,
+          "outlets": [
+            "search"
           ],
           "fresh": true
         },
         {
           "title": "Springboks' rising star makes call on long-term Stormers future",
           "link": "https://www.planetrugby.com/news/springboks-rising-star-makes-call-on-long-term-stormers-future",
-          "score": 31.5,
-          "corroboration": 1,
-          "outlets": [
-            "planetrugby"
-          ],
-          "fresh": true
-        },
-        {
-          "title": "Japanese club signs Springboks forward to fill Pieter-Steph du Toit's void",
-          "link": "https://www.planetrugby.com/news/japanese-club-signs-springboks-forward-to-fill-pieter-steph-du-toits-void",
-          "score": 29.7,
+          "score": 24,
           "corroboration": 1,
           "outlets": [
             "planetrugby"
@@ -881,27 +825,19 @@
   ],
   "world": [
     {
-      "team": "South Africa",
-      "text": "South Africa assistant coach Mzwandile Stick handed two-match ban."
-    },
-    {
-      "team": "New Zealand",
-      "text": "New Zealand Rugby secures Emirates shirt sponsorship deal starting 2028."
-    },
-    {
-      "team": "France",
-      "text": "French regulators investigate Toulouse over Antoine Dupont image rights deal."
-    },
-    {
       "team": "Japan",
-      "text": "Springbok Nicolaas Janse van Rensburg signs for Japan club Toyota Verblitz."
+      "text": "Eddie Jones retains Japan head coach role through 2027."
+    },
+    {
+      "team": "Argentina",
+      "text": "Argentina finishes ninth in Nations Championship standings."
     }
   ],
   "model": {
-    "servedBy": "gemini-3.5-flash",
-    "onLastRung": false,
-    "calls": 30,
-    "rejections": 3,
+    "servedBy": "gemini-3.5-flash-lite",
+    "onLastRung": true,
+    "calls": 44,
+    "rejections": 11,
     "plan": {
       "writer": "gemini",
       "checker": "gemini",
@@ -912,22 +848,17 @@
     },
     "anthropic": null,
     "gemini": {
-      "calls": 30,
-      "rejections": 3,
-      "servedBy": "gemini-3.5-flash",
-      "onLastRung": false
+      "calls": 44,
+      "rejections": 11,
+      "servedBy": "gemini-3.5-flash-lite",
+      "onLastRung": true
     }
   },
   "worldDropped": [
     {
-      "team": "Fiji",
-      "text": "Wallabies winger Mark Nawaqanitawase weighs up switching international allegiance to Fiji",
-      "problem": "the Fiji briefing is about the women's / age-grade side and the line does not say so"
-    },
-    {
-      "team": "Scotland",
-      "text": "Glasgow coach Franco Smith leads shortlist to replace Scotland boss Townsend.",
-      "problem": "The line presents a candidate list compiled by Planet Rugby as a definitive or official shortlist for the head coach position, which the briefing treats as a media-compiled list rather than an officia"
+      "team": "New Zealand",
+      "text": "Peter Lakai rejects Top 14 interest to stay in New Zealand",
+      "problem": "the number 14 is not in the New Zealand briefing"
     }
   ]
 }
