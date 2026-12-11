@@ -18,7 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- None — every briefing moved on.
+- South Africa — same lead story since Thu 10 Dec, first run as "Mzwandile Stick handed two-match touchline suspension over referee remarks" — the novelty gate did NOT flag the latest edition
 
 **Model ladder**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Fri 11 Dec 2026, 22:32 AEDT — repeat leads: South Africa; model ladder on its last rung
 - Thu 10 Dec 2026, 21:21 AEDT — model ladder on its last rung
 - Wed 9 Dec 2026, 17:42 AEDT — all clear
 - Tue 8 Dec 2026, 18:39 AEDT — repeat leads: Italy, Wales
