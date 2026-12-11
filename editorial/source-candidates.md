@@ -1,6 +1,6 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-11._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-12._
 
 ## Ready — carried stories about the team they were proposed for
 
@@ -8,10 +8,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 
 ## Being probed
 
-- **Japan Rugby** (japanrugby.jp) — proposed 2026-12-06 for Japan: Provides official and timely updates on the Brave Blossoms that currently do not surface in the international feed mix.
-  - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **The Age (Rugby Union)** (theage.com.au) — proposed 2026-12-10 for Australia: Provides consistent professional coverage of the Wallabies to supplement the current background-heavy retrieval for Australia.
-  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
@@ -38,6 +36,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 - **La Gazzetta dello Sport (Rugby)** (gazzetta.it) — proposed 2026-12-05 for Italy: It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Japan Rugby League One (Official News)** (league-one.jp) — proposed 2026-12-05 for Japan: Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.
+  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
+- **Japan Rugby** (japanrugby.jp) — proposed 2026-12-06 for Japan: Provides official and timely updates on the Brave Blossoms that currently do not surface in the international feed mix.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 
 ## Adopted

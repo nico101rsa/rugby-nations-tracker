@@ -528,7 +528,7 @@
       ],
       "why": "Provides official and timely updates on the Brave Blossoms that currently do not surface in the international feed mix.",
       "proposed": "2026-12-06",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -554,8 +554,13 @@
         {
           "date": "2026-12-11",
           "error": "no feed found (8 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-12",
+          "error": "no feed found (8 tried; homepage fetch failed)"
         }
-      ]
+      ],
+      "decided": "2026-12-12"
     },
     {
       "outlet": "The Age (Rugby Union)",
@@ -575,6 +580,10 @@
         },
         {
           "date": "2026-12-11",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-12",
           "error": "no feed found (8 tried)"
         }
       ]
