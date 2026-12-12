@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T08:00:52.782Z",
+  "updatedAt": "2026-12-12T10:20:45.437Z",
   "note": "Open editorial storylines — the quiet-day backlog. See docs/adr/0002 in the app repo. Relevance is re-checked by a live search at use time; the dates here are housekeeping only.",
-  "count": 210,
+  "count": 213,
   "storylines": [
     {
       "id": "wru-proposal-for-welsh-t8ii9f",
@@ -2088,8 +2088,8 @@
       ],
       "firstSeen": "2026-11-29",
       "lastSeen": "2026-12-05",
-      "uses": 1,
-      "lastUsed": "2026-11-29"
+      "uses": 2,
+      "lastUsed": "2026-12-12"
     },
     {
       "id": "charles-ollivon-potential-transfer-brh4id",
@@ -3347,7 +3347,7 @@
     },
     {
       "id": "kurt-lee-arendse-s-1xks4zc",
-      "subject": "Kurt-Lee Arendse's three-match ban",
+      "subject": "Kurt-Lee Arendse's three-game ban consequences",
       "teams": [
         467
       ],
@@ -3370,7 +3370,7 @@
         }
       ],
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-12",
       "uses": 0
     },
     {
@@ -3675,7 +3675,8 @@
       ],
       "firstSeen": "2026-12-06",
       "lastSeen": "2026-12-07",
-      "uses": 0
+      "uses": 1,
+      "lastUsed": "2026-12-12"
     },
     {
       "id": "ospreys-financial-and-structural-1nwm723",
@@ -4193,13 +4194,23 @@
       "resolution": "until the Sharks or Etzebeth announce his contract status for the upcoming season",
       "sources": [
         {
-          "title": "Sharks lose out on Springboks prospect as Eben Etzebeth's future is unclear",
-          "link": "https://www.planetrugby.com/news/sharks-lose-out-on-springboks-prospect-as-eben-etzebeths-future-is-unclear",
+          "title": "Eben in talks over Sharks future",
+          "link": "https://www.sarugbymag.co.za/sharks-talks-eben-future/",
+          "feedName": "SA Rugby Magazine"
+        },
+        {
+          "title": "Eben Etzebeth 'conversation' over uncertain future revealed as Sharks boss makes retirement admission",
+          "link": "https://www.planetrugby.com/news/eben-etzebeth-conversation-over-uncertain-future-revealed-as-sharks-boss-makes-retirement-admission",
           "feedName": "Planet Rugby"
+        },
+        {
+          "title": "Dobbo drawn into Eben, Frans futures",
+          "link": "https://www.sarugbymag.co.za/dobbo-drawn-eben-frans-futures/",
+          "feedName": "SA Rugby Magazine"
         }
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-11",
+      "lastSeen": "2026-12-12",
       "uses": 0
     },
     {
@@ -4578,6 +4589,11 @@
       "resolution": "until Scottish Rugby appoints a new permanent head coach to take over after the 2027 World Cup",
       "sources": [
         {
+          "title": "Gregor Townsend’s successor: 10 candidates including clear front-runner and the highest-upside gamble",
+          "link": "https://www.planetrugby.com/news/gregor-townsends-successor-10-candidates-including-clear-front-runner-and-the-highest-upside-gamble",
+          "feedName": "Planet Rugby"
+        },
+        {
           "title": "Scotland confirm Gregor Townsend's fate as global search for his successor begins",
           "link": "https://www.planetrugby.com/news/scotland-confirm-gregor-townsends-fate-as-global-search-for-his-successor-begins",
           "feedName": "Planet Rugby"
@@ -4586,11 +4602,6 @@
           "title": "Search for Townsend's successor under way, says SRU",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/c5lykplp4kr0o?at_medium=RSS&at_campaign=rss",
           "feedName": "BBC Rugby Union"
-        },
-        {
-          "title": "Gregor Townsend to stand down as Scotland coach after World Cup",
-          "link": "https://www.the42.ie/gregor-townsend-4-7253297-Dec2026/",
-          "feedName": "The42"
         }
       ],
       "firstSeen": "2026-12-10",
@@ -4702,12 +4713,17 @@
     },
     {
       "id": "jack-crowley-s-recovery-1eapzyj",
-      "subject": "Jack Crowley's recovery from a rare lower-leg injury",
+      "subject": "Jack Crowley's recovery timeline from lower-leg injury",
       "teams": [
         388
       ],
       "resolution": "until Jack Crowley returns to full playing action for Munster",
       "sources": [
+        {
+          "title": "Munster bag easy win but with O'Shea injury blow",
+          "link": "https://www.rte.ie/sport/rugby/2026/1205/1601801-munster-bag-easy-win-but-with-oshea-injury-blow/",
+          "feedName": "RTÉ Sport Rugby"
+        },
         {
           "title": "Crowley opens up on 'fear and uncertainty' over injury",
           "link": "https://www.rte.ie/sport/rugby/2026/1202/1601474-crowley-opens-up-on-fear-and-uncertainty-over-injury/",
@@ -4716,11 +4732,6 @@
         {
           "title": "Farrell confirms Crowley returned to Irish camp last week",
           "link": "https://www.rte.ie/sport/rugby/2026/1125/1600686-farrell-confirms-crowley-returned-to-irish-camp-last-week/",
-          "feedName": "RTÉ Sport Rugby"
-        },
-        {
-          "title": "Crowley back in light training but return still unknown",
-          "link": "https://www.rte.ie/sport/rugby/2026/1201/1601315-crowley-back-in-light-training-but-return-still-unknown/",
           "feedName": "RTÉ Sport Rugby"
         }
       ],
@@ -5013,32 +5024,6 @@
       "uses": 0
     },
     {
-      "id": "mark-nawaqanitawase-s-international-1ofzbyi",
-      "subject": "Mark Nawaqanitawase's international allegiance choice between Australia, Italy, and Fiji",
-      "teams": [
-        28,
-        389,
-        461
-      ],
-      "resolution": "until Mark Nawaqanitawase makes an international appearance for one of the three eligible nations or officially declares his commitment",
-      "sources": [
-        {
-          "title": "Ex-Wallabies star offers sevens theory on Mark Nawaqanitawase's possible switch of allegiance",
-          "link": "https://www.planetrugby.com/news/ex-wallabies-star-offers-sevens-theory-on-mark-nawaqanitawases-possible-switch-of-allegiance",
-          "feedName": "Planet Rugby"
-        },
-        {
-          "title": "Quale futuro internazionale per Mark Nawaqanitawase? \"Le Olimpiadi 2028 avranno un peso notevole\"",
-          "link": "https://www.onrugby.it/2026/12/08/quale-futuro-internazionale-per-mark-nawaqanitawase-le-olimpiadi-2028-avranno-un-peso-notevole/",
-          "feedName": "OnRugby"
-        }
-      ],
-      "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-12",
-      "uses": 2,
-      "lastUsed": "2026-12-12"
-    },
-    {
       "id": "the-investigation-into-akira-1bgjlsu",
       "subject": "The assault investigation involving ex-All Black Akira Ioane in Japan",
       "teams": [
@@ -5297,6 +5282,98 @@
           "title": "Rees-Zammit sidelined but should be fit for Six Nations",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cqe87kz0xdego?at_medium=RSS&at_campaign=rss",
           "feedName": "BBC Rugby Union"
+        }
+      ],
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "uses": 0
+    },
+    {
+      "id": "immanuel-feyi-waboso-s-zcwqve",
+      "subject": "Immanuel Feyi-Waboso's fitness following fresh surgical procedure",
+      "teams": [
+        386
+      ],
+      "resolution": "until he is cleared to return to play for England and Exeter",
+      "sources": [
+        {
+          "title": "Immanuel Feyi-Waboso update issued as England star undergoes fresh procedure",
+          "link": "https://www.planetrugby.com/news/immanuel-feyi-waboso-update-issued-as-england-star-undergoes-fresh-procedure",
+          "feedName": "Planet Rugby"
+        }
+      ],
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "uses": 0
+    },
+    {
+      "id": "mzwandile-stick-s-suspension-mhxyq7",
+      "subject": "Mzwandile Stick's suspension and the impact on the Springboks coaching staff",
+      "teams": [
+        467
+      ],
+      "resolution": "until his two-match ban is served and he returns to the sidelines",
+      "sources": [
+        {
+          "title": "Mzwandile Stick's statement: I did not intend to suggest that South African players were discriminated against",
+          "link": "https://www.planetrugby.com/news/mzwandile-sticks-statement-i-did-not-intend-to-suggest-that-south-african-players-were-discriminated-against",
+          "feedName": "Planet Rugby"
+        },
+        {
+          "title": "Mzwandile Stick's ban confirms crucial detail about Rassie Erasmus' suspension",
+          "link": "https://www.planetrugby.com/news/mzwandile-sticks-ban-confirms-crucial-detail-about-rassie-erasmus-suspension",
+          "feedName": "Planet Rugby"
+        },
+        {
+          "title": "Springboks coach banned along with Rassie Erasmus for All Blacks Tests after controversial comments",
+          "link": "https://www.planetrugby.com/news/springboks-coach-banned-along-with-rassie-erasmus-for-all-blacks-tests-after-controversial-comments",
+          "feedName": "Planet Rugby"
+        }
+      ],
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "uses": 0
+    },
+    {
+      "id": "william-servat-s-status-1qrh7vj",
+      "subject": "William Servat's status following his departure from the French coaching staff",
+      "teams": [
+        387
+      ],
+      "resolution": "until the French Federation clarifies the long-term impact on the coaching setup ahead of the Six Nations",
+      "sources": [
+        {
+          "title": "France coach sacked",
+          "link": "https://www.sarugbymag.co.za/france-coach-sacked/",
+          "feedName": "SA Rugby Magazine"
+        },
+        {
+          "title": "France assistant coach Servat sacked by Galthié",
+          "link": "https://www.the42.ie/france-servat-galthie-rugby-7256109-Dec2026/",
+          "feedName": "The42"
+        },
+        {
+          "title": "XV de France - Coup de tonnerre : William Servat écarté du staff des Bleus à un an de la Coupe du monde en Australie",
+          "link": "https://www.rugbyrama.fr/2026/12/11/xv-de-france-coup-de-tonnerre-william-servat-ecarte-du-staff-des-bleus-a-un-an-de-la-coupe-du-monde-en-australie-13698979.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "uses": 0
+    },
+    {
+      "id": "louis-bielle-biarrey-s-uevjgc",
+      "subject": "Louis Bielle-Biarrey's availability for the 2027 Six Nations",
+      "teams": [
+        387
+      ],
+      "resolution": "until an official update confirms his rehabilitation timeline and Six Nations availability",
+      "sources": [
+        {
+          "title": "Bielle-Biarrey set to miss 6N as Arendse is banned",
+          "link": "https://www.rte.ie/sport/rugby/2026/1203/1601570-bielle-biarrey-set-to-miss-6n-as-arendse-is-banned/",
+          "feedName": "RTÉ Sport Rugby"
         }
       ],
       "firstSeen": "2026-12-12",
