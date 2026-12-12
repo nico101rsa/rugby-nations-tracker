@@ -18,11 +18,11 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- South Africa — same lead story since Thu 10 Dec, first run as "Mzwandile Stick handed two-match touchline suspension over referee remarks" — the novelty gate did NOT flag the latest edition
+- Australia — same lead story since Fri 11 Dec, first run as "Les Kiss Names Angus Crichton and Zac Lomax in Wallabies Squad" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
-- Digest runs are completing on the LAST rung (gemini-3.5-flash-lite) since Thu 10 Dec — no spare left above it.
+- Spare capacity above the serving model.
 
 **Squad coverage**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Sat 12 Dec 2026, 22:50 AEDT — repeat leads: Australia
 - Fri 11 Dec 2026, 22:32 AEDT — repeat leads: South Africa; model ladder on its last rung
 - Thu 10 Dec 2026, 21:21 AEDT — model ladder on its last rung
 - Wed 9 Dec 2026, 17:42 AEDT — all clear
