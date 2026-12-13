@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
+**State: OK — every watched job is current and no editorial signal is up.**
 
 ## Paging Nico
 
@@ -18,7 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Australia — same lead story since Fri 11 Dec, first run as "Les Kiss Names Angus Crichton and Zac Lomax in Wallabies Squad" — the novelty gate flagged the latest edition and published anyway
+- None — every briefing moved on.
 
 **Model ladder**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Sun 13 Dec 2026, 20:38 AEDT — all clear
 - Sat 12 Dec 2026, 22:50 AEDT — repeat leads: Australia
 - Fri 11 Dec 2026, 22:32 AEDT — repeat leads: South Africa; model ladder on its last rung
 - Thu 10 Dec 2026, 21:21 AEDT — model ladder on its last rung
@@ -55,5 +56,3 @@ _All times Sydney time._
 - Tue 10 Nov 2026, 15:05 AEDT — status unknown: generate-digests.yml; repeat leads: Fiji
 - Tue 10 Nov 2026, 07:43 AEDT — all clear
 - Mon 9 Nov 2026, 12:42 AEDT — repeat leads: Argentina
-- Sun 8 Nov 2026, 12:24 AEDT — all clear
-- Sun 8 Nov 2026, 03:26 AEDT — repeat leads: Fiji, Ireland
