@@ -57,12 +57,14 @@ test("table: every row moves its kickoff EARLIER, same UTC day, by an hour at mo
 });
 
 test("table: no row is keyed on a seed or static placeholder time", () => {
-  // Seeded 6N rows and the static November NC rows sit on expected slots
-  // (timeTBC). A row recording one of those as the "vendor" time would fire
-  // on a placeholder and publish a made-up kickoff as confirmed.
+  // Seeded 6N rows are entered by hand, and the static November NC rows sit
+  // on expected slots (timeTBC). Neither is a vendor's time: a row recording
+  // one as the "vendor" time would fire on our own entry. Every seeded row
+  // counts, confirmed or not (the 6N seed's times were confirmed on 14 Dec
+  // 2026 and are no longer timeTBC).
   const placeholders = new Set([
     ...Object.values(SEEDS).flatMap((s) => s.fixtures)
-      .filter((f) => f.timeTBC).map((f) => `${keyOf.fixture(f)}@${ms(f.date)}`),
+      .map((f) => `${keyOf.fixture(f)}@${ms(f.date)}`),
     ...staticFixtures()
       .filter((f) => f.timeTBC).map((f) => `${keyOf.nations()(f)}@${ms(f.date)}`),
   ]);

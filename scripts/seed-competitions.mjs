@@ -21,18 +21,20 @@
 // the Sunday, R4 Ireland home on the Friday night, R5 England away as the
 // middle Super Saturday match).
 //
-// KICKOFF TIMES ARE MARKED TBC ON PURPOSE. The two sources disagree on
-// Scotland v Wales (16:40 vs 16:10), and Scottish Rugby states outright that
-// most kickoff times are not yet confirmed. Publishing a precise time we
-// cannot support would put a wrong number on the screen, so every seeded
-// fixture carries `timeTBC: true` and the app renders "TBC" rather than a
-// time. The date is the part we can stand behind; ESPN supplies exact times
-// when it publishes.
+// KICKOFF TIMES ARE CONFIRMED (since Mon 14 Dec 2026). They were marked TBC
+// from July, when two sources disagreed on Scotland v Wales (16:40 v 16:10)
+// and Scottish Rugby said most times were not yet confirmed. Six Nations
+// Rugby's announcement of 9 Mar 2026 gave every time, in GMT; Irish Rugby's
+// listing of it, the BBC, Sky Sports and the Irish Times carry all fifteen and
+// agree with the hours below, as does SportsAPI Pro's listing of each game
+// (team-events.json `next`), which the Team page was already printing while
+// Fixtures said "TBC". Scotland v Wales is 16:40. So the rows are
+// `timeTBC: false`: the app prints the time, reminders cover the games and
+// the calendars carry a timed event. ESPN's rows replace these when it
+// publishes. (sixnationsrugby.com itself cannot be reached from a cloud
+// session; the check was made against the sources above.)
 
-// The 2027 Six Nations. [round, home, away, dateISO]
-// Times in the ISO strings are the best current estimate and are NOT rendered
-// (timeTBC is set on every entry) — they exist only to order fixtures within a
-// day.
+// The 2027 Six Nations. [round, home, away, dateISO], kickoffs in GMT (UTC).
 const SIX_NATIONS_2027 = [
   // Round 1
   ["1", "IRE", "ENG", "2027-02-05T20:10:00Z"],
@@ -82,7 +84,7 @@ export const SEEDS = {
     fixtures: SIX_NATIONS_2027.map(([round, home, away, date]) => ({
       id: `seed-6n2027-${home.toLowerCase()}-${away.toLowerCase()}`,
       date,
-      timeTBC: true,
+      timeTBC: false,
       round,
       home: { code: home, name: NAMES[home], tracked: true },
       away: { code: away, name: NAMES[away], tracked: true },

@@ -153,10 +153,17 @@ test("the Six Nations 2027 seed is a complete, well-formed table", () => {
   assert.equal(c.endDate, "2027-03-13");
 });
 
-test("every seeded fixture is marked TBC — the times are not confirmed", () => {
-  // Two sources disagree on Scotland v Wales and the union says most kickoff
-  // times are unconfirmed, so the app must render "TBC", never a wrong time.
-  assert.equal(SEEDS["6n-2027"].fixtures.every((f) => f.timeTBC === true), true);
+test("every seeded Six Nations fixture carries its confirmed kickoff", () => {
+  // Marked TBC from July to 14 Dec 2026 while two sources disagreed on
+  // Scotland v Wales. The championship's 9 Mar 2026 announcement gives all
+  // fifteen (GMT); the slots below are the only ones it uses.
+  const fixtures = SEEDS["6n-2027"].fixtures;
+  assert.equal(fixtures.every((f) => f.timeTBC === false), true);
+  const slots = new Set(["14:10", "16:40", "15:10", "20:10"]);
+  for (const f of fixtures) assert.ok(slots.has(f.date.slice(11, 16)), `${f.id}: ${f.date}`);
+  const at = (id) => fixtures.find((f) => f.id === id).date;
+  assert.equal(at("seed-6n2027-ire-eng"), "2027-02-05T20:10:00Z");
+  assert.equal(at("seed-6n2027-sco-wal"), "2027-02-13T16:40:00Z");
 });
 
 test("every pair meets exactly once in the seed", () => {
