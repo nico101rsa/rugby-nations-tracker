@@ -34,88 +34,108 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-6n2027-fra-wal@rugby-nations-tracker
-DTSTAMP:20261011T063850Z
-LAST-MODIFIED:20261011T063850Z
-SEQUENCE:0
+DTSTAMP:20261213T233240Z
+LAST-MODIFIED:20261213T233240Z
+SEQUENCE:1
 DTSTART:20270206T164000Z
 DTEND:20270206T184000Z
-SUMMARY:(time TBC) France v Wales · 6N '27 R1
+SUMMARY:France v Wales · 6N '27 R1
 LOCATION:Stade de France\, Saint-Denis
-DESCRIPTION:Six Nations 2027\, Round 1.\nKickoff time not yet confirmed —
-  this is the expected slot.\nKickoff times come from ESPN and can move —
-  the app is the live source.\nhttps://nico101rsa.github.io/rugby-nations-t
- racker/
-STATUS:TENTATIVE
+DESCRIPTION:Six Nations 2027\, Round 1.\nKickoff times come from ESPN and c
+ an move — the app is the live source.\nhttps://nico101rsa.github.io/rugb
+ y-nations-tracker/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Rugby
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Kick-off in 30 minutes: France v Wales
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-6n2027-sco-wal@rugby-nations-tracker
-DTSTAMP:20261011T063850Z
-LAST-MODIFIED:20261011T063850Z
-SEQUENCE:0
+DTSTAMP:20261213T233240Z
+LAST-MODIFIED:20261213T233240Z
+SEQUENCE:1
 DTSTART:20270213T164000Z
 DTEND:20270213T184000Z
-SUMMARY:(time TBC) Scotland v Wales · 6N '27 R2
+SUMMARY:Scotland v Wales · 6N '27 R2
 LOCATION:Scottish Gas Murrayfield\, Edinburgh
-DESCRIPTION:Six Nations 2027\, Round 2.\nKickoff time not yet confirmed —
-  this is the expected slot.\nKickoff times come from ESPN and can move —
-  the app is the live source.\nhttps://nico101rsa.github.io/rugby-nations-t
- racker/
-STATUS:TENTATIVE
+DESCRIPTION:Six Nations 2027\, Round 2.\nKickoff times come from ESPN and c
+ an move — the app is the live source.\nhttps://nico101rsa.github.io/rugb
+ y-nations-tracker/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Rugby
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Kick-off in 30 minutes: Scotland v Wales
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-6n2027-wal-ire@rugby-nations-tracker
-DTSTAMP:20261011T063850Z
-LAST-MODIFIED:20261011T063850Z
-SEQUENCE:0
+DTSTAMP:20261213T233240Z
+LAST-MODIFIED:20261213T233240Z
+SEQUENCE:1
 DTSTART:20270220T141000Z
 DTEND:20270220T161000Z
-SUMMARY:(time TBC) Wales v Ireland · 6N '27 R3
+SUMMARY:Wales v Ireland · 6N '27 R3
 LOCATION:Principality Stadium\, Cardiff
-DESCRIPTION:Six Nations 2027\, Round 3.\nKickoff time not yet confirmed —
-  this is the expected slot.\nKickoff times come from ESPN and can move —
-  the app is the live source.\nhttps://nico101rsa.github.io/rugby-nations-t
- racker/
-STATUS:TENTATIVE
+DESCRIPTION:Six Nations 2027\, Round 3.\nKickoff times come from ESPN and c
+ an move — the app is the live source.\nhttps://nico101rsa.github.io/rugb
+ y-nations-tracker/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Rugby
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Kick-off in 30 minutes: Wales v Ireland
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-6n2027-wal-eng@rugby-nations-tracker
-DTSTAMP:20261011T063850Z
-LAST-MODIFIED:20261011T063850Z
-SEQUENCE:0
+DTSTAMP:20261213T233240Z
+LAST-MODIFIED:20261213T233240Z
+SEQUENCE:1
 DTSTART:20270306T164000Z
 DTEND:20270306T184000Z
-SUMMARY:(time TBC) Wales v England · 6N '27 R4
+SUMMARY:Wales v England · 6N '27 R4
 LOCATION:Principality Stadium\, Cardiff
-DESCRIPTION:Six Nations 2027\, Round 4.\nKickoff time not yet confirmed —
-  this is the expected slot.\nKickoff times come from ESPN and can move —
-  the app is the live source.\nhttps://nico101rsa.github.io/rugby-nations-t
- racker/
-STATUS:TENTATIVE
+DESCRIPTION:Six Nations 2027\, Round 4.\nKickoff times come from ESPN and c
+ an move — the app is the live source.\nhttps://nico101rsa.github.io/rugb
+ y-nations-tracker/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Rugby
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Kick-off in 30 minutes: Wales v England
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-6n2027-ita-wal@rugby-nations-tracker
-DTSTAMP:20261011T063850Z
-LAST-MODIFIED:20261011T063850Z
-SEQUENCE:0
+DTSTAMP:20261213T233240Z
+LAST-MODIFIED:20261213T233240Z
+SEQUENCE:1
 DTSTART:20270313T141000Z
 DTEND:20270313T161000Z
-SUMMARY:(time TBC) Italy v Wales · 6N '27 R5
+SUMMARY:Italy v Wales · 6N '27 R5
 LOCATION:Stadio Olimpico\, Rome
-DESCRIPTION:Six Nations 2027\, Round 5.\nKickoff time not yet confirmed —
-  this is the expected slot.\nKickoff times come from ESPN and can move —
-  the app is the live source.\nhttps://nico101rsa.github.io/rugby-nations-t
- racker/
-STATUS:TENTATIVE
+DESCRIPTION:Six Nations 2027\, Round 5.\nKickoff times come from ESPN and c
+ an move — the app is the live source.\nhttps://nico101rsa.github.io/rugb
+ y-nations-tracker/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 CATEGORIES:Rugby
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:Kick-off in 30 minutes: Italy v Wales
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:espn-603500@rugby-nations-tracker

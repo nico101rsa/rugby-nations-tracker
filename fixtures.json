@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T14:00:45.674Z",
+ "updatedAt": "2026-12-13T23:32:40.475Z",
  "source": "espn",
  "fixtures": [
   {
@@ -635,7 +635,7 @@
   {
    "id": "seed-6n2027-ire-eng",
    "date": "2027-02-05T20:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "1",
    "home": {
     "code": "IRE",
@@ -658,7 +658,7 @@
   {
    "id": "seed-6n2027-sco-ita",
    "date": "2027-02-06T14:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "1",
    "home": {
     "code": "SCO",
@@ -681,7 +681,7 @@
   {
    "id": "seed-6n2027-fra-wal",
    "date": "2027-02-06T16:40:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "1",
    "home": {
     "code": "FRA",
@@ -704,7 +704,7 @@
   {
    "id": "seed-6n2027-ita-ire",
    "date": "2027-02-13T14:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "2",
    "home": {
     "code": "ITA",
@@ -727,7 +727,7 @@
   {
    "id": "seed-6n2027-sco-wal",
    "date": "2027-02-13T16:40:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "2",
    "home": {
     "code": "SCO",
@@ -750,7 +750,7 @@
   {
    "id": "seed-6n2027-eng-fra",
    "date": "2027-02-14T15:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "2",
    "home": {
     "code": "ENG",
@@ -773,7 +773,7 @@
   {
    "id": "seed-6n2027-wal-ire",
    "date": "2027-02-20T14:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "3",
    "home": {
     "code": "WAL",
@@ -796,7 +796,7 @@
   {
    "id": "seed-6n2027-eng-ita",
    "date": "2027-02-20T16:40:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "3",
    "home": {
     "code": "ENG",
@@ -819,7 +819,7 @@
   {
    "id": "seed-6n2027-fra-sco",
    "date": "2027-02-21T15:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "3",
    "home": {
     "code": "FRA",
@@ -842,7 +842,7 @@
   {
    "id": "seed-6n2027-sco-ire",
    "date": "2027-03-05T20:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "4",
    "home": {
     "code": "SCO",
@@ -865,7 +865,7 @@
   {
    "id": "seed-6n2027-ita-fra",
    "date": "2027-03-06T14:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "4",
    "home": {
     "code": "ITA",
@@ -888,7 +888,7 @@
   {
    "id": "seed-6n2027-wal-eng",
    "date": "2027-03-06T16:40:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "4",
    "home": {
     "code": "WAL",
@@ -911,7 +911,7 @@
   {
    "id": "seed-6n2027-ita-wal",
    "date": "2027-03-13T14:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "5",
    "home": {
     "code": "ITA",
@@ -934,7 +934,7 @@
   {
    "id": "seed-6n2027-eng-sco",
    "date": "2027-03-13T16:40:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "5",
    "home": {
     "code": "ENG",
@@ -957,7 +957,7 @@
   {
    "id": "seed-6n2027-ire-fra",
    "date": "2027-03-13T20:10:00Z",
-   "timeTBC": true,
+   "timeTBC": false,
    "round": "5",
    "home": {
     "code": "IRE",
@@ -1254,6 +1254,29 @@
    "announced": true
   },
   {
+   "id": "seed-2027-08-28-eng-ire",
+   "date": "2027-08-28T15:40:00.000Z",
+   "timeTBC": true,
+   "home": {
+    "code": "ENG",
+    "name": "England",
+    "tracked": true
+   },
+   "away": {
+    "code": "IRE",
+    "name": "Ireland",
+    "tracked": true
+   },
+   "comp": {
+    "key": "test",
+    "label": "TEST",
+    "kind": "test"
+   },
+   "venue": "Twickenham Stadium, London",
+   "seeded": true,
+   "announced": true
+  },
+  {
    "id": "seed-2027-08-28-arg-nzl",
    "date": "2027-08-28T19:00:00.000Z",
    "timeTBC": true,
@@ -1296,29 +1319,6 @@
     "kind": "test"
    },
    "venue": "Scottish Gas Murrayfield, Edinburgh",
-   "seeded": true,
-   "announced": true
-  },
-  {
-   "id": "seed-2027-09-04-eng-ire",
-   "date": "2027-09-04T14:00:00.000Z",
-   "timeTBC": true,
-   "home": {
-    "code": "ENG",
-    "name": "England",
-    "tracked": true
-   },
-   "away": {
-    "code": "IRE",
-    "name": "Ireland",
-    "tracked": true
-   },
-   "comp": {
-    "key": "test",
-    "label": "TEST",
-    "kind": "test"
-   },
-   "venue": "Twickenham Stadium, London",
    "seeded": true,
    "announced": true
   },
