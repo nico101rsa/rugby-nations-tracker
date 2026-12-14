@@ -61,7 +61,9 @@ export async function probeCandidate(candidate, { fetchText: get = fetchText } =
       errors.push(`${url}: ${String(e.message).slice(0, 60)}`);
     }
   }
-  return { error: `no feed found (${errors.length} tried${candidate.homepageError ? `; homepage ${candidate.homepageError}` : ""})` };
+  // `tried` says why each address failed. The record keeps only the count, so
+  // without it a blocked request, a 404 and an empty feed all read "no feed".
+  return { error: `no feed found (${errors.length} tried${candidate.homepageError ? `; homepage ${candidate.homepageError}` : ""})`, tried: errors };
 }
 
 export async function main({ now = new Date() } = {}) {
@@ -73,11 +75,12 @@ export async function main({ now = new Date() } = {}) {
     return { probed: 0 };
   }
   for (const c of due) {
-    const probe = await probeCandidate(c);
+    const { tried = [], ...probe } = await probeCandidate(c);
     const next = recordProbe(c, probe, dateISO, FEEDS);
     candidates = candidates.map((x) => (x.host === c.host ? next : x));
     const hits = Object.entries(probe.hits ?? {}).map(([t, n]) => `${t} ${n}`).join(", ") || "none";
     console.log(`${c.outlet} (${c.host}): ${probe.error ?? `${probe.items} items via ${probe.feedUrl}; tracked-team stories: ${hits}`} → ${next.status}`);
+    for (const line of tried) console.log(`  tried ${line}`);
   }
   candidates = pruneCandidates(candidates, dateISO);
   await writeCandidates(candidates, CANDIDATES_FILE);
