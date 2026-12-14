@@ -55,4 +55,3 @@ _All times Sydney time._
 - Wed 11 Nov 2026, 04:49 AEDT — repeat leads: Fiji
 - Tue 10 Nov 2026, 15:05 AEDT — status unknown: generate-digests.yml; repeat leads: Fiji
 - Tue 10 Nov 2026, 07:43 AEDT — all clear
-- Mon 9 Nov 2026, 12:42 AEDT — repeat leads: Argentina
