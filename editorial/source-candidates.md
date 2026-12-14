@@ -18,6 +18,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 - **Rugby Pass** (rugbypass.com) — proposed 2026-12-13 for Fiji, Argentina: Provides wider coverage of tier-two international teams and their players competing in Northern and Southern hemisphere leagues.
   - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+- **Olé (Rugby)** (ole.com.ar) — proposed 2026-12-14 for Argentina: It is a leading Argentinian sports daily that provides more consistent local coverage than the current Americas-wide sources.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
