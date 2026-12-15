@@ -483,7 +483,7 @@
       ],
       "why": "Provides consistent professional coverage of the Wallabies to supplement the current background-heavy retrieval for Australia.",
       "proposed": "2026-12-10",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -509,8 +509,13 @@
         {
           "date": "2026-12-15",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-16",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-16"
     },
     {
       "outlet": "A Pleno Rugby",
@@ -538,6 +543,10 @@
         },
         {
           "date": "2026-12-15",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-16",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -569,6 +578,10 @@
         {
           "date": "2026-12-15",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-16",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -594,6 +607,10 @@
         },
         {
           "date": "2026-12-15",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-16",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -622,6 +639,10 @@
         {
           "date": "2026-12-15",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-16",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -644,6 +665,28 @@
         {
           "date": "2026-12-15",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-16",
+          "error": "no feed found (8 tried)"
+        }
+      ]
+    },
+    {
+      "outlet": "Rugby.it",
+      "host": "rugby.it",
+      "homepage": "https://www.rugby.it/",
+      "teams": [
+        "Italy"
+      ],
+      "why": "Provides dedicated, up-to-date daily coverage of the Italian national team and domestic club developments.",
+      "proposed": "2026-12-16",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-16",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     }
