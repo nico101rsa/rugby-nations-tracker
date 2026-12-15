@@ -689,6 +689,48 @@
           "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
+    },
+    {
+      "outlet": "The Irish Times",
+      "host": "irishtimes.com",
+      "homepage": "https://www.irishtimes.com/sport/rugby/",
+      "teams": [
+        "Ireland"
+      ],
+      "why": "To provide more robust news coverage for Ireland when RTÉ and Planet Rugby are leaning on opinion or old match data.",
+      "proposed": "2026-12-16",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-16",
+          "error": "no feed found (8 tried)"
+        }
+      ]
+    },
+    {
+      "outlet": "The Independent (Ireland)",
+      "host": "independent.ie",
+      "homepage": "https://www.independent.ie/sport/rugby/",
+      "teams": [
+        "Ireland"
+      ],
+      "why": "Bolsters Irish domestic news retrieval to avoid recurring starvation.",
+      "proposed": "2026-12-16",
+      "status": "ready",
+      "feedUrl": "https://www.independent.ie/rss",
+      "probes": [
+        {
+          "date": "2026-12-16",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "England": 2,
+            "Ireland": 5
+          }
+        }
+      ],
+      "decided": "2026-12-16"
     }
   ]
 }

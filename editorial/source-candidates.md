@@ -4,7 +4,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 
 ## Ready — carried stories about the team they were proposed for
 
-- Nothing ready.
+- **The Independent (Ireland)** (independent.ie) — proposed 2026-12-16 for Ireland: Bolsters Irish domestic news retrieval to avoid recurring starvation.
+  - feed: https://www.independent.ie/rss; probes: 1; stories about tracked teams: Ireland 5, England 2
 
 ## Being probed
 
@@ -19,6 +20,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 - **Olé (Rugby)** (ole.com.ar) — proposed 2026-12-14 for Argentina: It is a leading Argentinian sports daily that provides more consistent local coverage than the current Americas-wide sources.
   - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
 - **Rugby.it** (rugby.it) — proposed 2026-12-16 for Italy: Provides dedicated, up-to-date daily coverage of the Italian national team and domestic club developments.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+- **The Irish Times** (irishtimes.com) — proposed 2026-12-16 for Ireland: To provide more robust news coverage for Ireland when RTÉ and Planet Rugby are leaning on opinion or old match data.
   - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
