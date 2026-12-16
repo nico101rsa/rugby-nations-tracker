@@ -1,28 +1,17 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "attention",
+ "state": "ok",
  "paging": [],
  "page": null,
  "overdue": [],
  "unknown": [],
  "heals": {},
  "signals": {
-  "repeatLeads": [
-   {
-    "team": "Australia",
-    "since": "2026-12-14",
-    "heading": "Les Kiss targets inaugural Anzac Day Test against All Blacks in Brisbane",
-    "flagged": true
-   }
-  ],
+  "repeatLeads": [],
   "ladderLastRung": null,
   "squadGaps": []
  },
  "history": [
-  {
-   "at": "2026-11-10T17:49:58.581Z",
-   "summary": "repeat leads: Fiji"
-  },
   {
    "at": "2026-11-12T02:56:27.679Z",
    "summary": "all clear"
@@ -114,6 +103,10 @@
   {
    "at": "2026-12-15T16:00:05.725Z",
    "summary": "repeat leads: Australia"
+  },
+  {
+   "at": "2026-12-16T09:49:24.388Z",
+   "summary": "all clear"
   }
  ]
 }

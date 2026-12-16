@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
+**State: OK — every watched job is current and no editorial signal is up.**
 
 ## Paging Nico
 
@@ -18,7 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Australia — same lead story since Mon 14 Dec, first run as "Les Kiss targets inaugural Anzac Day Test against All Blacks in Brisbane" — the novelty gate flagged the latest edition and published anyway
+- None — every briefing moved on.
 
 **Model ladder**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Wed 16 Dec 2026, 20:49 AEDT — all clear
 - Wed 16 Dec 2026, 03:00 AEDT — repeat leads: Australia
 - Sun 13 Dec 2026, 20:38 AEDT — all clear
 - Sat 12 Dec 2026, 22:50 AEDT — repeat leads: Australia
@@ -53,4 +54,3 @@ _All times Sydney time._
 - Fri 20 Nov 2026, 14:08 AEDT — all clear
 - Thu 19 Nov 2026, 14:21 AEDT — repeat leads: South Africa
 - Thu 12 Nov 2026, 13:56 AEDT — all clear
-- Wed 11 Nov 2026, 04:49 AEDT — repeat leads: Fiji
