@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: OK — every watched job is current and no editorial signal is up.**
+**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
 
 ## Paging Nico
 
@@ -18,7 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- None — every briefing moved on.
+- Japan — same lead story since Wed 16 Dec, first run as "Kintetsu Liners' Akira Ioane reportedly required stitches after being bottled in brawl" — the novelty gate did NOT flag the latest edition
 
 **Model ladder**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Thu 17 Dec 2026, 13:20 AEDT — repeat leads: Japan
 - Wed 16 Dec 2026, 20:49 AEDT — all clear
 - Wed 16 Dec 2026, 03:00 AEDT — repeat leads: Australia
 - Sun 13 Dec 2026, 20:38 AEDT — all clear
