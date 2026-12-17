@@ -807,6 +807,47 @@
         }
       ],
       "decided": "2026-12-16"
+    },
+    {
+      "outlet": "Rugby.com.ar",
+      "host": "rugby.com.ar",
+      "homepage": "https://www.rugby.com.ar",
+      "teams": [
+        "Argentina"
+      ],
+      "why": "Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.",
+      "proposed": "2026-12-18",
+      "status": "proposed",
+      "feedUrl": "https://rugby.com.ar/feed/",
+      "probes": [
+        {
+          "date": "2026-12-18",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
+        }
+      ]
+    },
+    {
+      "outlet": "JRFU Official News",
+      "host": "jp-rugby.com",
+      "homepage": "https://jp-rugby.com",
+      "teams": [
+        "Japan"
+      ],
+      "why": "Would provide reliable, direct sourcing for Japan's head coach tenure and RWC hosting bids.",
+      "proposed": "2026-12-18",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-18",
+          "error": "no feed found (8 tried)"
+        }
+      ]
     }
   ]
 }

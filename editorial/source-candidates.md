@@ -19,6 +19,10 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
 - **The Irish Times** (irishtimes.com) — proposed 2026-12-16 for Ireland: To provide more robust news coverage for Ireland when RTÉ and Planet Rugby are leaning on opinion or old match data.
   - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
+- **Rugby.com.ar** (rugby.com.ar) — proposed 2026-12-18 for Argentina: Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.
+  - feed: https://rugby.com.ar/feed/; probes: 1; stories about tracked teams: Argentina 2, Australia 1
+- **JRFU Official News** (jp-rugby.com) — proposed 2026-12-18 for Japan: Would provide reliable, direct sourcing for Japan's head coach tenure and RWC hosting bids.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
