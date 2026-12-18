@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T20:00:42.786Z",
+  "updatedAt": "2026-12-18T23:13:41.374Z",
   "note": "Open editorial storylines — the quiet-day backlog. See docs/adr/0002 in the app repo. Relevance is re-checked by a live search at use time; the dates here are housekeeping only.",
-  "count": 225,
+  "count": 227,
   "storylines": [
     {
       "id": "dan-sheehan-s-injury-3k1o7y",
@@ -218,8 +218,8 @@
       ],
       "firstSeen": "2026-11-22",
       "lastSeen": "2026-12-13",
-      "uses": 1,
-      "lastUsed": "2026-12-16"
+      "uses": 2,
+      "lastUsed": "2026-12-19"
     },
     {
       "id": "charles-ollivon-s-potential-19t01rq",
@@ -1714,7 +1714,7 @@
         }
       ],
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-19",
       "uses": 0
     },
     {
@@ -4117,7 +4117,7 @@
     },
     {
       "id": "jack-crowley-injury-return-2ztnw2",
-      "subject": "Jack Crowley injury return date",
+      "subject": "Jack Crowley's injury recovery and return date",
       "teams": [
         388
       ],
@@ -4130,7 +4130,7 @@
         }
       ],
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-12",
+      "lastSeen": "2026-12-19",
       "uses": 0
     },
     {
@@ -5206,23 +5206,23 @@
       "resolution": "until Rassie Erasmus completes his six-match suspension",
       "sources": [
         {
+          "title": "Stick handed two-game ban for pre-match Ireland comments",
+          "link": "https://www.rte.ie/sport/rugby/2026/1209/1602251-stick-handed-two-game-ban-for-pre-match-ireland-comments/",
+          "feedName": "RTÉ Sport Rugby"
+        },
+        {
+          "title": "Erasmus: 'Weird' ban punishing South Africa, not me",
+          "link": "https://www.rte.ie/sport/rugby/2026/1214/1602920-erasmus-weird-ban-punishing-south-africa-not-me/",
+          "feedName": "RTÉ Sport Rugby"
+        },
+        {
           "title": "Ex-Springbok: Rassie Erasmus' ban was 'valid' as World Rugby must 'protect the game and refs'",
           "link": "https://www.planetrugby.com/news/ex-springbok-rassie-erasmus-ban-was-valid-as-world-rugby-must-protect-the-game-and-refs",
           "feedName": "Planet Rugby"
-        },
-        {
-          "title": "Rassie Erasmus: World Rugby is hurting and punishing South Africa more than me",
-          "link": "https://www.planetrugby.com/news/rassie-erasmus-world-rugby-is-hurting-and-punishing-south-africa-more-than-me",
-          "feedName": "Planet Rugby"
-        },
-        {
-          "title": "Six-game ban is sad and weird - Springboks' Erasmus",
-          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cwp9d3pem08zo?at_medium=RSS&at_campaign=rss",
-          "feedName": "BBC Rugby Union"
         }
       ],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-18",
+      "lastSeen": "2026-12-19",
       "uses": 0
     },
     {
@@ -5385,35 +5385,6 @@
       "uses": 0
     },
     {
-      "id": "argentina-and-south-america-jecb0a",
-      "subject": "Argentina and South America's bid for Rugby World Cup 2035",
-      "teams": [
-        460
-      ],
-      "resolution": "until World Rugby officially awards the hosting rights for the 2035 tournament",
-      "sources": [
-        {
-          "title": "World Rugby Scrutinizes Stadiums in Argentina and South America in RWC 2035 Bid",
-          "link": "https://www.americasrugbynews.com/2026/12/10/world-rugby-scrutinizes-stadiums-in-argentina-and-south-america-in-rwc-2035-bid/",
-          "feedName": "Americas Rugby News"
-        },
-        {
-          "title": "Spain Reveals Stadiums for 2035 Rugby World Cup Bid",
-          "link": "https://www.americasrugbynews.com/2026/12/16/spain-reveals-stadiums-for-2035-rugby-world-cup-bid/",
-          "feedName": "Americas Rugby News"
-        },
-        {
-          "title": "Rugby World Cup 2035: la Spagna presenta la propria candidatura con città e stadi",
-          "link": "https://www.onrugby.it/2026/12/16/rugby-world-cup-2035-la-spagna-presenta-la-propria-candidatura-con-citta-e-stadi/",
-          "feedName": "OnRugby"
-        }
-      ],
-      "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-18",
-      "uses": 2,
-      "lastUsed": "2026-12-19"
-    },
-    {
       "id": "canan-moodie-s-future-jy2s2g",
       "subject": "Canan Moodie's future at the Bulls amid interest from Japan",
       "teams": [
@@ -5467,6 +5438,11 @@
       ],
       "resolution": "until the WRU makes a final decision on whether to cut a professional side",
       "sources": [
+        {
+          "title": "Welsh teams 'not a serious option' to join Prem",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/c3zxvjvp80yxo?at_medium=RSS&at_campaign=rss",
+          "feedName": "BBC Rugby Union"
+        },
         {
           "title": "Senedd welcomes WRU plan to review cutting region",
           "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cmq8lnzyj8v8o?at_medium=RSS&at_campaign=rss",
@@ -5620,6 +5596,70 @@
           "title": "Dopo Russell e Pollock, anche Fin Smith nella scuderia di Eddie Hearn?",
           "link": "https://www.onrugby.it/2026/12/18/dopo-russell-e-pollock-anche-fin-smith-nella-scuderia-di-eddie-hearn/",
           "feedName": "OnRugby"
+        }
+      ],
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "uses": 0
+    },
+    {
+      "id": "paul-gustard-s-misconduct-43u7cq",
+      "subject": "Paul Gustard's misconduct suspension",
+      "teams": [
+        387
+      ],
+      "resolution": "until Paul Gustard completes his two-week suspension and returns to Stade Français",
+      "sources": [
+        {
+          "title": "Gustard gets the Rassie treatment",
+          "link": "https://www.sarugbymag.co.za/gustard-gets-rassie-treatment/",
+          "feedName": "SA Rugby Magazine"
+        },
+        {
+          "title": "Champions Cup - L&#039;EPCR accuse le manager du Stade français Paul Gustard d&#039;inconduite après des critiques lors d&#039;une interview télévisée",
+          "link": "https://www.rugbyrama.fr/2026/12/16/champions-cup-lepcr-accuse-le-manager-du-stade-francais-paul-gustard-dinconduite-apres-des-critiques-lors-dune-interview-televisee-13706874.php",
+          "feedName": "Rugbyrama"
+        },
+        {
+          "title": "Gustard slapped with Stick punishment",
+          "link": "https://www.sarugbymag.co.za/gustard-slapped-stick-punishment/",
+          "feedName": "SA Rugby Magazine"
+        }
+      ],
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "uses": 0
+    },
+    {
+      "id": "sione-kalamafoni-s-career-1os5poi",
+      "subject": "Sione Kalamafoni's career future at RC Vannes",
+      "teams": [
+        387
+      ],
+      "resolution": "until Vannes announces whether Kalamafoni will retire or resume playing",
+      "sources": [
+        {
+          "title": "Top 14 - Le troisième ligne centre tongien du RC Vannes, Sione Kalamafoni, vers une fin de carrière ?",
+          "link": "https://www.rugbyrama.fr/2026/12/16/top-14-le-troisieme-ligne-centre-tongien-du-rc-vannes-sione-kalamafoni-vers-une-fin-de-carriere-13706551.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "uses": 0
+    },
+    {
+      "id": "canan-moodie-s-potential-b0bzvo",
+      "subject": "Canan Moodie's potential transfer to Japan",
+      "teams": [
+        467
+      ],
+      "resolution": "until the Bulls confirm whether Moodie stays or moves to a Japanese club",
+      "sources": [
+        {
+          "title": "Bulls hope to keep Canan",
+          "link": "https://www.sarugbymag.co.za/bulls-hope-to-keep-canan/",
+          "feedName": "SA Rugby Magazine"
         }
       ],
       "firstSeen": "2026-12-19",
