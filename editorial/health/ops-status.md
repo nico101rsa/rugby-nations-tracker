@@ -18,7 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Japan — same lead story since Wed 16 Dec, first run as "Kintetsu Liners' Akira Ioane reportedly required stitches after being bottled in brawl" — the novelty gate did NOT flag the latest edition
+- Argentina — same lead story since Thu 17 Dec, first run as "World Rugby officials inspect Argentine venues for potential 2035 World Cup" — the novelty gate did NOT flag the latest edition
 
 **Model ladder**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Fri 18 Dec 2026, 12:28 AEDT — repeat leads: Argentina
 - Thu 17 Dec 2026, 13:20 AEDT — repeat leads: Japan
 - Wed 16 Dec 2026, 20:49 AEDT — all clear
 - Wed 16 Dec 2026, 03:00 AEDT — repeat leads: Australia
@@ -54,4 +55,3 @@ _All times Sydney time._
 - Sat 21 Nov 2026, 14:11 AEDT — repeat leads: Japan
 - Fri 20 Nov 2026, 14:08 AEDT — all clear
 - Thu 19 Nov 2026, 14:21 AEDT — repeat leads: South Africa
-- Thu 12 Nov 2026, 13:56 AEDT — all clear
