@@ -2,49 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "Rugby Australia (official news)",
-      "host": "rugby.com.au",
-      "homepage": "https://www.rugby.com.au",
-      "teams": [
-        "Australia"
-      ],
-      "why": "Australia's edition had no Wallabies-side news and ran a Wales stadium story instead; the union's own news page would supply team and squad items.",
-      "proposed": "2026-11-21",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-21",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-22",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-23",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-24",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-25",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-26",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-27",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-27"
-    },
-    {
       "outlet": "The Fiji Times",
       "host": "fijitimes.com.fj",
       "homepage": "https://www.fijitimes.com.fj",
@@ -612,7 +569,7 @@
       ],
       "why": "Fills the frequent news void for Fiji rugby when international match reporting is unavailable.",
       "proposed": "2026-12-13",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -638,8 +595,13 @@
         {
           "date": "2026-12-18",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-19",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-19"
     },
     {
       "outlet": "Rugby Pass",
@@ -651,7 +613,7 @@
       ],
       "why": "Provides wider coverage of tier-two international teams and their players competing in Northern and Southern hemisphere leagues.",
       "proposed": "2026-12-13",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -677,8 +639,13 @@
         {
           "date": "2026-12-18",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-19",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-19"
     },
     {
       "outlet": "Olé (Rugby)",
@@ -711,6 +678,10 @@
         {
           "date": "2026-12-18",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-19",
+          "error": "no feed found (8 tried)"
         }
       ]
     },
@@ -737,6 +708,10 @@
         {
           "date": "2026-12-18",
           "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-19",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -762,6 +737,10 @@
         },
         {
           "date": "2026-12-18",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-19",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -804,6 +783,18 @@
             "France": 1,
             "Ireland": 8
           }
+        },
+        {
+          "date": "2026-12-19",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Ireland": 10,
+            "Scotland": 1,
+            "Argentina": 1,
+            "Japan": 1
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -817,7 +808,7 @@
       ],
       "why": "Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.",
       "proposed": "2026-12-18",
-      "status": "proposed",
+      "status": "ready",
       "feedUrl": "https://rugby.com.ar/feed/",
       "probes": [
         {
@@ -828,8 +819,18 @@
             "Argentina": 2,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-19",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
         }
-      ]
+      ],
+      "decided": "2026-12-19"
     },
     {
       "outlet": "JRFU Official News",
@@ -845,6 +846,10 @@
       "probes": [
         {
           "date": "2026-12-18",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-19",
           "error": "no feed found (8 tried)"
         }
       ]
