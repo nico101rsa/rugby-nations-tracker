@@ -2,49 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "The Fiji Times",
-      "host": "fijitimes.com.fj",
-      "homepage": "https://www.fijitimes.com.fj",
-      "teams": [
-        "Fiji"
-      ],
-      "why": "Fiji's first Nations Championship win was covered only by Italian-language items; the national daily's sports desk would supply home-side match coverage.",
-      "proposed": "2026-11-22",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-22",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-23",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-24",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-25",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-26",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-27",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-28",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-11-28"
-    },
-    {
       "outlet": "RNZ Sport",
       "host": "rnz.co.nz",
       "homepage": "https://www.rnz.co.nz/news/sport",
@@ -656,7 +613,7 @@
       ],
       "why": "It is a leading Argentinian sports daily that provides more consistent local coverage than the current Americas-wide sources.",
       "proposed": "2026-12-14",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -682,8 +639,13 @@
         {
           "date": "2026-12-19",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-20",
+          "error": "no feed found (8 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-20"
     },
     {
       "outlet": "Rugby.it",
@@ -711,6 +673,10 @@
         },
         {
           "date": "2026-12-19",
+          "error": "no feed found (8 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-20",
           "error": "no feed found (8 tried; homepage HTTP 403)"
         }
       ]
@@ -741,6 +707,10 @@
         },
         {
           "date": "2026-12-19",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-20",
           "error": "no feed found (8 tried)"
         }
       ]
@@ -795,6 +765,15 @@
             "Argentina": 1,
             "Japan": 1
           }
+        },
+        {
+          "date": "2026-12-20",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Ireland": 2
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -828,6 +807,15 @@
             "Argentina": 2,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-20",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-19"
@@ -850,6 +838,10 @@
         },
         {
           "date": "2026-12-19",
+          "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-20",
           "error": "no feed found (8 tried)"
         }
       ]
