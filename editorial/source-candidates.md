@@ -8,6 +8,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: https://www.independent.ie/rss; probes: 5; stories about tracked teams: Ireland 30, England 3, France 3, Scotland 1, Argentina 1, Japan 1
 - **Rugby.com.ar** (rugby.com.ar) — proposed 2026-12-18 for Argentina: Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.
   - feed: https://rugby.com.ar/feed/; probes: 3; stories about tracked teams: Argentina 6, Australia 3
+- **UAR (Unión Argentina de Rugby)** (uar.com.ar) — proposed 2026-12-20 for Argentina: Official union news provides necessary context and local updates missing from the general international press.
+  - feed: https://uar.com.ar/feed/; probes: 1; stories about tracked teams: Argentina 7, France 3, Fiji 1, Ireland 1, Italy 1
 
 ## Being probed
 

@@ -845,6 +845,33 @@
           "error": "no feed found (8 tried)"
         }
       ]
+    },
+    {
+      "outlet": "UAR (Unión Argentina de Rugby)",
+      "host": "uar.com.ar",
+      "homepage": "https://www.uar.com.ar/seccion/noticias/",
+      "teams": [
+        "Argentina"
+      ],
+      "why": "Official union news provides necessary context and local updates missing from the general international press.",
+      "proposed": "2026-12-20",
+      "status": "ready",
+      "feedUrl": "https://uar.com.ar/feed/",
+      "probes": [
+        {
+          "date": "2026-12-20",
+          "feedUrl": "https://uar.com.ar/feed/",
+          "items": 12,
+          "hits": {
+            "Fiji": 1,
+            "France": 3,
+            "Ireland": 1,
+            "Italy": 1,
+            "Argentina": 7
+          }
+        }
+      ],
+      "decided": "2026-12-20"
     }
   ]
 }
