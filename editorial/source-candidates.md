@@ -17,6 +17,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
 - **JRFU Official News** (jp-rugby.com) — proposed 2026-12-18 for Japan: Would provide reliable, direct sourcing for Japan's head coach tenure and RWC hosting bids.
   - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
+- **La Nacion (Deportes)** (lanacion.com.ar) — proposed 2026-12-20 for Argentina: Provides dedicated coverage of Los Pumas and Argentine rugby politics to address the current retrieval famine.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
