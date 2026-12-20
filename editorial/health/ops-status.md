@@ -18,8 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Argentina — same lead story since Thu 17 Dec, first run as "World Rugby officials inspect Argentine venues for potential 2035 World Cup" — the novelty gate did NOT flag the latest edition
-- Japan — same lead story since Fri 18 Dec, first run as "Japan Football Union confirms Eddie Jones stays until 2027 World Cup" — the novelty gate did NOT flag the latest edition
+- Japan — same lead story since Sat 19 Dec, first run as "Kintetsu Liners continue investigation into Akira Ioane street fight allegations" — the novelty gate did NOT flag the latest edition
 
 **Model ladder**
 
@@ -31,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Sun 20 Dec 2026, 11:54 AEDT — repeat leads: Japan
 - Sat 19 Dec 2026, 12:14 AEDT — repeat leads: Argentina, Japan
 - Fri 18 Dec 2026, 12:28 AEDT — repeat leads: Argentina
 - Thu 17 Dec 2026, 13:20 AEDT — repeat leads: Japan
