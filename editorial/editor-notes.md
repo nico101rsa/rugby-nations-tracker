@@ -3,11 +3,11 @@
 Injected into the writer prompt daily; curated by the post-run review.
 Notes age out after 14 days unless re-earned. Prune freely.
 
+- Prioritize international and high-salience team news over domestic club performances when new items are available. _(added 2026-12-20)_
+- Ensure headings for club-level updates explicitly identify the club and league to distinguish them from international fixtures. _(added 2026-12-20)_
 - Ensure leads prioritize tangible personnel or strategic developments over match reports where both are available. _(added 2026-12-20)_
 - Maintain a clear distinction between the head coach's official status and industry speculation in all future storylines. _(added 2026-12-20)_
 - Ensure the most recent high-stakes tournament results (e.g., Finals) are prioritized over pool-stage match summaries when both are available. _(added 2026-12-20)_
 - Maintain consistent attribution for analyst quotes; ensure individual players or analysts are credited in the body text as they are in the source material. _(added 2026-12-20)_
 - Ensure the opening sentence of the body paragraph avoids wordy introductions; lead directly with the primary action or development. _(added 2026-12-20)_
 - Verify that numerical ranges (e.g., settlement figures or win/loss records) are explicitly qualified as estimates or ongoing discussions, rather than definitive finalities. _(added 2026-12-20)_
-- Ensure consistent labeling for club and age-grade content; always specify the competition or level in the heading if it is not an international Test match. _(added 2026-12-19)_
-- Prioritize lead stories that directly impact the team's international prospects over general player movement or secondary match reports when new, high-salience team news is available. _(added 2026-12-19)_

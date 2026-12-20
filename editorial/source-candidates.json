@@ -872,6 +872,42 @@
         }
       ],
       "decided": "2026-12-20"
+    },
+    {
+      "outlet": "La Nación (Rugby)",
+      "host": "lanacion.com.ar",
+      "homepage": "https://www.lanacion.com.ar/deportes/rugby/",
+      "teams": [
+        "Argentina"
+      ],
+      "why": "Provides dedicated coverage of Los Pumas and domestic Argentine rugby which is currently missing from international feeds.",
+      "proposed": "2026-12-20",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-20",
+          "error": "no feed found (8 tried)"
+        }
+      ]
+    },
+    {
+      "outlet": "Rugby Republic",
+      "host": "rugbyrepublic.jp",
+      "homepage": "https://rugbyrepublic.jp/",
+      "teams": [
+        "Japan"
+      ],
+      "why": "The primary source for Japanese rugby news to address the current information vacuum for the Japan briefing.",
+      "proposed": "2026-12-20",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-20",
+          "error": "no feed found (8 tried; homepage fetch failed)"
+        }
+      ]
     }
   ]
 }
