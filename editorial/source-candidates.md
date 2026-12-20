@@ -1,28 +1,28 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-20._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-21._
 
 ## Ready — carried stories about the team they were proposed for
 
 - **The Independent (Ireland)** (independent.ie) — proposed 2026-12-16 for Ireland: Bolsters Irish domestic news retrieval to avoid recurring starvation.
-  - feed: https://www.independent.ie/rss; probes: 5; stories about tracked teams: Ireland 30, England 3, France 3, Scotland 1, Argentina 1, Japan 1
+  - feed: https://www.independent.ie/rss; probes: 6; stories about tracked teams: Ireland 39, England 3, France 3, Scotland 1, Argentina 1, Japan 1
 - **Rugby.com.ar** (rugby.com.ar) — proposed 2026-12-18 for Argentina: Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.
-  - feed: https://rugby.com.ar/feed/; probes: 3; stories about tracked teams: Argentina 6, Australia 3
+  - feed: https://rugby.com.ar/feed/; probes: 4; stories about tracked teams: Argentina 8, Australia 4
 - **UAR (Unión Argentina de Rugby)** (uar.com.ar) — proposed 2026-12-20 for Argentina: Official union news provides necessary context and local updates missing from the general international press.
-  - feed: https://uar.com.ar/feed/; probes: 1; stories about tracked teams: Argentina 7, France 3, Fiji 1, Ireland 1, Italy 1
+  - feed: https://uar.com.ar/feed/; probes: 2; stories about tracked teams: Argentina 14, France 6, Fiji 2, Ireland 2, Italy 2
 
 ## Being probed
 
 - **Rugby.it** (rugby.it) — proposed 2026-12-16 for Italy: Provides dedicated, up-to-date daily coverage of the Italian national team and domestic club developments.
-  - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
+  - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **The Irish Times** (irishtimes.com) — proposed 2026-12-16 for Ireland: To provide more robust news coverage for Ireland when RTÉ and Planet Rugby are leaning on opinion or old match data.
-  - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
+  - feed: not found; probes: 6 (6 failed); stories about tracked teams: none
 - **JRFU Official News** (jp-rugby.com) — proposed 2026-12-18 for Japan: Would provide reliable, direct sourcing for Japan's head coach tenure and RWC hosting bids.
-  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
+  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **La Nación (Rugby)** (lanacion.com.ar) — proposed 2026-12-20 for Argentina: Provides dedicated coverage of Los Pumas and domestic Argentine rugby which is currently missing from international feeds.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 - **Rugby Republic** (rugbyrepublic.jp) — proposed 2026-12-20 for Japan: The primary source for Japanese rugby news to address the current information vacuum for the Japan briefing.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
