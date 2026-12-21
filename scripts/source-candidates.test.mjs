@@ -64,6 +64,7 @@ test("feedUrlsFor: advertised feeds first, then the usual paths, no duplicates",
   assert.equal(urls[0], "https://www.example.com/rugby/rss.xml");
   assert.equal(urls[1], "https://feeds.example.com/atom");
   assert.ok(urls.includes("https://www.example.com/feed"));
+  assert.ok(urls.includes("https://www.example.com/arc/outboundfeeds/rss/?outputType=xml"), "Arc sites are tried");
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(feedUrlsFor("https://www.example.com/")[0], "https://www.example.com/feed");
 });

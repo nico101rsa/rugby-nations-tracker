@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseBestWorst, parseLeaderSpells, leaderStats } from "./fetch-ranking-stats.mjs";
+import { parseBestWorst, parseLeaderSpells, leaderStats, settleSpells } from "./fetch-ranking-stats.mjs";
 
 const BEST_WORST = `
 |-
@@ -74,4 +74,39 @@ test("leaderStats: latestYear is the newest year at #1, open spells counting to 
   const stats = leaderStats(parseLeaderSpells(TIMELINE), now);
   assert.equal(stats.NZL.latestYear, 2007); // closed spells only: till 2007-10-21
   assert.equal(stats.RSA.latestYear, 2026); // open spell reaches `now`
+});
+
+const table = (asOf, code) => ({ asOf, rankings: { [code]: { rank: 1 }, ITA: { rank: 11 } } });
+const OPEN_RSA = [
+  { code: "FRA", from: "2022-07-11", till: "2022-07-18" },
+  { code: "RSA", from: "2026-08-31", till: null },
+];
+
+test("settleSpells: a lagging timeline follows the published tables (France, 30 Nov 2026)", () => {
+  const rankings = {
+    ...table("14 December 2026", "FRA"),
+    history: [table("24 August 2026", "NZL"), table("23 November 2026", "RSA"), table("30 November 2026", "FRA"), table("7 December 2026", "FRA")],
+  };
+  const spells = settleSpells(OPEN_RSA, rankings);
+  assert.deepEqual(spells.slice(1), [
+    { code: "RSA", from: "2026-08-31", till: "2026-11-30" },
+    { code: "FRA", from: "2026-11-30", till: null },
+  ]);
+  const stats = leaderStats(spells, Date.parse("2026-12-22T00:00:00Z"));
+  assert.equal(stats.RSA.currentSince, null);
+  assert.deepEqual(stats.FRA, { totalWeeks: 4, longestWeeks: 3, longestFrom: "2026-11-30", longestTill: null, spells: 2, currentSince: "2026-11-30", latestYear: 2026 });
+  assert.equal(OPEN_RSA[1].till, null); // input untouched
+});
+
+test("settleSpells: two changes of leader while the timeline lags are both kept", () => {
+  const rankings = { ...table("14 September 2026", "RSA"), history: [table("24 August 2026", "NZL"), table("31 August 2026", "RSA")] };
+  const spells = settleSpells([{ code: "FRA", from: "2026-08-01", till: null }], rankings);
+  assert.deepEqual(spells.map((s) => `${s.code} ${s.from} ${s.till}`), [
+    "FRA 2026-08-01 2026-08-24", "NZL 2026-08-24 2026-08-31", "RSA 2026-08-31 null",
+  ]);
+});
+
+test("settleSpells: Wikipedia stands when it agrees, or when there is no table to compare", () => {
+  assert.deepEqual(settleSpells(OPEN_RSA, table("14 December 2026", "RSA")), OPEN_RSA);
+  assert.deepEqual(settleSpells(OPEN_RSA, null), OPEN_RSA);
 });
