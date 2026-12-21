@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: "0 21 * * *"
   workflow_dispatch:
+  # A fix to how the two files are built publishes itself on merge (keyless).
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch-rankings.mjs
+      - scripts/fetch-ranking-stats.mjs
 
 # Own group on purpose — never share concurrency groups (a shared group once
 # starved queued digest runs; see repo history).

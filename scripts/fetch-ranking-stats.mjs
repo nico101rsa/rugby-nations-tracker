@@ -10,6 +10,8 @@
 //    since 2003 with exact from/till dates, from which we compute total weeks
 //    at #1, the longest stretch, spell count, and any current streak.
 
+import { parseAsOfDate } from "./fetch-rankings.mjs";
+
 const TRACKED = new Set([
   "ENG", "FRA", "IRE", "ITA", "SCO", "WAL",
   "ARG", "AUS", "JPN", "NZL", "RSA", "FIJ",
@@ -94,6 +96,39 @@ export function leaderStats(spells, now = Date.now()) {
   return out;
 }
 
+// Bring the spell list up to date with the rankings we publish ourselves.
+//
+// The timeline is hand-edited and can sit weeks behind: France went No. 1 on
+// 30 Nov 2026 and on 22 Dec it still had South Africa's spell open, so
+// France's page wore a #1 badge over "1 wks streak #1 (2022-2022)". The
+// weekly tables in rankings.json (its `history` plus the current one) date
+// every change of leader since July 2026, so each table newer than the open
+// spell that names someone else closes that spell and opens theirs.
+//
+// Wikipedia wins wherever it has caught up: an open spell held by the live
+// No. 1 is left alone. A table without exactly one tracked No. 1 says nothing.
+export function settleSpells(spells, rankings) {
+  const out = spells.map((s) => ({ ...s }));
+  const leaderOf = (table) => {
+    const top = Object.entries(table ?? {}).filter(([, v]) => v?.rank === 1);
+    return top.length === 1 ? top[0][0] : null;
+  };
+  let open = out.find((s) => s.till === null);
+  if (!open || leaderOf(rankings?.rankings) === open.code) return out;
+  const tables = [...(rankings?.history ?? []), rankings]
+    .map((t) => ({ at: parseAsOfDate(t?.asOf), leader: leaderOf(t?.rankings) }))
+    .filter((t) => t.at != null && t.leader)
+    .sort((a, b) => a.at - b.at);
+  for (const { at, leader } of tables) {
+    if (leader === open.code || at <= new Date(open.from).getTime()) continue;
+    const day = new Date(at).toISOString().slice(0, 10);
+    open.till = day;
+    open = { code: leader, from: day, till: null };
+    out.push(open);
+  }
+  return out;
+}
+
 const wikiParse = async (page, extra = "") => {
   const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page)}&format=json&prop=wikitext${extra}`;
   const res = await fetch(url, {
@@ -104,9 +139,13 @@ const wikiParse = async (page, extra = "") => {
 };
 
 async function main() {
-  const { writeFile } = await import("node:fs/promises");
+  const { readFile, writeFile } = await import("node:fs/promises");
+  // Written by fetch-rankings.mjs a step earlier; without it Wikipedia stands.
+  const rankings = await readFile("rankings.json", "utf8").then(JSON.parse).catch(() => null);
   const bestWorst = parseBestWorst(await wikiParse("World_Rugby_Rankings", "&section=3"));
-  const no1 = leaderStats(parseLeaderSpells(await wikiParse("Template:World Rugby ranking leaders")));
+  const no1 = leaderStats(settleSpells(
+    parseLeaderSpells(await wikiParse("Template:World Rugby ranking leaders")), rankings,
+  ));
   if (Object.keys(bestWorst).length < 10) {
     throw new Error(`parsed only ${Object.keys(bestWorst).length}/12 best/worst rows — table layout changed?`);
   }

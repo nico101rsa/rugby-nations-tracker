@@ -127,6 +127,9 @@ export function checkYearsAgree(stats) {
     const credited = team?.best?.rank === 1 ? lastYearIn(team.best.years) : null;
     const latest = team?.no1?.latestYear;
     if (credited == null || latest == null || latest === 0) continue;
+    // The current holder's spell is already known, and Wikipedia writes a
+    // running season as "2026–27", which reads as next year.
+    if (team.no1.currentSince) continue;
     if (credited > latest) {
       return {
         kind: "years-ahead-of-timeline",

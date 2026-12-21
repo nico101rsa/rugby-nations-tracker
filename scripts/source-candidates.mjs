@@ -135,6 +135,10 @@ export async function addCandidates(existing, proposed, dateISO, feeds = [], pat
 
 // ---- probing (pure parts) ----------------------------------------------------
 
+// Where papers on the Arc publishing system keep their feed. On 21 Dec 2026
+// every other path answered 404 for La Nación and the Irish Times.
+const ARC_FEED = "/arc/outboundfeeds/rss/?outputType=xml";
+
 // Feed URLs to try for a homepage: the ones the page itself advertises
 // (<link rel="alternate" type="application/rss+xml|application/atom+xml">),
 // then the usual paths. Pure.
@@ -153,7 +157,7 @@ export function feedUrlsFor(homepage, html = "") {
       // unusable href
     }
   }
-  for (const path of ["/feed", "/rss", "/feed/rss", "/rss.xml", "/feed.xml", "/?feed=rss2", "/rugby/feed", "/sport/rugby/rss"]) {
+  for (const path of ["/feed", "/rss", "/feed/rss", "/rss.xml", "/feed.xml", "/?feed=rss2", "/rugby/feed", "/sport/rugby/rss", ARC_FEED]) {
     urls.push(new URL(path, base).href);
   }
   return [...new Set(urls)];

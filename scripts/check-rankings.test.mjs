@@ -137,3 +137,10 @@ test("checkTableFreshness: results already inside the as-of date, unknown oppone
   assert.equal(checkTableFreshness(table, null, AS_OF_20_JUL), null);
   assert.equal(checkTableFreshness(table, ellisPark, null), null); // unparseable as-of proves nothing
 });
+
+test("checkYearsAgree: the current holder's running season is not a year ahead", () => {
+  const no1 = { latestYear: 2026, currentSince: "2026-11-30" };
+  const stats = { teams: { FRA: { best: { rank: 1, years: "2022, 2026–27" }, no1 } } };
+  assert.equal(checkYearsAgree(stats), null);
+  assert.equal(checkYearsAgree({ teams: { FRA: { ...stats.teams.FRA, no1: { ...no1, currentSince: null } } } })?.kind, "years-ahead-of-timeline");
+});
