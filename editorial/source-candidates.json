@@ -2,92 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "RNZ Sport",
-      "host": "rnz.co.nz",
-      "homepage": "https://www.rnz.co.nz/news/sport",
-      "teams": [
-        "New Zealand"
-      ],
-      "why": "NZ's NEW items were all opinion columns; a free public-broadcaster sports desk could supply straight All Blacks news.",
-      "proposed": "2026-11-25",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-25",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-26",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-27",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-28",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-29",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-11-30",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-01",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-12-01"
-    },
-    {
-      "outlet": "Sport24",
-      "host": "news24.com",
-      "homepage": "https://www.news24.com/sport",
-      "teams": [
-        "South Africa"
-      ],
-      "why": "South Africa's shortlist was all opinion and previews; a national sports desk could add Springbok squad and injury news.",
-      "proposed": "2026-11-25",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-25",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-26",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-27",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-28",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-29",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-11-30",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-01",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        }
-      ],
-      "decided": "2026-12-01"
-    },
-    {
       "outlet": "Fiji Rugby Union",
       "host": "fijirugby.com",
       "homepage": "https://www.fijirugby.com",
@@ -808,6 +722,14 @@
           "hits": {
             "Ireland": 8
           }
+        },
+        {
+          "date": "2026-12-23",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "Ireland": 8
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -868,6 +790,15 @@
             "Argentina": 2,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-23",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-19"
@@ -903,6 +834,10 @@
         {
           "date": "2026-12-22",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-23",
+          "error": "no feed found (9 tried)"
         }
       ]
     },
@@ -953,6 +888,18 @@
             "Italy": 1,
             "Argentina": 7
           }
+        },
+        {
+          "date": "2026-12-23",
+          "feedUrl": "https://uar.com.ar/feed/",
+          "items": 12,
+          "hits": {
+            "Fiji": 1,
+            "France": 3,
+            "Ireland": 1,
+            "Italy": 1,
+            "Argentina": 7
+          }
         }
       ],
       "decided": "2026-12-20"
@@ -966,8 +913,8 @@
       ],
       "why": "Provides dedicated coverage of Los Pumas and domestic Argentine rugby which is currently missing from international feeds.",
       "proposed": "2026-12-20",
-      "status": "proposed",
-      "feedUrl": null,
+      "status": "ready",
+      "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
       "probes": [
         {
           "date": "2026-12-20",
@@ -980,8 +927,17 @@
         {
           "date": "2026-12-22",
           "error": "no feed found (8 tried)"
+        },
+        {
+          "date": "2026-12-23",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 88,
+          "hits": {
+            "Argentina": 10
+          }
         }
-      ]
+      ],
+      "decided": "2026-12-23"
     },
     {
       "outlet": "Rugby Republic",
@@ -1006,6 +962,10 @@
         {
           "date": "2026-12-22",
           "error": "no feed found (8 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-23",
+          "error": "no feed found (9 tried; homepage fetch failed)"
         }
       ]
     }
