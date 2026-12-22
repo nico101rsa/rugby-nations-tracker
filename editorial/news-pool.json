@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22T03:54:51.040Z",
+  "updatedAt": "2026-12-22T11:31:56.878Z",
   "retentionHours": 72,
   "sources": [
     {
       "id": "planetrugby",
-      "items": 10,
+      "items": 14,
       "ok": true
     },
     {
@@ -32,7 +32,7 @@
       "id": "fbcnews",
       "items": 0,
       "ok": false,
-      "error": "The operation was aborted due to timeout"
+      "error": "no items"
     },
     {
       "id": "the42",
@@ -61,14 +61,14 @@
     },
     {
       "id": "federugby",
-      "items": 10,
-      "ok": true
+      "items": 0,
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "id": "walesonline",
-      "items": 0,
-      "ok": false,
-      "error": "no items"
+      "items": 1,
+      "ok": true
     },
     {
       "id": "dailyrecord",
@@ -128,58 +128,14 @@
     },
     {
       "id": "islandsbusiness",
-      "items": 2,
+      "items": 1,
       "ok": true
     }
   ],
   "counts": {
-    "items": 409
+    "items": 443
   },
   "items": [
-    {
-      "title": "Watch: Best side-steps of 2026",
-      "link": "https://www.sarugbymag.co.za/watch-best-side-steps-2026/",
-      "desc": "The hot-stepping Cheslin Kolbe headlines this compilation of fleet-footed attackers leaving defenders for dead.\nThe post Watch: Best side-steps of 2026 appeared first on SA Rugby magazine.",
-      "date": "Sat, 19 Dec 2026 05:30:13 +0000",
-      "feedId": "sarugbymag",
-      "feedName": "SA Rugby Magazine",
-      "position": 0,
-      "firstSeen": "2026-12-19T06:15:15.141Z",
-      "lastSeen": "2026-12-20T01:54:35.111Z"
-    },
-    {
-      "title": "Nigel Owens: The real issue with hip-drop tackles and what must be done about them",
-      "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/nigel-owens-real-issue-hip-35071666",
-      "desc": "The former World Rugby referee has his say on the current discussions around the controversial tackle method",
-      "date": "Sat, 19 Dec 2026 06:00:00 +0000",
-      "feedId": "walesonline",
-      "feedName": "WalesOnline",
-      "position": 0,
-      "firstSeen": "2026-12-19T06:15:15.141Z",
-      "lastSeen": "2026-12-19T06:15:15.141Z"
-    },
-    {
-      "title": "Top 14 - \"C&#039;est très encourageant\" : le \"focus\" sur la défense a porté ses fruits, au Stade toulousain",
-      "link": "https://www.rugbyrama.fr/2026/12/19/top-14-cest-tres-encourageant-le-focus-sur-la-defense-a-porte-ses-fruits-au-stade-toulousain-13708243.php",
-      "desc": "Après avoir vécu une période en octobre, où ils encaissaient trop de points, les Stadistes ont mis un gros accent sur ce secteur, ce qui a porté ses fruits.",
-      "date": "Sat, 19 Dec 2026 07:01:02 +0100",
-      "feedId": "rugbyrama",
-      "feedName": "Rugbyrama",
-      "position": 2,
-      "firstSeen": "2026-12-19T06:15:15.141Z",
-      "lastSeen": "2026-12-20T14:30:29.810Z"
-    },
-    {
-      "title": "Top 14. À quelle heure et sur quelle chaîne suivre le match entre le Stade français et le Stade toulousain ?",
-      "link": "https://www.rugbyrama.fr/2026/12/19/top-14-a-quelle-heure-et-sur-quelle-chaine-suivre-le-match-entre-le-stade-francais-et-le-stade-toulousain-13710489.php",
-      "desc": "Ce samedi soir, le Stade français reçoit le Stade toulousain dans le cadre de la 12e journée de la Top 14. Découvrez toutes les informations à connaître avant ce match !",
-      "date": "Sat, 19 Dec 2026 06:01:06 +0100",
-      "feedId": "rugbyrama",
-      "feedName": "Rugbyrama",
-      "position": 9,
-      "firstSeen": "2026-12-19T06:15:15.141Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
-    },
     {
       "title": "Stuart McCloskey: 'I wasn't sitting thinking this guy's a prick when he wasn't picking me'",
       "link": "https://www.planetrugby.com/news/stuart-mccloskey-i-wasnt-sitting-thinking-this-guys-a-prick-when-he-wasnt-picking-me",
@@ -211,7 +167,7 @@
       "feedName": "BBC Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-19T12:13:33.873Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch: Fans by the busload for ‘Robertson Express’",
@@ -288,7 +244,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 0,
       "firstSeen": "2026-12-19T12:13:33.873Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Connacht all in on Edinburgh clash ahead of daunting run",
@@ -299,7 +255,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 1,
       "firstSeen": "2026-12-19T12:13:33.873Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Ruthless Ulster put Ospreys to the sword in Belfast",
@@ -398,7 +354,7 @@
       "feedName": "Rugbyrama",
       "position": 14,
       "firstSeen": "2026-12-19T12:13:33.873Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"On n’a pas encore réussi à enclencher une dynamique positive\", regrette Paul Gabrillagues (Stade français) avant le choc face au Stade toulousain",
@@ -409,7 +365,7 @@
       "feedName": "Rugbyrama",
       "position": 15,
       "firstSeen": "2026-12-19T12:13:33.873Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 – \"Notre bête noire, c’est souvent nous à l’extérieur\" concède Yann Lesgourgues (Biarritz) après le succès à Béziers",
@@ -497,7 +453,7 @@
       "feedName": "BBC Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "France score sensational last-gasp try to win Nations Championship",
@@ -508,7 +464,7 @@
       "feedName": "BBC Rugby Union",
       "position": 18,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "France win Nations Championship after remarkable late drama",
@@ -519,7 +475,7 @@
       "feedName": "BBC Rugby Union",
       "position": 19,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Scotland well beaten by Argentina in Nations Championship",
@@ -530,7 +486,7 @@
       "feedName": "BBC Rugby Union",
       "position": 20,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How captain Lake has led Wales through tough times",
@@ -541,7 +497,7 @@
       "feedName": "BBC Rugby Union",
       "position": 26,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Flop or fly? How did Nations Championship fare in debut year?",
@@ -552,7 +508,7 @@
       "feedName": "BBC Rugby Union",
       "position": 27,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby Union Weekly: Are France now the world's best?",
@@ -563,7 +519,7 @@
       "feedName": "BBC Rugby Union",
       "position": 32,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "LIVE: Sharks vs Bulls",
@@ -618,7 +574,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 0,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Leamy: Bears battle shows Munster 'team they want to be'",
@@ -629,7 +585,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 10,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Who won the Nations Championship Final? France seal title at the death against Springboks",
@@ -640,7 +596,7 @@
       "feedName": "Rugby World",
       "position": 12,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch France vs South Africa for free: Live streams, TV channels, preview, line-ups for Nations Championship 2026 grand final",
@@ -651,7 +607,7 @@
       "feedName": "Rugby World",
       "position": 13,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch Scotland v Argentina: Free streams, broadcasters, preview, line-ups for today's Nations Championship 7th place decider",
@@ -662,7 +618,7 @@
       "feedName": "Rugby World",
       "position": 14,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby World’s Ultimate XV: The best in every position, based on our Top 50 Men’s Rugby Players in the World",
@@ -673,7 +629,7 @@
       "feedName": "Rugby World",
       "position": 19,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Nations Championship Finals Weekend live streams for FREE from anywhere",
@@ -684,7 +640,7 @@
       "feedName": "Rugby World",
       "position": 20,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby World’s Top 50 Men's Rugby Players in the World: 5-4 – A pair of French generational talents light up our top five",
@@ -695,7 +651,7 @@
       "feedName": "Rugby World",
       "position": 24,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Gutsy Scarlets blown off course by Munster in Cork",
@@ -750,7 +706,7 @@
       "feedName": "The Roar",
       "position": 0,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "'It’s incredibly exciting': Wallabies strike major blow for World Cup with Crichton hopping codes",
@@ -761,7 +717,7 @@
       "feedName": "The Roar",
       "position": 1,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Direct. Top 14 - La Rochelle - Castres : les Rochelais peuvent-ils se rapprocher du Top 6 ?  Suivez le match de la 12e journée",
@@ -805,7 +761,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Bayonne : Esteban Capilla forfait de dernière minute pour la réception de Perpignan",
@@ -816,7 +772,7 @@
       "feedName": "Rugbyrama",
       "position": 4,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Les notes de Lyon - Toulon : Baptiste Couilloud inspiré, Beka Shvangiradze surpuissant, Melvyn Jaminet dépassé",
@@ -827,7 +783,7 @@
       "feedName": "Rugbyrama",
       "position": 5,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Lyon provisoirement sur le podium après sa victoire contre Toulon",
@@ -838,7 +794,7 @@
       "feedName": "Rugbyrama",
       "position": 6,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Clermont : Etene Nanai-Seturo malade et forfait, Alivereti Raka fait son retour face à Montpellier",
@@ -849,7 +805,7 @@
       "feedName": "Rugbyrama",
       "position": 14,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 - Jeu au pied de qualité, défense solidaire, réalisme : comment Soyaux-Angoulême a de nouveau fait tomber Brive",
@@ -860,7 +816,7 @@
       "feedName": "Rugbyrama",
       "position": 15,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 - Les percées d&#039;Hayden Thompson-Stringer, Jules Gimbert \"plus lucide\", Nice au sommet et Montauban à la dérive : à Sapiac, c&#039;était le choc des mondes",
@@ -871,7 +827,7 @@
       "feedName": "Rugbyrama",
       "position": 16,
       "firstSeen": "2026-12-19T17:03:51.912Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 - \"Il y a pas mal de choses qu’on ne maîtrise pas encore\" assure Grégory Patat, manager de Brive, après la défaite face à Soyaux-Angoulême",
@@ -1047,7 +1003,7 @@
       "feedName": "BBC Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Sheehan treble as seven-try Leinster beat Glasgow",
@@ -1058,7 +1014,7 @@
       "feedName": "BBC Rugby Union",
       "position": 1,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Cardiff continue derby dominance against Dragons",
@@ -1069,7 +1025,7 @@
       "feedName": "BBC Rugby Union",
       "position": 3,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Northampton and Exeter play out entertaining draw",
@@ -1080,7 +1036,7 @@
       "feedName": "BBC Rugby Union",
       "position": 4,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Dobbo, Ruhan hail ‘Robertson Express’",
@@ -1124,7 +1080,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 0,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "URC: il Benetton vince il primo derby contro delle Zebre combattive. L’analisi del match",
@@ -1157,7 +1113,7 @@
       "feedName": "Rugbyrama",
       "position": 0,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Exploit du Castres Olympique, qui l&#039;emporte sur la pelouse de La Rochelle !",
@@ -1179,7 +1135,7 @@
       "feedName": "Rugbyrama",
       "position": 2,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Les notes de La Rochelle - Castres : Florent Vanverberghe colossal, Vilimoni Botitu décisif, Grégory Alldritt et Oscar Jegou hors sujet",
@@ -1190,7 +1146,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Je pensais qu&#039;on allait gagner avec le bonus offensif\"  explique Christophe Urios après la victoire de Clermont face à Montpellier",
@@ -1212,7 +1168,7 @@
       "feedName": "Rugbyrama",
       "position": 6,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Les notes de Racing 92 - Vannes : Antoine Gibert et Max Spring ont accéléré, Anthony Bouthier sous pression",
@@ -1223,7 +1179,7 @@
       "feedName": "Rugbyrama",
       "position": 7,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"J’ai pu m’exprimer librement\" assure Gibert, auteur d’un match monstrueux contre Vannes",
@@ -1234,7 +1190,7 @@
       "feedName": "Rugbyrama",
       "position": 8,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Les notes de Clermont - Montpellier : Barnabé Massa et Baptiste Jauneau montrent la voie, Lyam Akrab a manqué d&#039;impact...",
@@ -1245,7 +1201,7 @@
       "feedName": "Rugbyrama",
       "position": 10,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Les compositions de Bordeaux-Bègles - Pau : Matthieu Jalbert absent, Maxime Lucu, Émilien Gailleton et Théo Attissogbe bien là",
@@ -1256,7 +1212,7 @@
       "feedName": "Rugbyrama",
       "position": 13,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 - \"On fera en sorte d&#039;aller chercher des choses\" : Biarritz a tenu ses promesses à Béziers",
@@ -1267,7 +1223,7 @@
       "feedName": "Rugbyrama",
       "position": 16,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"On est complètement en confiance depuis plusieurs matchs\" : le beau cadeau de Valence-Romans face à Agen",
@@ -1278,7 +1234,7 @@
       "feedName": "Rugbyrama",
       "position": 17,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Clermont s&#039;offre Montpellier et se rapproche du Top 6",
@@ -1289,7 +1245,7 @@
       "feedName": "Rugbyrama",
       "position": 18,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Bayonne ne fait qu&#039;une bouchée de Catalans complètement dépassés",
@@ -1300,7 +1256,7 @@
       "feedName": "Rugbyrama",
       "position": 19,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - En deux temps, le Racing 92 s&#039;impose face à une vaillante équipe de Vannes",
@@ -1311,7 +1267,7 @@
       "feedName": "Rugbyrama",
       "position": 20,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Peu importait la manière...\" : assure Léo Berdeu (Lyon) après la victoire face à Toulon",
@@ -1322,7 +1278,7 @@
       "feedName": "Rugbyrama",
       "position": 21,
       "firstSeen": "2026-12-19T20:14:57.667Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 - \"On a eu chaud et Narbonne nous a posé pas mal de problèmes\" : pour Aurillac le bonheur, mais dans la douleur",
@@ -1432,7 +1388,7 @@
       "feedName": "BBC Rugby Union",
       "position": 6,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Welsh teams 'not a serious option' to join Prem",
@@ -1454,7 +1410,7 @@
       "feedName": "BBC Rugby Union",
       "position": 28,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby Union Weekly",
@@ -1465,7 +1421,7 @@
       "feedName": "BBC Rugby Union",
       "position": 34,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby Union Weekly",
@@ -1476,7 +1432,7 @@
       "feedName": "BBC Rugby Union",
       "position": 37,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Bulls weather storm to beat Sharks",
@@ -1498,7 +1454,7 @@
       "feedName": "Rugby Asia 247",
       "position": 1,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Asia-Oceania Rugby Exchange Fest 2026",
@@ -1509,7 +1465,7 @@
       "feedName": "Rugby Asia 247",
       "position": 2,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Five-try Connacht edge out tense battle with Edinburgh",
@@ -1542,7 +1498,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 1,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Connacht hang on to claim epic win against Edinburgh",
@@ -1553,7 +1509,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 5,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Munster go old school, Magic Mack and a Shark attack",
@@ -1564,7 +1520,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 14,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Munster win of the cussed variety in silencing the Bears",
@@ -1575,7 +1531,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 25,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Cullen offers fans apology after shock Leinster defeat",
@@ -1586,7 +1542,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 27,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Sloppy Leinster stunned by second half Shark attack",
@@ -1597,7 +1553,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 28,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Champions Cup: Bristol 14-15 Munster recap",
@@ -1608,7 +1564,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 29,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Champions Cup round-up: La Rochelle hold off Saracens",
@@ -1619,7 +1575,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 30,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Champions Cup: Leinster 31-34 Sale recap",
@@ -1630,7 +1586,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 31,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Ulster make it two wins from two in the Challenge Cup",
@@ -1641,7 +1597,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 32,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "New opponents but familiar feel as Munster visit Bristol",
@@ -1652,7 +1608,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 33,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "O'Shea surgery leaves Munster short on out-halves",
@@ -1663,7 +1619,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 44,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Ulster handed Benson blow as out-half suffers broken leg",
@@ -1674,7 +1630,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 45,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Keenan ready for Christmas home comforts with Leinster",
@@ -1707,7 +1663,7 @@
       "feedName": "Rugby World",
       "position": 0,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch PREM Rugby 2026-27: Official broadcasters &#038; streaming guide",
@@ -1718,7 +1674,7 @@
       "feedName": "Rugby World",
       "position": 1,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "The 10 biggest signings in PREM Rugby history: Ahead of Beauden Barrett's move to Bristol, we look back on previous headline-grabbing transfers",
@@ -1729,7 +1685,7 @@
       "feedName": "Rugby World",
       "position": 2,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch Cardiff v Bath: Free streams, broadcasters, preview for Champions Cup clash",
@@ -1740,7 +1696,7 @@
       "feedName": "Rugby World",
       "position": 5,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Ireland vs Australia: Free Streams, TV Channels and Broadcaster Info for Nations Championship 5th-place playoff",
@@ -1751,7 +1707,7 @@
       "feedName": "Rugby World",
       "position": 17,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch Italy v Fiji: Free streams, broadcasters, line-ups for Nations Championship 11th-place playoff",
@@ -1762,7 +1718,7 @@
       "feedName": "Rugby World",
       "position": 18,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby World’s Top 50 Men's Rugby Players in the World: 3-2 – Rugby's Greatest Rivalry is renewed in our top three",
@@ -1773,7 +1729,7 @@
       "feedName": "Rugby World",
       "position": 23,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Spain Reveals Stadiums for 2035 Rugby World Cup Bid",
@@ -1784,7 +1740,7 @@
       "feedName": "Americas Rugby News",
       "position": 4,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "At a Glance: Americas Rugby News Round Up",
@@ -1795,7 +1751,7 @@
       "feedName": "Americas Rugby News",
       "position": 5,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Porté par son début de match canon, le Stade français résiste au retour de Toulouse et s&#039;offre le Classico au Stade de France",
@@ -1817,7 +1773,7 @@
       "feedName": "Rugbyrama",
       "position": 1,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "\"Petit Mozart\", refusé en pôle espoirs : Matthieu Jalibert, la genèse d’un phénomène du rugby",
@@ -1828,7 +1784,7 @@
       "feedName": "Midi Olympique",
       "position": 0,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Décryptage d&#039;un transfert - \"En dix mois, le club peut se casser la gueule sportivement\" : du coup de fil à la signature, anatomie d&#039;un transfert et de ses secrets",
@@ -1839,7 +1795,7 @@
       "feedName": "Midi Olympique",
       "position": 1,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Parole aux arbitres - \"Nous ne sommes pas là pour bader les joueurs\" : le Tarnais Kévin Bralley évoque son parcours",
@@ -1850,7 +1806,7 @@
       "feedName": "Midi Olympique",
       "position": 2,
       "firstSeen": "2026-12-19T23:03:39.925Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "The team established on Zoom with play-off dreams",
@@ -1861,7 +1817,7 @@
       "feedName": "BBC Rugby Union",
       "position": 1,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Inside Dragons: Welsh rugby's great contradiction",
@@ -1883,7 +1839,7 @@
       "feedName": "BBC Rugby Union",
       "position": 31,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch now on BBC iPlayer",
@@ -1894,7 +1850,7 @@
       "feedName": "BBC Rugby Union",
       "position": 33,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Highlights: Wallabies edge Wales in Cardiff",
@@ -1905,7 +1861,7 @@
       "feedName": "BBC Rugby Union",
       "position": 41,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Ackers: Bulls’ win worth the wait",
@@ -1971,7 +1927,7 @@
       "feedName": "Rugby Asia 247",
       "position": 0,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Asia Rugby Emirates Men's U19 Championship 2026 – Tournament Guide",
@@ -1982,7 +1938,7 @@
       "feedName": "Rugby Asia 247",
       "position": 5,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Lancaster hails 'west of Ireland defiance' after big win",
@@ -1993,7 +1949,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 0,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Champions Cup recap: Exeter Chiefs 19-28 Connacht",
@@ -2004,7 +1960,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 25,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Townsend will part company with Scotland after World Cup",
@@ -2015,7 +1971,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 41,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Half measures not enough as Munster target consistency",
@@ -2026,7 +1982,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 42,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Hip-drop havoc, out-half ideas and a Champions Cup reform",
@@ -2037,7 +1993,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 43,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Stick handed two-game ban for pre-match Ireland comments",
@@ -2048,7 +2004,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 44,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Munster bag easy win but with O'Shea injury blow",
@@ -2070,7 +2026,7 @@
       "feedName": "Rugby World",
       "position": 10,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Which international rugby team has had the best 2026? The world’s best sides ranked in our head-to-head league",
@@ -2081,7 +2037,7 @@
       "feedName": "Rugby World",
       "position": 11,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch England vs New Zealand: Free live streams, TV information, preview, line-ups for Nations Championship 3rd-place playoff",
@@ -2092,7 +2048,7 @@
       "feedName": "Rugby World",
       "position": 15,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Wales v Japan: Free streams, TV channels, preview, line-ups for Nations Championship 9th place showdown",
@@ -2103,7 +2059,7 @@
       "feedName": "Rugby World",
       "position": 16,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby World’s Top 50 Men's Rugby Players in the World: Jack Willis is our number one",
@@ -2114,7 +2070,7 @@
       "feedName": "Rugby World",
       "position": 22,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Coach questions crucial Welsh derby decision and player's career ends on high",
@@ -2147,7 +2103,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"On avait rarement mis des roustes comme ça\", avoue Tom Spring (Bayonne) après le large succès contre Perpignan",
@@ -2158,7 +2114,7 @@
       "feedName": "Rugbyrama",
       "position": 6,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Nouveau rendez-vous au bord du lac pour les Bordelais",
@@ -2180,7 +2136,7 @@
       "feedName": "Rugbyrama",
       "position": 14,
       "firstSeen": "2026-12-20T08:05:36.571Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "James Lowe and Springboks speedster make effective debuts while Mark Nawaqanitawase seals victory – Japan Rugby League One round-up",
@@ -2246,7 +2202,7 @@
       "feedName": "Rugbyrama",
       "position": 0,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "XV de France - Les Bleus s’invitent dans le top 10 des meilleures audiences télévisées de 2026",
@@ -2257,7 +2213,7 @@
       "feedName": "Rugbyrama",
       "position": 1,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14. Stade français - Victime d&#039;un choc à la tête contre Toulouse, Tanginoa Halaifonua est toujours hospitalisé et dans l&#039;attente d&#039;un diagnostic plus affiné",
@@ -2268,7 +2224,7 @@
       "feedName": "Rugbyrama",
       "position": 2,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14. \"Une situation que j&#039;ai déjà vécue et qui n&#039;est pas du tout agréable\" : Yannick Bru (Bordeaux-Bègles) au soutien de William Servat récemment évincé du XV de France",
@@ -2279,7 +2235,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "XV de France – Après l’éviction de William Servat, que disent les chiffres de Laurent Sempéré à la tête de la mêlée du Stade Français ?",
@@ -2290,7 +2246,7 @@
       "feedName": "Rugbyrama",
       "position": 4,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Maxime Lucu s&#039;exprime avant UBB - Pau : \"Il faudra être vraiment pragmatiques, réalistes et surtout intelligents\"",
@@ -2312,7 +2268,7 @@
       "feedName": "Rugbyrama",
       "position": 6,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Coupe du Monde 2027 - Les jumeaux Kriel en Australie... mais pas sous le même maillot ?",
@@ -2345,7 +2301,7 @@
       "feedName": "Rugbyrama",
       "position": 15,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14. Partie de Playstation et magret \"sans gras\" : le Bayonnais Tevita Tatafu en colocation surveillée avec un intendant du club",
@@ -2356,7 +2312,7 @@
       "feedName": "Rugbyrama",
       "position": 16,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 - Vial étoile de la semaine, plusieurs niçois dans le XV de la 15ème journée après leur exploit à Montauban",
@@ -2367,7 +2323,7 @@
       "feedName": "Rugbyrama",
       "position": 17,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2. Baptiste Escoffre et Paul Bergès : Soyaux-Angoulême prolonge deux jeunes joueurs sur la durée",
@@ -2378,7 +2334,7 @@
       "feedName": "Rugbyrama",
       "position": 18,
       "firstSeen": "2026-12-20T14:30:29.810Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Un derby che non accontenta nessuno: 5 riflessioni su Zebre-Benetton",
@@ -2499,7 +2455,7 @@
       "feedName": "BBC Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Sarries suffer first defeat of season  - PWR round-up",
@@ -2510,7 +2466,7 @@
       "feedName": "BBC Rugby Union",
       "position": 2,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Wales flanker Botham faces Six Nations fitness race",
@@ -2521,7 +2477,7 @@
       "feedName": "BBC Rugby Union",
       "position": 6,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Quins' Furbank out with second head injury of season",
@@ -2532,7 +2488,7 @@
       "feedName": "BBC Rugby Union",
       "position": 13,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Smith joins Hearn's expanding rugby stable",
@@ -2565,7 +2521,7 @@
       "feedName": "The42",
       "position": 0,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Fast start helps Wolfhounds edge past Clovers in Cork",
@@ -2576,7 +2532,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 1,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Referee Cross handed first Men's Six Nations assignment",
@@ -2587,7 +2543,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 14,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Hansen inspires Connacht to long awaited win in England",
@@ -2598,7 +2554,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 25,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "“He’s got this thing about spraying our wine if Bath win the PREM” –  Bath back Tom de Glanville and former teammate Arthur Cordwell on their side hustle in sparkling wine",
@@ -2609,7 +2565,7 @@
       "feedName": "Rugby World",
       "position": 8,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Sale Sharks v Exeter Chiefs: Free streams for PREM Rugby’s Sunday clash",
@@ -2620,7 +2576,7 @@
       "feedName": "Rugby World",
       "position": 9,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Late Williams double act sinks Gwalia Lightning in cracking festive cracker",
@@ -2631,7 +2587,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Dominant Scots hand Wales U20 defeat at Hive Stadium",
@@ -2653,7 +2609,7 @@
       "feedName": "Americas Rugby News",
       "position": 0,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Serie A Elite Femminile, il 2026 si chiude con le vittorie di Volvera, Valsugana, Villorba e Torino",
@@ -2708,7 +2664,7 @@
       "feedName": "Rugbyrama",
       "position": 1,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Une touche magnifique, des sécateurs bien aiguisés : les statistiques marquantes de l&#039;exploit de Castres à Deflandre",
@@ -2719,7 +2675,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Grand entretien - \"Installer la France au sommet\", Olivier Lièvremont (Directeur Technique National de la FFR) dresse le bilan du rugby français",
@@ -2730,7 +2686,7 @@
       "feedName": "Rugbyrama",
       "position": 4,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Sifflez encore plus fort la prochaine fois\" : les huées de Deflandre, rarissimes mais \"méritées\" pour les Rochelais",
@@ -2741,7 +2697,7 @@
       "feedName": "Rugbyrama",
       "position": 6,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Pro D2 - Trois clubs de Pro D2 convoqués devant le gendarme financier, des décisions attendues prochainement ?",
@@ -2752,7 +2708,7 @@
       "feedName": "Rugbyrama",
       "position": 7,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Dix essais et 68 points encaissés : pourquoi la lourde défaite face à Bayonne à Jean-Dauger est historique pour Perpignan",
@@ -2763,7 +2719,7 @@
       "feedName": "Rugbyrama",
       "position": 10,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Commotions cérébrales - \"Est-ce que je verrai mes enfants grandir ?\" : l&#039;appel à l&#039;aide d’anciens rugbymen après leur revers judiciaire",
@@ -2774,7 +2730,7 @@
       "feedName": "Rugbyrama",
       "position": 14,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Vidéo. Top 14 - L&#039;exploit de Castres, un Classique plein de suspense... Le débrief de la 12e journée dans la Troisième Mi-Temps !",
@@ -2785,7 +2741,7 @@
       "feedName": "Rugbyrama",
       "position": 21,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Notre force réside avant tout dans le collectif\" : Toulon à la recherche du liant perdu",
@@ -2796,7 +2752,7 @@
       "feedName": "Rugbyrama",
       "position": 22,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Il est redevenu un athlète de haut niveau\" : Baptiste Couilloud, le retour d&#039;un emblème de Lyon",
@@ -2807,7 +2763,7 @@
       "feedName": "Rugbyrama",
       "position": 23,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Fédérale 1. Fédérale 2 - Castelnaudary tient bon, Bergerac fait fort... Les résultats des matchs en retard du week-end du 19 et 20 décembre",
@@ -2818,7 +2774,7 @@
       "feedName": "Rugbyrama",
       "position": 24,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Transferts. Après Nick Frost à Lyon, d’autres Wallabies comme Bell, Ikitau ou McDermott attendus en Europe",
@@ -2829,7 +2785,7 @@
       "feedName": "Rugbyrama",
       "position": 25,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - En faisant tomber le champion de France devant 60 000 spectateurs à Saint-Denis, le Stade français a rallumé la flamme",
@@ -2840,7 +2796,7 @@
       "feedName": "Rugbyrama",
       "position": 26,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"On est en train de retrouver notre niveau, je sais le potentiel de l&#039;équipe\" : Clermont a envoyé du jeu pour se sortir du piège montpelliérain",
@@ -2851,7 +2807,7 @@
       "feedName": "Rugbyrama",
       "position": 27,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"On a déposé les armes un peu vite\" : Vannes peut se bouffer les doigts d&#039;avoir laissé passer la victoire à l&#039;Arena...",
@@ -2862,7 +2818,7 @@
       "feedName": "Rugbyrama",
       "position": 28,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 -  \"Sur quelques actions, nos démons reviennent\" : pour Montpellier, un trou d&#039;air malheureux qui coûte cher contre Clermont",
@@ -2873,7 +2829,7 @@
       "feedName": "Rugbyrama",
       "position": 29,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Les espaces ont fini par s’ouvrir\" : face à Vannes, le Racing 92 a mis une heure à user et dix minutes à punir",
@@ -2884,7 +2840,7 @@
       "feedName": "Rugbyrama",
       "position": 30,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Ça nous met en grande difficulté\" : pour Perpignan, ce n’était pas le pied sur la pelouse de Bayonne",
@@ -2895,7 +2851,7 @@
       "feedName": "Rugbyrama",
       "position": 31,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Quand tu vois que les mecs franchissent en quasiment un temps de jeu...\" : Bayonne, le festival des cannes",
@@ -2906,7 +2862,7 @@
       "feedName": "Rugbyrama",
       "position": 32,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Il y avait une cassure dans leur alignement\" : comment le CO a survolé la partie contre La Rochelle en brillant dans le secteur aérien",
@@ -2917,7 +2873,7 @@
       "feedName": "Rugbyrama",
       "position": 33,
       "firstSeen": "2026-12-20T19:18:57.096Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"21-0 à remonter, c&#039;est trop délicat\" : pour Toulouse, rien ne sert de courir, il faut partir à point",
@@ -2961,7 +2917,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-20T23:30:43.444Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Impressionnante, la Section paloise terrasse l&#039;UBB sur la pelouse du stade Atlantique et conforte sa place de leader au classement",
@@ -2972,7 +2928,7 @@
       "feedName": "Rugbyrama",
       "position": 0,
       "firstSeen": "2026-12-20T23:30:43.444Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Les notes d&#039;UBB - Pau : Axel Despérès a tout cassé, Thomas Laclayat a impressionné, Hugo Reus était vraiment terne",
@@ -2983,7 +2939,7 @@
       "feedName": "Rugbyrama",
       "position": 1,
       "firstSeen": "2026-12-20T23:30:43.444Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Après la très grosse frayeur, Tanginoa Halaifonua va pouvoir rentrer chez lui ce lundi",
@@ -2994,7 +2950,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-20T23:30:43.444Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Burke signs new Saracens contract",
@@ -3038,7 +2994,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 13,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Y Cymry ifanc yn colli ar dir Yr Alban ar ddiwedd 2026",
@@ -3049,7 +3005,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Eagles-Bound Kriel Secures New MLR Contract",
@@ -3060,7 +3016,7 @@
       "feedName": "Americas Rugby News",
       "position": 2,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "World Rugby Cuts 2027 U20 Championship to Four-Round Knockout Format",
@@ -3071,7 +3027,7 @@
       "feedName": "Americas Rugby News",
       "position": 3,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Yacare Fires Up Its Engines",
@@ -3082,7 +3038,7 @@
       "feedName": "Americas Rugby News",
       "position": 4,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "XV de France - \"Il faut bien dire que le poste de pilier droit ne fait pas rêver\" : le désert du numéro 3",
@@ -3093,7 +3049,7 @@
       "feedName": "Rugbyrama",
       "position": 0,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Ça ressemble à une performance référence\", reconnaît Sébastien Piqueronies après la magnifique victoire de Pau à Bordeaux",
@@ -3104,7 +3060,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Les mauvaises nouvelles s&#039;enchaînent pour l&#039;UBB : \"vilaine blessure\" au plancher orbital pour Nicolas Depoortere, Yoram Moefana s&#039;est \"tordu bêtement le genou\"",
@@ -3115,7 +3071,7 @@
       "feedName": "Rugbyrama",
       "position": 4,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "XV de France - \"Le salaire médian doit être assez élevé\" : c&#039;est une bonne situation, pilier droit ?",
@@ -3126,7 +3082,7 @@
       "feedName": "Midi Olympique",
       "position": 3,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "XV de France - \"Nous avons un trou générationnel\" : que sont devenus les piliers droits champions du monde U20 ?",
@@ -3137,7 +3093,7 @@
       "feedName": "Midi Olympique",
       "position": 5,
       "firstSeen": "2026-12-21T05:34:09.668Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "PACNEWS SPORTS, 21 DECEMBER 2026",
@@ -3159,7 +3115,7 @@
       "feedName": "Planet Rugby",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Munster ease No.10 injury crisis with loan deal for ‘well-balanced’ international",
@@ -3170,7 +3126,7 @@
       "feedName": "Planet Rugby",
       "position": 1,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Finn Russell, Stormers' new 'ringmaster' and 'mucking about' Northampton – Who's hot and who's not",
@@ -3181,7 +3137,7 @@
       "feedName": "Planet Rugby",
       "position": 2,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Springboks' predicted Rugby World Cup squad: Rassie Erasmus to stick with the 'tried and tested'",
@@ -3192,7 +3148,7 @@
       "feedName": "Planet Rugby",
       "position": 3,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Finn Russell 'at the peak of his powers' as England bolters impress – PREM Rugby Team of the Week",
@@ -3236,7 +3192,7 @@
       "feedName": "BBC Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Baxter pleased Exeter 'turned up' in Saints draw",
@@ -3247,7 +3203,7 @@
       "feedName": "BBC Rugby Union",
       "position": 1,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Four festive derbies key for Welsh URC prospects",
@@ -3258,7 +3214,7 @@
       "feedName": "BBC Rugby Union",
       "position": 2,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Ex-Wales captain Dallavalle leaves Gloucester-Hartpury",
@@ -3269,7 +3225,7 @@
       "feedName": "BBC Rugby Union",
       "position": 3,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "New Zealand produce fine display to dispatch sloppy England",
@@ -3280,7 +3236,7 @@
       "feedName": "BBC Rugby Union",
       "position": 24,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Wales 40-10 Japan - highlights",
@@ -3291,7 +3247,7 @@
       "feedName": "BBC Rugby Union",
       "position": 25,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Lam's personal touch and the draw of Bristol - how Barrett became a Bear",
@@ -3302,7 +3258,7 @@
       "feedName": "BBC Rugby Union",
       "position": 26,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "'Not sustainable' - does rugby union have a long-haul travel problem?",
@@ -3313,7 +3269,7 @@
       "feedName": "BBC Rugby Union",
       "position": 27,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "A world-class winger - Louis Rees-Zammit 2.0",
@@ -3324,7 +3280,7 @@
       "feedName": "BBC Rugby Union",
       "position": 32,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby Union Weekly",
@@ -3335,7 +3291,7 @@
       "feedName": "BBC Rugby Union",
       "position": 36,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch: Ireland recover to beat Australia in London",
@@ -3346,7 +3302,7 @@
       "feedName": "BBC Rugby Union",
       "position": 38,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "France thrash Argentina to reach Nations Championship final",
@@ -3357,7 +3313,7 @@
       "feedName": "BBC Rugby Union",
       "position": 39,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "England beat New Zealand by record margin",
@@ -3368,7 +3324,7 @@
       "feedName": "BBC Rugby Union",
       "position": 40,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Highlights: Ireland hang on to beat South Africa",
@@ -3379,7 +3335,7 @@
       "feedName": "BBC Rugby Union",
       "position": 42,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "The making of Band Aid's iconic Christmas hit, 42 years on",
@@ -3390,7 +3346,7 @@
       "feedName": "BBC Rugby Union",
       "position": 43,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch: Sacha, the ‘astonishing’",
@@ -3401,7 +3357,7 @@
       "feedName": "SA Rugby Magazine",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rassie: Sometimes you must take on the system",
@@ -3412,7 +3368,7 @@
       "feedName": "SA Rugby Magazine",
       "position": 1,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Saffas Abroad: Bok scrummie gets snow experience",
@@ -3478,7 +3434,7 @@
       "feedName": "Rugby Asia 247",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Lion City Shield Announced For HSBC Singapore SVNS 2027",
@@ -3489,7 +3445,7 @@
       "feedName": "Rugby Asia 247",
       "position": 7,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Aggreko Announced as Official Temporary Energy Solutions Supplier for Rugby World Cups 2027 and 2029",
@@ -3522,7 +3478,7 @@
       "feedName": "The42",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "McBryde: Leinster can't brush over Sale loss",
@@ -3533,7 +3489,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 21,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Jackman: 'Classic' Munster win can kickstart campaign",
@@ -3544,7 +3500,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 22,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "All Blacks great Barrett agrees move to Bristol Bears",
@@ -3555,7 +3511,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 23,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Cullen: Sale defeat 'a dose of reality' for Leinster",
@@ -3566,7 +3522,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 24,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Connacht out to end English hoodoo in Exeter",
@@ -3577,7 +3533,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 28,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Ireland women's assistant Scaysbrook to join Coventry",
@@ -3588,7 +3544,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 41,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Nations Championship 2026: Official broadcasters, TV &#038; streaming guide",
@@ -3599,7 +3555,7 @@
       "feedName": "Rugby World",
       "position": 21,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Wales v Australia: Live stream Cardiff Nations Championship showdown for free",
@@ -3610,7 +3566,7 @@
       "feedName": "Rugby World",
       "position": 25,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Watch France v Argentina: Free streams, broadcasters for Saturday night Nations Championship match",
@@ -3621,7 +3577,7 @@
       "feedName": "Rugby World",
       "position": 26,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Ireland v South Africa: Free streams, TV channels for Dublin Nations Championship encounter",
@@ -3632,7 +3588,7 @@
       "feedName": "Rugby World",
       "position": 27,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Italy v Fiji free streams: How to watch today's Nations Championship 2026 fixture",
@@ -3643,7 +3599,7 @@
       "feedName": "Rugby World",
       "position": 28,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby World’s Top 50 Men's Rugby Players in the World: 10-6 – From the world's best placekicker to a two-time world player of the year",
@@ -3654,7 +3610,7 @@
       "feedName": "Rugby World",
       "position": 29,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Newport return to top of table in SRC with tough win at Bridgend",
@@ -3665,7 +3621,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Drovers on the march after avenging SRC double by Quins",
@@ -3676,7 +3632,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 1,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "RGC hit Cardiff with two late tries to make it back-to-back wins at Arms Park",
@@ -3687,7 +3643,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 2,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "At a Glance: Americas Rugby News Round Up",
@@ -3698,7 +3654,7 @@
       "feedName": "Americas Rugby News",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "California Legion to Host Mexico in Historic San Diego Exhibition",
@@ -3709,7 +3665,7 @@
       "feedName": "Americas Rugby News",
       "position": 2,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Serie A: i tabellini dell’ultimo turno",
@@ -3742,7 +3698,7 @@
       "feedName": "Rugbyrama",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Nous avons appris de ces trois dernières saisons\" : en déjouant les pronostics, Lyon est-il candidat crédible au dernier carré ?",
@@ -3753,7 +3709,7 @@
       "feedName": "Rugbyrama",
       "position": 2,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14. Notre XV de la 12e journée : Tani Vili en capitale, après la victoire du Stade Français face à Toulouse",
@@ -3764,7 +3720,7 @@
       "feedName": "Rugbyrama",
       "position": 3,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Le rugby ne joue-t-il pas avec ses limites ?\" : l&#039;opinion du \"Midol\" après un Stade français - Toulouse qui a choqué",
@@ -3775,7 +3731,7 @@
       "feedName": "Rugbyrama",
       "position": 4,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Transferts. Top 14. Toulouse : l&#039;entraîneur toulousain David Mélé proche de rejoindre une autre écurie de Top 14",
@@ -3786,7 +3742,7 @@
       "feedName": "Rugbyrama",
       "position": 6,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 / Transferts - Xan Mousques, Angus Staniforth... : les jeunes agitent le marché",
@@ -3797,7 +3753,7 @@
       "feedName": "Rugbyrama",
       "position": 8,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Nous avons été surclassés partout\", déclare Yannick Bru, dépité après la nette défaite de l&#039;UBB face à Pau à domicile",
@@ -3808,7 +3764,7 @@
       "feedName": "Rugbyrama",
       "position": 10,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Coly de Noël\" : l&#039;opinion du Midol après Bayonne - Perpignan, marqué par l&#039;entrée fracassante de la recrue Léo Coly",
@@ -3819,7 +3775,7 @@
       "feedName": "Rugbyrama",
       "position": 11,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Rugby à XIII - \"Très souvent, la deuxième saison est la plus dure\" : le compte à rebours a commencé au TO avant le début de la saison",
@@ -3830,7 +3786,7 @@
       "feedName": "Rugbyrama",
       "position": 12,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "TOP 14 - Pau fait la course en tête, la compétition s&#039;intensifie avant un week-end de boxing day électrique",
@@ -3841,7 +3797,7 @@
       "feedName": "Rugbyrama",
       "position": 13,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Toujours dur de défendre un maul à cinq mètres\" : le récit de l&#039;intérieur après l&#039;essai de l&#039;Aviron \"à la sud-africaine\"",
@@ -3852,7 +3808,7 @@
       "feedName": "Rugbyrama",
       "position": 14,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Premiership - Après le Leinster, Leicester est aussi passé à la casserole : la magnifique semaine de Sale",
@@ -3863,7 +3819,7 @@
       "feedName": "Rugbyrama",
       "position": 15,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Le Lou aime enfin défendre\" : l&#039;opinion du Midol après Lyon - Toulon",
@@ -3874,7 +3830,7 @@
       "feedName": "Rugbyrama",
       "position": 16,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Annonce. Le Midi Olympique s&#039;adapte aux fêtes : exceptionnellement, votre journal sera en kiosque dès jeudi matin !",
@@ -3885,7 +3841,7 @@
       "feedName": "Rugbyrama",
       "position": 17,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - En gagnant son troisième match de la saison loin du Hameau, la Section paloise patrouille en France",
@@ -3896,7 +3852,7 @@
       "feedName": "Rugbyrama",
       "position": 18,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - Une touche qui déraille, des blessés et une lourde défaite : pour l&#039;UBB, quand rien ne va…",
@@ -3907,7 +3863,7 @@
       "feedName": "Rugbyrama",
       "position": 19,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"La conquête, c’est l’école de l’humilité\" : Gauthier Maravat s’envole, le CO décolle à La Rochelle",
@@ -3918,7 +3874,7 @@
       "feedName": "Rugbyrama",
       "position": 20,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"L’avenir, au(x) stade(s) de l’illusion\" : l&#039;opinion du Midol après l&#039;UBB - Pau joué au stade Atlantique, antre du club de football de Bordeaux",
@@ -3929,7 +3885,7 @@
       "feedName": "Rugbyrama",
       "position": 21,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Transferts. Top 14. Clermont : Thibaud Lanen conservé, les prospections continuent pour le staff",
@@ -3940,7 +3896,7 @@
       "feedName": "Rugbyrama",
       "position": 22,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "XV de France - \"Laissez-les jouer\" : l&#039;édito du lundi 21 décembre sur les piliers droits des Bleus",
@@ -3951,7 +3907,7 @@
       "feedName": "Midi Olympique",
       "position": 15,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Verso la Rugby World Cup 2027: tutti i debuttanti a livello internazionale nel 2026",
@@ -3962,7 +3918,7 @@
       "feedName": "OnRugby",
       "position": 0,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "URC: in Sudafrica, tutti pazzi per Lleyton Davids",
@@ -3973,7 +3929,7 @@
       "feedName": "OnRugby",
       "position": 1,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Da Todaro (che può fare anche il centro) a Pani: ecco l'Italia che si sta ritrovando per il Sei Nazioni",
@@ -3984,7 +3940,7 @@
       "feedName": "OnRugby",
       "position": 2,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "E se Henry Pollock diventasse un trequarti? \"Ha avuto un impatto incredibile. Può giocarci di nuovo\"",
@@ -3995,7 +3951,7 @@
       "feedName": "OnRugby",
       "position": 3,
       "firstSeen": "2026-12-21T15:10:06.492Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Serie A Elite: gioia Rovigo, orgoglio Fiamme. Le dichiarazioni dei protagonisti dopo la settima giornata",
@@ -4050,7 +4006,7 @@
       "feedName": "Planet Rugby",
       "position": 0,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Carlos Spencer's 'tough' verdict on All Blacks' campaign as he reveals his thoughts on Dave Rennie",
@@ -4061,7 +4017,7 @@
       "feedName": "Planet Rugby",
       "position": 1,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "England great slams Springboks fans' 'Trumpian tendency' as he reveals his 'Christmas wishes'",
@@ -4072,7 +4028,7 @@
       "feedName": "Planet Rugby",
       "position": 2,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Byrne joins Castres on loan for rest of season",
@@ -4083,7 +4039,7 @@
       "feedName": "BBC Rugby Union",
       "position": 3,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "McFarland 'excited' by Kingston Park renovation",
@@ -4094,7 +4050,7 @@
       "feedName": "BBC Rugby Union",
       "position": 4,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Munster sign fly-half Thompson on short-term deal",
@@ -4105,7 +4061,7 @@
       "feedName": "BBC Rugby Union",
       "position": 6,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Christmas clean sweep for the Irish provinces in the URC",
@@ -4116,7 +4072,7 @@
       "feedName": "The42",
       "position": 0,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Jansen ruled out of Connacht's interpros with knee injury",
@@ -4127,7 +4083,7 @@
       "feedName": "The42",
       "position": 1,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Munster sign out-half Thompson on a short-term deal",
@@ -4138,7 +4094,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 0,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Cullen not keen on sending out-halves on loan to Munster",
@@ -4149,7 +4105,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 12,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "United Rugby Championship Round 7: All You Need to Know",
@@ -4160,7 +4116,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 13,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Dau gais hwyr Dryhurst-Jones yn hawlio buddugoliaeth hwyr i RGC ar Barc yr Arfau",
@@ -4171,7 +4127,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 0,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Llanymddyfri’n ennill gêm ddarbi Dyffryn Tywi",
@@ -4182,7 +4138,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 1,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Casnewydd yn camu’n ôl i frig Super Rygbi Cymru",
@@ -4193,7 +4149,7 @@
       "feedName": "Welsh Rugby Union",
       "position": 2,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Chile Book Three Match European Tour for February 2027",
@@ -4204,7 +4160,7 @@
       "feedName": "Americas Rugby News",
       "position": 0,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Wales unearth raft of future stars as 14 players namechecked by coach who knows",
@@ -4248,7 +4204,7 @@
       "feedName": "Rugbyrama",
       "position": 0,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "La crème de la crème - Jiuta Wainiqolo, Théo Attissogbe, Louis Bielle-Biarrey : votez pour le plus bel essai de l&#039;année 2026",
@@ -4259,7 +4215,7 @@
       "feedName": "Rugbyrama",
       "position": 1,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 / Pro D2 - Le top des déclas : Ronan O&#039;Gara (La Rochelle) en colère froide, Jean-Baptiste Aldigé (Nice) fier de son équipe, Ugo Mola (Toulouse) inquiet pour Barassi...",
@@ -4270,7 +4226,7 @@
       "feedName": "Rugbyrama",
       "position": 6,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Transferts / Top 14 - \"Tout mettre en œuvre pour contribuer au maintien dans l’élite d’un club historique\" : l&#039;international irlandais Ross Byrne est officiellement arrivé à Castres",
@@ -4281,7 +4237,7 @@
       "feedName": "Rugbyrama",
       "position": 12,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Top 14 - \"Breizh power à Nanterre\" : l’opinion du Midol après Racing 92 - Vannes sur la ferveur des supporters bretons",
@@ -4292,7 +4248,7 @@
       "feedName": "Rugbyrama",
       "position": 13,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Nationale - \"On a été inarrêtables ce soir\" : le grand bond d’Orléans, qui a réalisé sa meilleure prestation de la saison contre Albi",
@@ -4303,7 +4259,7 @@
       "feedName": "Rugbyrama",
       "position": 14,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Nationale - \"Il n’y avait pas de caractère dans cette équipe\" : le manager d&#039;Albi Kévin Boulogne remonté après la défaite à Orléans",
@@ -4314,7 +4270,7 @@
       "feedName": "Rugbyrama",
       "position": 15,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Argentina, capitan Montoya striglia i suoi: \"Questo 2026? Ci sono mancate tante cose&#8230;\"",
@@ -4325,7 +4281,7 @@
       "feedName": "OnRugby",
       "position": 0,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Serie A Elite: gli highlights della 7a giornata della regular season",
@@ -4336,7 +4292,7 @@
       "feedName": "OnRugby",
       "position": 1,
       "firstSeen": "2026-12-21T22:37:10.584Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "JRLO 2026-2027 Round 2 Preview",
@@ -4347,7 +4303,7 @@
       "feedName": "Rugby Asia 247",
       "position": 2,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Munster overcome Scarlets and monsoon conditions in Cork",
@@ -4358,7 +4314,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 9,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Ulster rack up eight tries in rout of Ospreys",
@@ -4369,7 +4325,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 10,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "URC: Munster 10-0 Scarlets recap",
@@ -4380,7 +4336,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 11,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Baloucoune boost for Ulster, injury concerns at hooker",
@@ -4391,7 +4347,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 18,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Off-colour Leinster undone by committed Sale gameplan",
@@ -4402,7 +4358,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 19,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Henshaw: Losses 'sting harder' later in career",
@@ -4413,7 +4369,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 20,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Erasmus: 'Weird' ban punishing South Africa, not me",
@@ -4424,7 +4380,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 21,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Cullen backs 'brilliant' McNamara to be a success",
@@ -4435,7 +4391,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 37,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Teams: Returning Sheehan starts at eight for Leinster",
@@ -4446,7 +4402,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 38,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Champions Cup Round 2: All You Need to Know",
@@ -4457,7 +4413,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 39,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Brain injuries case thrown out by judges",
@@ -4468,7 +4424,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 40,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Lenihan: Format and calendar is hurting Champions Cup",
@@ -4479,7 +4435,7 @@
       "feedName": "RTÉ Sport Rugby",
       "position": 41,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Has social media helped or hindered rugby? Paul Williams weighs up whether the world of online is poisoning our sport",
@@ -4490,7 +4446,7 @@
       "feedName": "Rugby World",
       "position": 3,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "\"You have to learn to leave personal friendships at the door when game day arrives\" – England's Ollie Chessum on club rivalries, leadership and his new passion for clay pigeon shooting",
@@ -4501,7 +4457,7 @@
       "feedName": "Rugby World",
       "position": 4,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Stade Français vs Northampton Saints: Free streams for Friday night Champions Cup clash",
@@ -4512,7 +4468,7 @@
       "feedName": "Rugby World",
       "position": 6,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "How to watch Champions Cup rugby: TV &#038; streaming guide for 2026-27 tournamement",
@@ -4523,7 +4479,7 @@
       "feedName": "Rugby World",
       "position": 7,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "Al via la seconda edizione del Corso Responsabile Sviluppo Club",
@@ -4622,7 +4578,7 @@
       "feedName": "Islands Business",
       "position": 0,
       "firstSeen": "2026-12-22T03:54:51.040Z",
-      "lastSeen": "2026-12-22T03:54:51.040Z"
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     },
     {
       "title": "PACNEWS SPORTS, 22 DECEMBER 2026",
@@ -4634,6 +4590,424 @@
       "position": 1,
       "firstSeen": "2026-12-22T03:54:51.040Z",
       "lastSeen": "2026-12-22T03:54:51.040Z"
+    },
+    {
+      "title": "Ex-England international claims medic 'cut me with a razor blade' after being knocked out in order to continue playing",
+      "link": "https://www.planetrugby.com/news/ex-england-international-claims-medic-cut-me-with-a-razor-blade-after-being-knocked-out-in-order-to-continue-playing",
+      "desc": "The former England player has made a serious accusation amid his ongoing fight against rugby's authorities over brain injuries.",
+      "date": "Tue, 22 Dec 2026 11:18:11 +0000",
+      "feedId": "planetrugby",
+      "feedName": "Planet Rugby",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Rassie Erasmus and the Springboks have World Cup credit, but it's running out",
+      "link": "https://www.planetrugby.com/news/rassie-erasmus-and-the-springboks-have-world-cup-credit-but-its-running-out",
+      "desc": "Rassie Erasmus has won two World Cups with the Springboks, but James While argues that the credit they bought him is running out.",
+      "date": "Tue, 22 Dec 2026 10:13:37 +0000",
+      "feedId": "planetrugby",
+      "feedName": "Planet Rugby",
+      "position": 1,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "British and Irish Lions confirm 'pivotal' appointment after 'robust' global search",
+      "link": "https://www.planetrugby.com/news/british-and-irish-lions-confirm-pivotal-appointment-after-robust-global-search",
+      "desc": "The appointment comes less than a year out from the inaugural women's tour to New Zealand.",
+      "date": "Tue, 22 Dec 2026 09:42:53 +0000",
+      "feedId": "planetrugby",
+      "feedName": "Planet Rugby",
+      "position": 2,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Ex-Irish ref boss: Officials 'fell' for Jamison Gibson-Park's 'unlawful sleight of hand' in controversial incident",
+      "link": "https://www.planetrugby.com/news/ex-irish-ref-boss-officials-fell-for-jamison-gibson-parks-unlawful-sleight-of-hand-in-leinster-v-glasgow",
+      "desc": "Glasgow Warriors were controversially denied a try in the URC clash against Leinster at the weekend.",
+      "date": "Tue, 22 Dec 2026 09:23:20 +0000",
+      "feedId": "planetrugby",
+      "feedName": "Planet Rugby",
+      "position": 3,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Brian Moore's ideas to fix the scrum as England great raises topic which World Rugby 'denies'",
+      "link": "https://www.planetrugby.com/news/brian-moores-ideas-to-fix-the-scrum-as-england-great-raises-topic-which-world-rugby-denies",
+      "desc": "The former England hooker, who knows a fair bit about scrummaging, has some proposals for World Rugby.",
+      "date": "Tue, 22 Dec 2026 08:23:26 +0000",
+      "feedId": "planetrugby",
+      "feedName": "Planet Rugby",
+      "position": 4,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "All Blacks: Dave Rennie leaves promising stars sidelined in predicted World Cup squad",
+      "link": "https://www.planetrugby.com/news/all-blacks-2027-rugby-world-cup-predicted-squad-who-dave-rennie-will-pick",
+      "desc": "The 2027 World Cup is less than a year away, and coaches will be starting to think about which players they want on next year's flight to Australia.",
+      "date": "Tue, 22 Dec 2026 07:02:16 +0000",
+      "feedId": "planetrugby",
+      "feedName": "Planet Rugby",
+      "position": 5,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Springboks: Rassie Erasmus reveals the 'important' quality he looks for in a captain",
+      "link": "https://www.planetrugby.com/news/springboks-rassie-erasmus-reveals-the-important-quality-he-looks-for-in-a-captain",
+      "desc": "Rassie Erasmus has given an insight into the Springboks' captaincy and revealed the \"important\" quality which he looks for in his players with regards to leadership.",
+      "date": "Tue, 22 Dec 2026 06:59:16 +0000",
+      "feedId": "planetrugby",
+      "feedName": "Planet Rugby",
+      "position": 6,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Eight-try Ulster thrash Ospreys in Belfast",
+      "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cwy7r7kjvlxvo?at_medium=RSS&at_campaign=rss",
+      "desc": "Ulster cruise to a third consecutive win in all competitions as they ran in eight tries in a hugely impressive bonus-point win over Ospreys in Belfast.",
+      "date": "Fri, 18 Dec 2026 22:07:28 GMT",
+      "feedId": "bbc",
+      "feedName": "BBC Rugby Union",
+      "position": 17,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Munster grind out win against determined Scarlets",
+      "link": "https://www.bbc.co.uk/sport/rugby-union/articles/c6qx5x8229jdo?at_medium=RSS&at_campaign=rss",
+      "desc": "Munster extend their winning streak over Scarlets to nine matches by grinding out a 10-0 win in appalling Cork conditions.",
+      "date": "Fri, 18 Dec 2026 21:59:15 GMT",
+      "feedId": "bbc",
+      "feedName": "BBC Rugby Union",
+      "position": 19,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "‘Sacha in that 15 jersey is a monster’",
+      "link": "https://www.sarugbymag.co.za/sacha-15-jersey-monster/",
+      "desc": "Sacha Feinberg-Mngomezulu’s latest outing at fullback has prompted Steven Kitshoff and Trevor Nyakane to make a case for him to play there permanently, for club and country.\nThe post ‘Sacha in that 15 jersey is a monster’ appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 11:06:21 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "FREE DIGI-MAG: SA stars light up Europe",
+      "link": "https://www.sarugbymag.co.za/free-digi-mag-sa-stars-light-europe/",
+      "desc": "The new issue of SA Rugby magazine looks at the star power South Africa brings to the Investec Champions Cup.\nThe post FREE DIGI-MAG: SA stars light up Europe appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 10:00:35 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 1,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Watch: Stormers, Lions a thrill a minute",
+      "link": "https://www.sarugbymag.co.za/watch-stormers-lions-thrill-minute/",
+      "desc": "Four tries in a breathtaking period of the round-seven URC derby in Cape Town included two from Lleyton ‘Robertson Express’ Davids, who completed his hat-trick.\nThe post Watch: Stormers, Lions a thrill a minute appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 08:11:16 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 2,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "SA Rugby’s Christmas message",
+      "link": "https://www.sarugbymag.co.za/sa-rugbys-christmas-message/",
+      "desc": "SA Rugby president MARK ALEXANDER thanks South African rugby fans for their unwavering support through a year of triumph and adversity.\nThe post SA Rugby’s Christmas message appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 06:50:57 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 3,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Cake, carnage and king of dark arts",
+      "link": "https://www.sarugbymag.co.za/cake-carnage-and-the-king-of-the-dark-arts/",
+      "desc": "In a game that tends to reward the spectacular, Ox Nché’s relentless excellence made him South Africa’s best player in 2026, writes CLINTON VAN DER BERG.\nThe post Cake, carnage and king of dark arts appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 04:05:39 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 4,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Moore: Bok fans must stop blame game",
+      "link": "https://www.sarugbymag.co.za/moore-bok-fans-must-stop-blame-game/",
+      "desc": "Former England hooker Brian Moore has taken aim at Springbok supporters for their \"Trumpian tendency\" to blame match officials for defeats.\nThe post Moore: Bok fans must stop blame game appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 04:03:45 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 5,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Watch: Biggest brain fades of 2026",
+      "link": "https://www.sarugbymag.co.za/watch-biggest-brain-fades-2026/",
+      "desc": "Warrick Gelant gifting Jaco Williams a try features in this compilation of “What was he thinking?” moments from 2026.\nThe post Watch: Biggest brain fades of 2026 appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 04:00:48 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 6,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Match-fit at 45: A busy rugby dad’s three-session week",
+      "link": "https://www.sarugbymag.co.za/match-fit-45-busy-rugby-dads-three-session-week/",
+      "desc": "You can't have two hours in the gym and you don't need them. Here's how to rebuild strength, lungs and legs between the school run, the touchline and the Saturday braai.\nThe post Match-fit at 45: A busy rugby dad’s three-session week appeared first on SA Rugby magazine.",
+      "date": "Tue, 22 Dec 2026 03:55:32 +0000",
+      "feedId": "sarugbymag",
+      "feedName": "SA Rugby Magazine",
+      "position": 7,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Rugby India Elects New Board – Nasser Hussain Wins Presidential Vote",
+      "link": "https://www.rugbyasia247.com/rugby-india-elects-new-board-nasser-hussain-wins-presidential-vote/",
+      "desc": "On the 20th of December, 2026, the Rugby India election results confirmed a change in the presidency as former captain and CEO Nasser Hussain beat Rahul Bose to the seat held by Bose over the previous cycle, as well as [&#8230;]\nThe post Rugby India Elects New Board – Nasser Hussain Wins Presidential Vote appeared first on RugbyAsia247.",
+      "date": "Tue, 22 Dec 2026 09:39:34 +0000",
+      "feedId": "rugbyasia247",
+      "feedName": "Rugby Asia 247",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "HSBC SVNS 2 2027 Details Confirmed",
+      "link": "https://www.rugbyasia247.com/hsbc-svns-2-2027-details-confirmed/",
+      "desc": "Just like last season, Nairobi, Montevideo and São Paulo will once again host HSBC SVNS 2 2027 legs, but this time they will take place between January and February. The China women and Hong Kong China men have qualified from [&#8230;]\nThe post HSBC SVNS 2 2027 Details Confirmed appeared first on RugbyAsia247.",
+      "date": "Mon, 21 Dec 2026 02:36:48 +0000",
+      "feedId": "rugbyasia247",
+      "feedName": "Rugby Asia 247",
+      "position": 2,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "The Best Social 2027 Rugby Tournaments In Asia",
+      "link": "https://www.rugbyasia247.com/the-best-social-2027-rugby-tournaments-in-asia/",
+      "desc": "We have seen a steady growth in the number of social rugby tournaments in Asia, and although geopolitical issues and rising flight costs have deterred some international teams from touring as much as they did in the past, the annual [&#8230;]\nThe post The Best Social 2027 Rugby Tournaments In Asia appeared first on RugbyAsia247.",
+      "date": "Sun, 20 Dec 2026 04:48:36 +0000",
+      "feedId": "rugbyasia247",
+      "feedName": "Rugby Asia 247",
+      "position": 4,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Connacht finding their form at just the right time",
+      "link": "https://www.rte.ie/sport/rugby/2026/1221/1603719-connacht-finding-their-form-at-just-the-right-time/",
+      "desc": "Connacht are a team finding some rhythm at this stage of the season, showing some real grit and making themselves hard to beat.",
+      "date": "Mon, 21 Dec 2026 21:09:49 +0000",
+      "feedId": "rte",
+      "feedName": "RTÉ Sport Rugby",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Swannack hat trick keeps reigning champions flying high in Admiral Prem",
+      "link": "https://www.wru.wales/2026/12/swannack-hat-trick-keeps-reigning-champions-flying-high-in-admiral-prem/",
+      "desc": "Reigning champions Merthyr bounced back from their home defeat by Admiral Premiership title rivals Bargoed by scoring eight tries on their way to a 54-24 bonus-point victory at Ystrad Rhondda. Full back Cole Swannack helped himself to a hat trick, with one try apiece for loosehead prop Travis Hawkins, scrum half Daf Land, wing Harry [&#8230;]",
+      "date": "Tue, 22 Dec 2026 06:57:16 +0000",
+      "feedId": "wru",
+      "feedName": "Welsh Rugby Union",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Carbonero Name Coaching Staff for Super Rugby Americas 2027",
+      "link": "https://www.americasrugbynews.com/2026/12/18/carbonero-name-coaching-staff-for-super-rugby-americas-2027/",
+      "desc": "Uruguay's professional rugby team, Peñarol has confirmed a new coaching staff for Super Rugby Americas 2027. The continent’s most successful club will compete with Diego \"Pollo\" Lamelas at the helm of the team. Peñarol is focusing on an improved campaign from 2026. The Uruguayans are eyeing being title contenders again. True to its history and &#8230;\nThe post Carbonero Name Coaching Staff for Super Rugby Americas 2027 appeared first on Americas Rugby News.",
+      "date": "Sat, 19 Dec 2026 00:58:21 +0000",
+      "feedId": "americasrugbynews",
+      "feedName": "Americas Rugby News",
+      "position": 4,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Six Nations 2027 fixtures as Wales get boost and BBC given just five matches",
+      "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/six-nations-2027-fixtures-wales-35089315",
+      "desc": "The 2027 Six Nations fixtures see Wales play two home matches and three away games",
+      "date": "Tue, 22 Dec 2026 10:35:53 +0000",
+      "feedId": "walesonline",
+      "feedName": "WalesOnline",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Top 14. \"Numéro 9, premier attaquant\" : la chronique tactique de Patrice Lagisquet",
+      "link": "https://www.rugbyrama.fr/2026/12/22/top-14-numero-9-premier-attaquant-la-chronique-tactique-de-patrice-lagisquet-13714129.php",
+      "desc": "Après les matchs du week-end, notre chroniqueur Patrice Lagisquet a souhaité s’attarder sur l’importance stratégique et technique des meilleurs demis de mêlée du Top 14, dont l’influence sur le jeu offensif de leurs...",
+      "date": "Tue, 22 Dec 2026 08:03:37 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Pro D2 - Strachan meilleur réalisateur, 77,8 % de réussite en moyenne face aux perches, Rasaku intenable : les statistiques marquantes de la phase aller",
+      "link": "https://www.rugbyrama.fr/2026/12/22/pro-d2-strachan-meilleur-realisateur-beziers-inoffensif-778-de-reussite-en-moyenne-face-aux-perches-les-statistiques-marquantes-de-la-phase-aller-13713172.php",
+      "desc": "La Pro D2 s&#039;est mise en pause après la quinzième journée qui a livré plusieurs surprises. On s&#039;est plongés dans les statistiques marquantes de ce début de saison.",
+      "date": "Tue, 22 Dec 2026 11:39:46 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 2,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Top 14 - \"De la joie juvénile d’Andy Timo aux pleurs de Jules Favre, la passion comme on l’aime\" : l&#039;opinion du Midol après La Rochelle - Castres",
+      "link": "https://www.rugbyrama.fr/2026/12/22/top-14-de-la-joie-juvenile-dandy-timo-aux-pleurs-de-jules-favre-la-passion-comme-on-laime-lopinion-du-midol-apres-la-rochelle-castres-13712446.php",
+      "desc": "Héroïques, les féminines du Stade rochelais ont décroché leur première victoire au bout du suspense, sous les yeux d’Andy Timo, particulièrement ravi. Au coup de sifflet final, Jules Favre, bientôt double centurion,...",
+      "date": "Tue, 22 Dec 2026 09:01:02 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 3,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "\"Les professionnels sont presque plus impressionnés que les \"amateurs\" : au Dejeps, le mélange enrichissant des futurs entraîneurs",
+      "link": "https://www.rugbyrama.fr/2026/12/22/les-professionnels-sont-presque-plus-impressionnes-que-les-amateurs-au-dejeps-le-melange-enrichissant-des-futurs-entraineurs-13713530.php",
+      "desc": "Chaque année, le Creps de Bordeaux accueille les techniciens de demain - pros ou amateurs - qui souhaitent valider le DEJEPS. Enrichissant !",
+      "date": "Tue, 22 Dec 2026 12:21:02 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 15,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Régionale 3 - \"C’est une des meilleures choses qui puisse arriver au club\" : treize ans après, Menton relève la tête",
+      "link": "https://www.rugbyrama.fr/2026/12/22/regionale-3-cest-une-des-meilleures-choses-qui-puisse-arriver-au-club-treize-ans-apres-menton-releve-la-tete-13713532.php",
+      "desc": "Régionale 3 - Nouveau président, retour de l’équipe senior, aménagement prévu autour de son stade, Menton est sur une bonne dynamique après quelques turbulences internes.",
+      "date": "Tue, 22 Dec 2026 11:31:03 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 16,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Pro D2 - \"Raccrocher sans trop avoir de pépins physiques et ne pas faire l’année de trop\", le troisième ligne de Biarritz, Alban Placines, annonce sa retraite",
+      "link": "https://www.rugbyrama.fr/2026/12/22/pro-d2-raccrocher-sans-trop-avoir-de-pepins-physiques-et-ne-pas-faire-lannee-de-trop-le-troisieme-ligne-de-biarritz-alban-placines-annonce-sa-retraite-13715621.php",
+      "desc": "Dans un entretien accordé à Sud Ouest, le troisième ligne de Biarritz, Alban Placines a annoncé mettre un terme à sa carrière à l&#039;issue de la saison. Il explique les raisons de ce choix.",
+      "date": "Tue, 22 Dec 2026 11:22:37 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 17,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Fédérale 2 - \"Notre ambition est de figurer dans le haut du panier de la prochaine Nationale 3\" : le Rheu, un titre et des ambitions",
+      "link": "https://www.rugbyrama.fr/2026/12/22/federale-2-notre-ambition-est-de-figurer-dans-le-haut-du-panier-de-la-prochaine-nationale-3-le-rheu-un-titre-et-des-ambitions-13713533.php",
+      "desc": "Fédérale 2 - Invaincus lors de la phase aller, les Bretons du Rheu sont champions d’automne de la division.",
+      "date": "Tue, 22 Dec 2026 11:12:03 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 18,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Fédérale 2 - \"Pendant un an, j’étais en Australie auprès des clubs de NRL\" : le nouveau défi de Rémy Marginet à Corbières XV",
+      "link": "https://www.rugbyrama.fr/2026/12/22/federale-2-pendant-un-an-jetais-en-australie-aupres-des-clubs-de-nrl-le-nouveau-defi-de-remy-marginet-a-corbieres-xv-13713531.php",
+      "desc": "Fédérale 2 - Rémy Marginet a arpenté les pelouses treizistes. il vient de signer à Corbières XV et souhaite mener le club au niveau supérieur.",
+      "date": "Tue, 22 Dec 2026 10:19:02 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 19,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Élite 1 féminine - \"On retient la victoire parce qu’il fallait gagner\" : pour Bobigny, première à l’extérieur sur la pelouse de Lyon",
+      "link": "https://www.rugbyrama.fr/2026/12/22/elite-1-feminine-on-retient-la-victoire-parce-quil-fallait-gagner-pour-bobigny-premiere-a-lexterieur-sur-la-pelouse-de-lyon-13713534.php",
+      "desc": "À la peine en ce début de saison, les Balbyniennes ont remporté leur première victoire à l’extérieur en s’imposant à Lyon. Un succès qui ne masque toutefois pas des carences qu’il va falloir combler.",
+      "date": "Tue, 22 Dec 2026 10:03:02 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 20,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Philippe Saint-André raconte ses souvenirs rugbystiques : un cadeau parfait sous le sapin",
+      "link": "https://www.rugbyrama.fr/2026/12/22/philippe-saint-andre-raconte-ses-souvenirs-rugbystiques-un-cadeau-parfait-sous-le-sapin-13715535.php",
+      "desc": "À l’approche de ses 60 ans, Philippe Saint-André se livre dans un ouvrage où l’ancien capitaine et sélectionneur du XV de France revisite sa vie de rugbyman. Un voyage aux quatre coins du monde, truffé d’anecdotes, de...",
+      "date": "Tue, 22 Dec 2026 09:20:08 +0100",
+      "feedId": "rugbyrama",
+      "feedName": "Rugbyrama",
+      "position": 21,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "All Blacks, Carlos Spencer senza mezzi termini: \"Non una grande annata, c'è un po' di lavoro da fare\"",
+      "link": "https://www.onrugby.it/2026/12/22/all-blacks-carlos-spencer-senza-mezzi-termini-non-una-grande-annata-ce-un-po-di-lavoro-da-fare/",
+      "desc": "L'ex apertura neozelandese parla chiaro e dice la sua anche su Dave Rennie\nL'articolo All Blacks, Carlos Spencer senza mezzi termini: \"Non una grande annata, c'è un po' di lavoro da fare\" sembra essere il primo su On Rugby.",
+      "date": "Tue, 22 Dec 2026 11:00:26 +0000",
+      "feedId": "onrugby",
+      "feedName": "OnRugby",
+      "position": 0,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Ritiro dalla scena internazionale dopo la Rugby World Cup 2027? Siya Kolisi ha le idee chiare",
+      "link": "https://www.onrugby.it/2026/12/22/ritiro-dalla-scena-internazionale-dopo-la-rugby-world-cup-2027-siya-kolisi-ha-le-idee-chiare/",
+      "desc": "Le parole del capitano del Sudafrica in merito ad un possibile addio alla maglia degli Springboks\nL'articolo Ritiro dalla scena internazionale dopo la Rugby World Cup 2027? Siya Kolisi ha le idee chiare sembra essere il primo su On Rugby.",
+      "date": "Tue, 22 Dec 2026 10:10:27 +0000",
+      "feedId": "onrugby",
+      "feedName": "OnRugby",
+      "position": 1,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Nigel Owens elegge i migliori 5 capitani mai arbitrati. Al primo posto una sorpresa: non c'è Richie McCaw",
+      "link": "https://www.onrugby.it/2026/12/22/nigel-owens-elegge-i-migliori-5-capitani-mai-arbitrati-al-primo-posto-una-sorpresa-non-ce-richie-mccaw/",
+      "desc": "L'ex arbitro gallese ha stilato una speciale classifica: lo storico leader degli All Blacks è sul gradino più basso del podio\nL'articolo Nigel Owens elegge i migliori 5 capitani mai arbitrati. Al primo posto una sorpresa: non c'è Richie McCaw sembra essere il primo su On Rugby.",
+      "date": "Tue, 22 Dec 2026 09:19:32 +0000",
+      "feedId": "onrugby",
+      "feedName": "OnRugby",
+      "position": 2,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
+    },
+    {
+      "title": "Serie A Elite, Petrarca rinasce sotto il diluvio: \"Reazione super, passeremo un Natale tranquillo\"",
+      "link": "https://www.onrugby.it/2026/12/22/serie-a-elite-petrarca-rinasce-sotto-il-diluvio-reazione-super-passeremo-un-natale-tranquillo/",
+      "desc": "Le parole di coach Victor Jimenez, tecnico patavino, soddisfatto dopo la vittoria contro le Fiamme Oro\nL'articolo Serie A Elite, Petrarca rinasce sotto il diluvio: \"Reazione super, passeremo un Natale tranquillo\" sembra essere il primo su On Rugby.",
+      "date": "Tue, 22 Dec 2026 08:32:21 +0000",
+      "feedId": "onrugby",
+      "feedName": "OnRugby",
+      "position": 3,
+      "firstSeen": "2026-12-22T11:31:56.878Z",
+      "lastSeen": "2026-12-22T11:31:56.878Z"
     }
   ]
 }
