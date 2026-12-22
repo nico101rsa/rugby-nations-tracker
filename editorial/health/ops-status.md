@@ -18,8 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Japan — same lead story since Sat 19 Dec, first run as "Kintetsu Liners continue investigation into Akira Ioane street fight allegations" — the novelty gate did NOT flag the latest edition
-- New Zealand — same lead story since Sun 20 Dec, first run as "David Kirk confirms Dave Rennie faced 'serious examination' over 2026 results" — the novelty gate flagged the latest edition and published anyway
+- Australia — same lead story since Mon 21 Dec, first run as "Angus Bell and Tate McDermott among Wallabies targeted by European clubs" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
@@ -31,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Tue 22 Dec 2026, 14:18 AEDT — repeat leads: Australia
 - Mon 21 Dec 2026, 12:14 AEDT — repeat leads: Japan, New Zealand
 - Sun 20 Dec 2026, 11:54 AEDT — repeat leads: Japan
 - Sat 19 Dec 2026, 12:14 AEDT — repeat leads: Argentina, Japan
