@@ -19,6 +19,7 @@ _All times Sydney time._
 **Repeat leads**
 
 - Australia — same lead story since Mon 21 Dec, first run as "Angus Bell and Tate McDermott among Wallabies targeted by European clubs" — the novelty gate flagged the latest edition and published anyway
+- Italy — same lead story since Tue 22 Dec, first run as "Edoardo Todaro’s versatility at centre presents new options for Gonzalo Quesada" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
@@ -30,6 +31,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Wed 23 Dec 2026, 13:15 AEDT — repeat leads: Australia, Italy
 - Tue 22 Dec 2026, 14:18 AEDT — repeat leads: Australia
 - Mon 21 Dec 2026, 12:14 AEDT — repeat leads: Japan, New Zealand
 - Sun 20 Dec 2026, 11:54 AEDT — repeat leads: Japan
