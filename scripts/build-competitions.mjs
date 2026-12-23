@@ -37,7 +37,8 @@
 // then false. `pool` is a field no shipped build reads; an app build that
 // renders `Pool ${g.pool}` picks it up whenever it lands.
 
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
+import { isRefusal, leagueWithdrawn } from "./espn-league.mjs";
 import { SEEDS, seededCompetition } from "./seed-competitions.mjs";
 import { POOL_NAMES } from "./competition-rules.mjs";
 
@@ -408,8 +409,8 @@ async function getJson(url) {
 // knockout rounds will publish outside the pool-stage span once drawn.
 const PAD_DAYS = 90;
 
-async function seasonWindow(leagueId, season) {
-  const rec = await getJson(`${CORE}/${leagueId}/seasons/${season}`);
+async function seasonWindow(leagueId, season, fetchJson = getJson) {
+  const rec = await fetchJson(`${CORE}/${leagueId}/seasons/${season}`);
   if (!rec?.startDate) return null;
   const from = addDays(iso(rec.startDate), -PAD_DAYS);
   const to = addDays(iso(rec.endDate ?? rec.startDate), PAD_DAYS);
@@ -455,10 +456,10 @@ export function sliceRange(from, to, span = MAX_RANGE_DAYS) {
   return out;
 }
 
-async function fetchEvents(leagueId, win) {
+async function fetchEvents(leagueId, win, fetchJson = getJson) {
   const byId = new Map();
   for (const year of yearsBetween(win.from, win.to)) {
-    const board = await getJson(`${SITE}/${leagueId}/scoreboard?dates=${year}`);
+    const board = await fetchJson(`${SITE}/${leagueId}/scoreboard?dates=${year}`);
     // Guard the vendor's habit of answering with a stub body on HTTP 200: a
     // missing `events` array is not the same as an empty one.
     for (const e of Array.isArray(board?.events) ? board.events : []) {
@@ -468,15 +469,50 @@ async function fetchEvents(leagueId, win) {
   return [...byId.values()];
 }
 
+// The seasons to ask about. Last year's stay in until the middle of the year:
+// chainDefaults hands the default from one competition to the next, so the
+// Six Nations is "current" from mid-December only while the competition before
+// it is in the list. Counted from the calendar year alone, every 1 January
+// dropped that competition and left the app with no current one until February.
+export const LOOK_BACK_DAYS = 180;
+export function seasonsFor(today) {
+  const first = Number(addDays(today, -LOOK_BACK_DAYS).slice(0, 4));
+  const last = Number(today.slice(0, 4)) + 2;
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+}
+
+// What the last published registry said of a league ESPN has since withdrawn
+// (espn-league.mjs). Only for competitions that are over: when one the app
+// still offers has vanished, the caller's error stands and the job fails.
+export function carriedOver(previous, meta, seasons, today) {
+  if (!previous) return null;
+  const kept = (previous.competitions ?? []).filter(
+    (c) => String(c.espnLeagueId) === String(meta.espnLeagueId) && seasons.includes(c.season),
+  );
+  if (kept.some((c) => c.fixtureCount > 0 && !(c.defaultUntil <= today))) return null;
+  return kept.map((c) => ({ ...c, status: statusFor(c, today) }));
+}
+
 // Every registered competition across `seasons`, newest information wins.
-export async function buildRegistry(seasons, today = iso(Date.now())) {
+// `previous` is the published competitions.json.
+export async function buildRegistry(seasons, today = iso(Date.now()), { previous = null, fetchJson = getJson, withdrawn = leagueWithdrawn } = {}) {
   const out = [];
   for (const meta of REGISTERED) {
-    for (const season of seasons) {
-      const win = await seasonWindow(meta.espnLeagueId, season);
-      if (!win) continue; // no such season — not announced at all
-      out.push(entryFor(meta, season, await fetchEvents(meta.espnLeagueId, win), today));
+    const entries = [];
+    try {
+      for (const season of seasons) {
+        const win = await seasonWindow(meta.espnLeagueId, season, fetchJson);
+        if (!win) continue; // no such season — not announced at all
+        entries.push(entryFor(meta, season, await fetchEvents(meta.espnLeagueId, win, fetchJson), today));
+      }
+    } catch (err) {
+      const kept = isRefusal(err) && (await withdrawn(meta.espnLeagueId)) ? carriedOver(previous, meta, seasons, today) : null;
+      if (!kept) throw err;
+      console.log(`${meta.name}: ESPN has withdrawn the league, ${kept.length} finished season(s) kept as last published`);
+      out.push(...kept);
+      continue;
     }
+    out.push(...entries);
   }
   // Substitute a seed for any competition the vendor has published nothing
   // for. Without this the handover chain skips it entirely — see
@@ -501,9 +537,8 @@ export async function buildRegistry(seasons, today = iso(Date.now())) {
 
 async function main() {
   const today = iso(Date.now());
-  const year = new Date(today).getUTCFullYear();
-  const seasons = [year, year + 1, year + 2];
-  const competitions = await buildRegistry(seasons, today);
+  const previous = await readFile("competitions.json", "utf8").then(JSON.parse).catch(() => null);
+  const competitions = await buildRegistry(seasonsFor(today), today, { previous });
   const current = defaultCompetition(competitions, today);
   const out = {
     updatedAt: new Date().toISOString(),

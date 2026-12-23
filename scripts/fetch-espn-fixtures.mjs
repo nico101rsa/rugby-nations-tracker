@@ -10,6 +10,7 @@
 // event fetches are cached across teams since every fixture appears twice.
 // Scores are never fetched — this module only supplies FUTURE fixtures.
 
+import { isRefusal, leagueWithdrawn } from "./espn-league.mjs";
 import { venueLabel } from "./venues.mjs";
 
 // ESPN team ids differ from every other vendor's; fixed field, so hardcoded.
@@ -157,21 +158,35 @@ export async function getJson(url, { fetchImpl = fetch, sleep = (ms) => new Prom
 // network: the per-team feed lists the whole season and each event is
 // fetched before its date is known either way — the cutoff only decides
 // retention. Default stays future-only for the team-events supplement path.
-export async function fetchEspnEvents(now = Date.now(), { keepPast = false } = {}) {
+//
+// A league ESPN has withdrawn is left out of the walk. This module is a
+// supplement, so it can't tell an ended competition from a live one;
+// build-competitions, which runs straight after it in Team events, can, and
+// fails the run when the league belongs to one the app still offers.
+export async function fetchEspnEvents(now = Date.now(), { keepPast = false, fetchJson = getJson, withdrawn = leagueWithdrawn } = {}) {
   const year = new Date(now).getUTCFullYear();
   const seasons = [year, year + 1];
   const eventCache = new Map(); // event $ref -> event JSON
   const byId = new Map(); // event id -> { event, leagueName }
   const names = new Map(); // untracked ESPN team id -> displayName
+  const gone = new Set(); // leagues ESPN has withdrawn
 
   for (const teamId of Object.values(ESPN_TEAM_IDS)) {
     for (const [league, leagueName] of Object.entries(ESPN_LEAGUES)) {
       for (const season of seasons) {
-        const list = await getJson(`${BASE}/${league}/seasons/${season}/teams/${teamId}/events?limit=100`);
+        if (gone.has(league)) continue;
+        let list;
+        try {
+          list = await fetchJson(`${BASE}/${league}/seasons/${season}/teams/${teamId}/events?limit=100`);
+        } catch (err) {
+          if (!(isRefusal(err) && (await withdrawn(league)))) throw err;
+          gone.add(league);
+          continue;
+        }
         for (const item of list?.items ?? []) {
           let event = eventCache.get(item.$ref);
           if (!event) {
-            event = await getJson(item.$ref);
+            event = await fetchJson(item.$ref);
             eventCache.set(item.$ref, event);
           }
           if (!event || (!keepPast && new Date(event.date).getTime() < now)) continue;
@@ -180,7 +195,7 @@ export async function fetchEspnEvents(now = Date.now(), { keepPast = false } = {
           for (const c of event.competitions?.[0]?.competitors ?? []) {
             const id = teamIdFromRef(c.team?.$ref);
             if (id && !ID_TO_CODE[id] && !names.has(id)) {
-              const team = await getJson(c.team.$ref);
+              const team = await fetchJson(c.team.$ref);
               if (team?.displayName) names.set(id, team.displayName);
             }
           }

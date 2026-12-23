@@ -18,7 +18,7 @@
 // escalates to Nico if one needs him.
 
 import { readFile, writeFile } from "node:fs/promises";
-import { buildRegistry, defaultCompetition } from "./build-competitions.mjs";
+import { buildRegistry, defaultCompetition, seasonsFor } from "./build-competitions.mjs";
 import { postIssue } from "./notify.mjs";
 
 const iso = (d) => new Date(d).toISOString().slice(0, 10);
@@ -120,13 +120,12 @@ async function openIssues() {
 
 async function main() {
   const today = iso(Date.now());
-  const year = new Date(today).getUTCFullYear();
 
   const before = await readFile("competitions.json", "utf8")
     .then(JSON.parse)
     .catch(() => null);
 
-  const competitions = await buildRegistry([year, year + 1, year + 2], today);
+  const competitions = await buildRegistry(seasonsFor(today), today, { previous: before });
   const current = defaultCompetition(competitions, today);
   const after = {
     updatedAt: new Date().toISOString(),
