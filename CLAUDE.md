@@ -142,6 +142,15 @@ F3 when both qualify (World Rugby's thirds table isn't encoded): those Round of
 16 slots wait for ESPN to name the teams, and the entry says so
 (`needs: "thirds-rule"`).
 
+**ESPN can take a finished league out of its API** (Wed 23 Dec 2026, Sydney
+time: the Nations Championship, league 17567, three weeks after its final).
+Every request for it then answers HTTP 400, and the core API says "Invalid
+sport/league combination". `scripts/espn-league.mjs` tells that answer from any
+other refusal. A competition that is over keeps its last published
+competitions.json entry and the builds carry on, with a `::warning::` in the
+log; one the app still offers fails the run, because then fans are missing
+games. Nothing needs doing when the league comes back.
+
 **The Nations Championship finals weekend is projected from the data side**
 (`scripts/projected-finals.mjs`, issue #165, since 21 Oct 2026). fixtures.json
 carries six `rnc-2026-final-<rank>` rows (equal conference ranks meet, the

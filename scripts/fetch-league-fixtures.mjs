@@ -23,6 +23,7 @@
 
 import { readFile } from "node:fs/promises";
 import { inWindow, yearsBetween } from "./build-competitions.mjs";
+import { isRefusal, leagueWithdrawn } from "./espn-league.mjs";
 import { scoredByEspn } from "./espn-scored.mjs";
 
 const SITE = "https://site.api.espn.com/apis/site/v2/sports/rugby";
@@ -81,7 +82,7 @@ export function keepsResults(comp, today) {
 // (`upcomingFixtures`), so they would only triple the payload every user
 // downloads. A competition that keepsResults keeps its played games so the
 // Results tab can show them with the score build-fixtures fills in.
-export async function fetchLeagueFixtures(registry, fetchJson = getJson, since = Date.now()) {
+export async function fetchLeagueFixtures(registry, fetchJson = getJson, since = Date.now(), { withdrawn = leagueWithdrawn } = {}) {
   const byId = new Map();
   const names = new Map(); // espn team id -> display name
   const today = new Date(since).toISOString().slice(0, 10);
@@ -91,7 +92,17 @@ export async function fetchLeagueFixtures(registry, fetchJson = getJson, since =
     // One request per calendar year the window touches — ESPN no longer accepts
     // day ranges (see yearsBetween in build-competitions.mjs, 18 Sep 2026).
     for (const year of yearsBetween(win.from, win.to)) {
-      const board = await fetchJson(`${SITE}/${comp.espnLeagueId}/scoreboard?dates=${year}`);
+      let board;
+      try {
+        board = await fetchJson(`${SITE}/${comp.espnLeagueId}/scoreboard?dates=${year}`);
+      } catch (err) {
+        // A finished competition whose league ESPN has withdrawn has nothing
+        // left to give. One still offered in the app fails as before.
+        const over = comp.defaultUntil && comp.defaultUntil <= today;
+        if (!(over && isRefusal(err) && (await withdrawn(comp.espnLeagueId)))) throw err;
+        console.log(`${comp.key}: over, and ESPN has withdrawn its league: nothing fetched`);
+        break;
+      }
       // A missing `events` array is not an empty one — ESPN answers 200 with a
       // stub body on several of these endpoints.
       for (const event of Array.isArray(board?.events) ? board.events : []) {
