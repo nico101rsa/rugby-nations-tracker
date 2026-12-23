@@ -1,0 +1,32 @@
+# Throwaway: which scoreboard forms does ESPN still answer? Never merged.
+name: ESPN year probe (throwaway)
+on:
+  push:
+    branches: [claude/espn-year-query]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask each form once
+        run: |
+          S=https://site.api.espn.com/apis/site/v2/sports/rugby
+          C=https://sports.core.api.espn.com/v2/sports/rugby/leagues
+          ask() {
+            code=$(curl -s -m 20 -o /tmp/b.json -w '%{http_code}' "$1")
+            n=$(python3 -c "import json;d=json.load(open('/tmp/b.json'));e=d.get('events',d.get('items'));print('events=%s count=%s'%(len(e) if isinstance(e,list) else None,d.get('count')))" 2>/dev/null || echo unreadable)
+            echo "$code $n $1"
+            [ "$code" = 200 ] || head -c 300 /tmp/b.json; echo
+            sleep 1
+          }
+          for L in 17567 180659 164205 289234; do
+            for D in 2026 2027 202611 202702 20261128 20270206 20261122-20261129 20261222-20261230; do ask "$S/$L/scoreboard?dates=$D"; done
+            ask "$S/$L/scoreboard"
+            ask "$S/$L/scoreboard?dates=2026&limit=100"
+          done
+          ask "$C/17567/events?dates=2026&limit=100"
+          ask "$C/17567/events?dates=20261101-20261130&limit=100"
+          ask "$C/17567/seasons/2026/types/1/events?limit=100"
+          ask "$C/17567/seasons/2026"
