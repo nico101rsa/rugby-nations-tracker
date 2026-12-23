@@ -730,6 +730,14 @@
           "hits": {
             "Ireland": 8
           }
+        },
+        {
+          "date": "2026-12-24",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "Ireland": 7
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -799,6 +807,10 @@
             "Argentina": 2,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-24",
+          "error": "no feed found (10 tried; homepage fetch failed)"
         }
       ],
       "decided": "2026-12-19"
@@ -812,7 +824,7 @@
       ],
       "why": "Would provide reliable, direct sourcing for Japan's head coach tenure and RWC hosting bids.",
       "proposed": "2026-12-18",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -838,8 +850,13 @@
         {
           "date": "2026-12-23",
           "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2026-12-24",
+          "error": "no feed found (9 tried)"
         }
-      ]
+      ],
+      "decided": "2026-12-24"
     },
     {
       "outlet": "UAR (Unión Argentina de Rugby)",
@@ -900,6 +917,10 @@
             "Italy": 1,
             "Argentina": 7
           }
+        },
+        {
+          "date": "2026-12-24",
+          "error": "no feed found (10 tried; homepage fetch failed)"
         }
       ],
       "decided": "2026-12-20"
@@ -935,6 +956,14 @@
           "hits": {
             "Argentina": 10
           }
+        },
+        {
+          "date": "2026-12-24",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 89,
+          "hits": {
+            "Argentina": 6
+          }
         }
       ],
       "decided": "2026-12-23"
@@ -965,6 +994,10 @@
         },
         {
           "date": "2026-12-23",
+          "error": "no feed found (9 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-24",
           "error": "no feed found (9 tried; homepage fetch failed)"
         }
       ]
