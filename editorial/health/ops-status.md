@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
+**State: OK — every watched job is current and no editorial signal is up.**
 
 ## Paging Nico
 
@@ -18,8 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Australia — same lead story since Mon 21 Dec, first run as "Angus Bell and Tate McDermott among Wallabies targeted by European clubs" — the novelty gate flagged the latest edition and published anyway
-- Italy — same lead story since Tue 22 Dec, first run as "Edoardo Todaro’s versatility at centre presents new options for Gonzalo Quesada" — the novelty gate flagged the latest edition and published anyway
+- None — every briefing moved on.
 
 **Model ladder**
 
@@ -31,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Thu 24 Dec 2026, 13:34 AEDT — all clear
 - Wed 23 Dec 2026, 13:15 AEDT — repeat leads: Australia, Italy
 - Tue 22 Dec 2026, 14:18 AEDT — repeat leads: Australia
 - Mon 21 Dec 2026, 12:14 AEDT — repeat leads: Japan, New Zealand
