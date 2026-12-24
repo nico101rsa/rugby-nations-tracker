@@ -738,6 +738,15 @@
           "hits": {
             "Ireland": 7
           }
+        },
+        {
+          "date": "2026-12-25",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "Ireland": 4,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -811,6 +820,15 @@
         {
           "date": "2026-12-24",
           "error": "no feed found (10 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-25",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-19"
@@ -921,6 +939,18 @@
         {
           "date": "2026-12-24",
           "error": "no feed found (10 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-25",
+          "feedUrl": "https://uar.com.ar/feed/",
+          "items": 12,
+          "hits": {
+            "Fiji": 1,
+            "France": 3,
+            "Ireland": 1,
+            "Italy": 1,
+            "Argentina": 6
+          }
         }
       ],
       "decided": "2026-12-20"
@@ -964,6 +994,15 @@
           "hits": {
             "Argentina": 6
           }
+        },
+        {
+          "date": "2026-12-25",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 88,
+          "hits": {
+            "Argentina": 4,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-23"
@@ -998,6 +1037,10 @@
         },
         {
           "date": "2026-12-24",
+          "error": "no feed found (9 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-25",
           "error": "no feed found (9 tried; homepage fetch failed)"
         }
       ]
