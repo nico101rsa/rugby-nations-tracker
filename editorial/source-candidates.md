@@ -12,6 +12,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: https://uar.com.ar/feed/; probes: 6 (1 failed); stories about tracked teams: Argentina 34, France 15, Fiji 5, Ireland 5, Italy 5
 - **La Nación (Rugby)** (lanacion.com.ar) — proposed 2026-12-20 for Argentina: Provides dedicated coverage of Los Pumas and domestic Argentine rugby which is currently missing from international feeds.
   - feed: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml; probes: 6 (3 failed); stories about tracked teams: Argentina 20, Australia 1
+- **RugbyMeet** (rugbymeet.com) — proposed 2026-12-25 for Italy: Offers more frequent Italian rugby coverage to supplement the current focus on FIR official announcements.
+  - feed: https://www.rugbymeet.com/feed?gn; probes: 1; stories about tracked teams: Italy 11, France 1, New Zealand 1
 
 ## Being probed
 

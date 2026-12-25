@@ -1044,6 +1044,31 @@
           "error": "no feed found (9 tried; homepage fetch failed)"
         }
       ]
+    },
+    {
+      "outlet": "RugbyMeet",
+      "host": "rugbymeet.com",
+      "homepage": "https://www.rugbymeet.com/",
+      "teams": [
+        "Italy"
+      ],
+      "why": "Offers more frequent Italian rugby coverage to supplement the current focus on FIR official announcements.",
+      "proposed": "2026-12-25",
+      "status": "ready",
+      "feedUrl": "https://www.rugbymeet.com/feed?gn",
+      "probes": [
+        {
+          "date": "2026-12-25",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 11,
+            "New Zealand": 1
+          }
+        }
+      ],
+      "decided": "2026-12-25"
     }
   ]
 }
