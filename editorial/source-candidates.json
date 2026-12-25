@@ -747,6 +747,14 @@
             "Ireland": 4,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-26",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "Ireland": 5
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -823,6 +831,15 @@
         },
         {
           "date": "2026-12-25",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
+        },
+        {
+          "date": "2026-12-26",
           "feedUrl": "https://rugby.com.ar/feed/",
           "items": 10,
           "hits": {
@@ -951,6 +968,18 @@
             "Italy": 1,
             "Argentina": 6
           }
+        },
+        {
+          "date": "2026-12-26",
+          "feedUrl": "https://uar.com.ar/feed/",
+          "items": 12,
+          "hits": {
+            "Fiji": 1,
+            "France": 3,
+            "Ireland": 1,
+            "Italy": 1,
+            "Argentina": 6
+          }
         }
       ],
       "decided": "2026-12-20"
@@ -1003,6 +1032,15 @@
             "Argentina": 4,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-26",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 73,
+          "hits": {
+            "Argentina": 5,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-23"
@@ -1016,7 +1054,7 @@
       ],
       "why": "The primary source for Japanese rugby news to address the current information vacuum for the Japan briefing.",
       "proposed": "2026-12-20",
-      "status": "proposed",
+      "status": "no-feed",
       "feedUrl": null,
       "probes": [
         {
@@ -1042,8 +1080,13 @@
         {
           "date": "2026-12-25",
           "error": "no feed found (9 tried; homepage fetch failed)"
+        },
+        {
+          "date": "2026-12-26",
+          "error": "no feed found (9 tried; homepage fetch failed)"
         }
-      ]
+      ],
+      "decided": "2026-12-26"
     },
     {
       "outlet": "RugbyMeet",
@@ -1066,9 +1109,61 @@
             "Italy": 11,
             "New Zealand": 1
           }
+        },
+        {
+          "date": "2026-12-26",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 11,
+            "New Zealand": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-25"
+    },
+    {
+      "outlet": "The Scotsman",
+      "host": "scotsman.com",
+      "homepage": "https://www.scotsman.com/sport/rugby-union",
+      "teams": [
+        "Scotland"
+      ],
+      "why": "Provides more consistent depth on national squad movements compared to current feeds which are cycling old match reports.",
+      "proposed": "2026-12-26",
+      "status": "ready",
+      "feedUrl": "https://www.scotsman.com/rss",
+      "probes": [
+        {
+          "date": "2026-12-26",
+          "feedUrl": "https://www.scotsman.com/rss",
+          "items": 15,
+          "hits": {
+            "Scotland": 5
+          }
+        }
+      ],
+      "decided": "2026-12-26"
+    },
+    {
+      "outlet": "El Litoral",
+      "host": "ellitoral.com",
+      "homepage": "https://www.ellitoral.com/rugby",
+      "teams": [
+        "Argentina"
+      ],
+      "why": "Offers better regional coverage of Pumas player developments and domestic transitions which are currently missing from the Argentina feed.",
+      "proposed": "2026-12-26",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-26",
+          "error": "no feed found (9 tried; homepage HTTP 403)"
+        }
+      ]
     }
   ]
 }
