@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: OK — every watched job is current and no editorial signal is up.**
+**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
 
 ## Paging Nico
 
@@ -18,7 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- None — every briefing moved on.
+- Italy — same lead story since Thu 24 Dec, first run as "Benetton and Zebre name 25 Azzurri for Saturday’s URC derby showdown" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
@@ -30,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Fri 25 Dec 2026, 13:31 AEDT — repeat leads: Italy
 - Thu 24 Dec 2026, 13:34 AEDT — all clear
 - Wed 23 Dec 2026, 13:15 AEDT — repeat leads: Australia, Italy
 - Tue 22 Dec 2026, 14:18 AEDT — repeat leads: Australia
@@ -60,4 +61,3 @@ _All times Sydney time._
 - Sun 22 Nov 2026, 04:31 AEDT — all clear
 - Sat 21 Nov 2026, 14:11 AEDT — repeat leads: Japan
 - Fri 20 Nov 2026, 14:08 AEDT — all clear
-- Thu 19 Nov 2026, 14:21 AEDT — repeat leads: South Africa
