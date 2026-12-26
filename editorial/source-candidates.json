@@ -755,6 +755,14 @@
           "hits": {
             "Ireland": 5
           }
+        },
+        {
+          "date": "2026-12-27",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "Ireland": 2
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -840,6 +848,15 @@
         },
         {
           "date": "2026-12-26",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
+        },
+        {
+          "date": "2026-12-27",
           "feedUrl": "https://rugby.com.ar/feed/",
           "items": 10,
           "hits": {
@@ -980,6 +997,18 @@
             "Italy": 1,
             "Argentina": 6
           }
+        },
+        {
+          "date": "2026-12-27",
+          "feedUrl": "https://uar.com.ar/feed/",
+          "items": 12,
+          "hits": {
+            "Fiji": 1,
+            "France": 3,
+            "Ireland": 1,
+            "Italy": 1,
+            "Argentina": 6
+          }
         }
       ],
       "decided": "2026-12-20"
@@ -1038,6 +1067,16 @@
           "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
           "items": 73,
           "hits": {
+            "Argentina": 5,
+            "Australia": 1
+          }
+        },
+        {
+          "date": "2026-12-27",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 87,
+          "hits": {
+            "Ireland": 1,
             "Argentina": 5,
             "Australia": 1
           }
@@ -1120,6 +1159,17 @@
             "New Zealand": 1,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2026-12-27",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 11,
+            "New Zealand": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-25"
@@ -1143,6 +1193,16 @@
           "hits": {
             "Scotland": 5
           }
+        },
+        {
+          "date": "2026-12-27",
+          "feedUrl": "https://www.scotsman.com/rss",
+          "items": 33,
+          "hits": {
+            "England": 1,
+            "Scotland": 9,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-26"
@@ -1162,6 +1222,10 @@
         {
           "date": "2026-12-26",
           "error": "no feed found (9 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-27",
+          "error": "no feed found (9 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -1179,6 +1243,10 @@
       "probes": [
         {
           "date": "2026-12-26",
+          "error": "no feed found (9 tried; homepage HTTP 429)"
+        },
+        {
+          "date": "2026-12-27",
           "error": "no feed found (9 tried; homepage HTTP 429)"
         }
       ]

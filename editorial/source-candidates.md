@@ -1,28 +1,28 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-26._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-27._
 
 ## Ready — carried stories about the team they were proposed for
 
 - **The Independent (Ireland)** (independent.ie) — proposed 2026-12-16 for Ireland: Bolsters Irish domestic news retrieval to avoid recurring starvation.
-  - feed: https://www.independent.ie/rss; probes: 11; stories about tracked teams: Ireland 71, England 3, France 3, Scotland 1, Argentina 1, Japan 1, Australia 1
+  - feed: https://www.independent.ie/rss; probes: 12; stories about tracked teams: Ireland 73, England 3, France 3, Scotland 1, Argentina 1, Japan 1, Australia 1
 - **Rugby.com.ar** (rugby.com.ar) — proposed 2026-12-18 for Argentina: Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.
-  - feed: https://rugby.com.ar/feed/; probes: 9 (1 failed); stories about tracked teams: Argentina 16, Australia 8
+  - feed: https://rugby.com.ar/feed/; probes: 10 (1 failed); stories about tracked teams: Argentina 18, Australia 9
 - **UAR (Unión Argentina de Rugby)** (uar.com.ar) — proposed 2026-12-20 for Argentina: Official union news provides necessary context and local updates missing from the general international press.
-  - feed: https://uar.com.ar/feed/; probes: 7 (1 failed); stories about tracked teams: Argentina 40, France 18, Fiji 6, Ireland 6, Italy 6
+  - feed: https://uar.com.ar/feed/; probes: 8 (1 failed); stories about tracked teams: Argentina 46, France 21, Fiji 7, Ireland 7, Italy 7
 - **La Nación (Rugby)** (lanacion.com.ar) — proposed 2026-12-20 for Argentina: Provides dedicated coverage of Los Pumas and domestic Argentine rugby which is currently missing from international feeds.
-  - feed: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml; probes: 7 (3 failed); stories about tracked teams: Argentina 25, Australia 2
+  - feed: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml; probes: 8 (3 failed); stories about tracked teams: Argentina 30, Australia 3, Ireland 1
 - **RugbyMeet** (rugbymeet.com) — proposed 2026-12-25 for Italy: Offers more frequent Italian rugby coverage to supplement the current focus on FIR official announcements.
-  - feed: https://www.rugbymeet.com/feed?gn; probes: 2; stories about tracked teams: Italy 22, France 2, New Zealand 2, South Africa 1
+  - feed: https://www.rugbymeet.com/feed?gn; probes: 3; stories about tracked teams: Italy 33, France 3, New Zealand 3, South Africa 2
 - **The Scotsman** (scotsman.com) — proposed 2026-12-26 for Scotland: Provides more consistent depth on national squad movements compared to current feeds which are cycling old match reports.
-  - feed: https://www.scotsman.com/rss; probes: 1; stories about tracked teams: Scotland 5
+  - feed: https://www.scotsman.com/rss; probes: 2; stories about tracked teams: Scotland 14, England 1, South Africa 1
 
 ## Being probed
 
 - **El Litoral** (ellitoral.com) — proposed 2026-12-26 for Argentina: Offers better regional coverage of Pumas player developments and domestic transitions which are currently missing from the Argentina feed.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 - **Rugby Australia** (australia.rugby) — proposed 2026-12-26 for Australia: Provides direct, authoritative coverage of national team developments to supplement thin third-party retrieval.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
