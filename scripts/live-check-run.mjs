@@ -133,7 +133,10 @@ export function makeLook({ gh, key = process.env.RUGBY_API_KEY, get = getJson, r
         for (const d of new Set(ask.map((g) => day(g.date)))) {
           const res = await fetch(`${SECOND}?date=${d}`, { headers: { "x-apisports-key": key }, signal: AbortSignal.timeout(20000) });
           left = Number(res.headers.get("x-ratelimit-requests-remaining") ?? NaN) || left;
-          states.push(...secondStates((await res.json())?.response, API_SPORTS_CODE_BY_ID));
+          const day = await res.json();
+          // It answers 200 with its reason inside when it refuses a request.
+          if (day?.errors && Object.keys(day.errors).length) log(`second vendor: ${JSON.stringify(day.errors).slice(0, 200)}`);
+          states.push(...secondStates(day?.response, API_SPORTS_CODE_BY_ID));
         }
         second = { at: now, states };
       } catch (err) { log(`second vendor: ${err.message}`); }
