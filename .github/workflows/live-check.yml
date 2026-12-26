@@ -1,0 +1,25 @@
+name: Live check probe
+on:
+  push:
+    branches: ["claude/live-check-probe"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        env:
+          KEY: ${{ secrets.RUGBY_API_KEY }}
+        run: |
+          D=$(date -u +%F)
+          B=https://nico101rsa.github.io/rugby-nations-tracker
+          for f in fixtures nations standings; do echo "== $f"; curl -sS -D - -o /tmp/$f.json "$B/$f.json" | grep -i -E "^HTTP|age|cache|last-mod|etag"; wc -c /tmp/$f.json; done
+          curl -sS https://rugby-tracker-fans.4jc94jpbb7.workers.dev/health; echo
+          for l in 180659 164205 267979 270559 270557 242041 271937 289234; do echo "== ESPN $l"; curl -sS "https://site.api.espn.com/apis/site/v2/sports/rugby/$l/scoreboard" | jq -c '.leagues[0].name, (.events[]?|[.date,.name,.status.type.state,.status.type.shortDetail,.status.type.detail,.status.displayClock,(.competitions[0].competitors[]|[.homeAway,.team.abbreviation,.score])])' | head -12; done
+          echo "== ESPN 6N 2027"; curl -sS "https://site.api.espn.com/apis/site/v2/sports/rugby/180659/scoreboard?dates=2027" | jq -c '.leagues[0].name,(.events|length)'
+          echo "== api-sports leagues"; curl -sS -D /tmp/h -H "x-apisports-key: $KEY" "https://v1.rugby.api-sports.io/leagues?search=nations" | jq -c '.errors, (.response[]|[.id,.name,(.seasons[-3:]|map([.season,.start,.end,.current]))])'
+          grep -i ratelimit /tmp/h
+          echo "== api-sports today $D"; curl -sS -D /tmp/h -H "x-apisports-key: $KEY" "https://v1.rugby.api-sports.io/games?date=$D" | jq -c '.errors, .results, (.response[]|[.id,.date,.league.name,.status.short,.status.long,.teams.home.name,.teams.away.name,.scores])' | head -40
+          grep -i ratelimit /tmp/h
