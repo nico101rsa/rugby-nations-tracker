@@ -266,3 +266,20 @@ test("the Worker starts the check only while a Test is on, or when it can't tell
   assert.equal(await liveCheckDue(ko + 200 * MIN, get), false);
   assert.equal(await liveCheckDue(ko, async () => { throw new Error("down"); }), true);
 });
+
+test("one unanswered ESPN request is not a silence, and a newer score on the phone is left alone", () => {
+  const { game } = simulate("healthy");
+  const ko = Date.parse(game.date);
+  const world = (minute, espn, phone, second) => ({
+    now: ko + minute * MIN, phone: { fixtures: { fixtures: [{ ...game, homeScore: phone[0], awayScore: phone[1], status: { live: true } }] }, errors: [] }, main: null,
+    espn: espn ? [{ date: game.date, home: "IRE", away: "ENG", live: true, final: false, h: espn[0], a: espn[1] }] : [],
+    second: { at: 0, states: [{ date: game.date, home: "IRE", away: "ENG", live: true, final: false, h: second[0], a: second[1] }] }, fans: null, refresh: null,
+  });
+  const a = evaluate(world(20, [7, 0], [7, 0], [3, 0]));
+  const b = evaluate(world(25, null, [7, 0], [3, 0]), a.mem);
+  assert.deepEqual(b.faults, [], "one blip");
+  const c = evaluate(world(30, null, [7, 0], [3, 0]), b.mem);
+  assert.deepEqual(c.faults.map((f) => [f.rule, f.quiet]), [["no-source", true]], "silent, but the phone is ahead of the slower source");
+  const d = evaluate(world(35, null, [7, 0], [10, 0]), c.mem);
+  assert.equal(d.faults[0].quiet, false, "the second source has moved past it");
+});

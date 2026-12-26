@@ -20,7 +20,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { evaluate, planHeals, pageable, espnStates, secondStates, stateFor, PASS_MS } from "./live-check.mjs";
+import { evaluate, planHeals, pageable, espnStates, secondStates, stateFor, levelOrAhead, PASS_MS } from "./live-check.mjs";
 import { gamesOn, matchBlocks } from "./live-window.mjs";
 import { ESPN_TEAM_IDS, UNTRACKED_CODES, ESPN_LEAGUES } from "./fetch-espn-fixtures.mjs";
 import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
@@ -162,8 +162,10 @@ const DO = {
     // Straight onto the published list as well: with ESPN down the ordinary
     // build fails, and nothing else would carry the score to a phone.
     const doc = JSON.parse(await readFile("fixtures.json", "utf8"));
-    doc.fixtures = laySecondScores(doc.fixtures.map((f) => (wanted.has(`${f.home?.code}-${f.away?.code}`) && f.status?.live
-      ? (({ homeScore, awayScore, status, ...rest }) => rest)(f) : f)), next, { nowMs: world.now });
+    // A running score gives way only to a newer one.
+    const old = (f) => f.status?.live && entries.some(({ game, state }) => game.home.code === f.home?.code && game.away.code === f.away?.code
+      && (state.final || !levelOrAhead({ h: f.homeScore, a: f.awayScore }, state)));
+    doc.fixtures = laySecondScores(doc.fixtures.map((f) => (old(f) ? (({ homeScore, awayScore, status, ...rest }) => rest)(f) : f)), next, { nowMs: world.now });
     doc.updatedAt = new Date(world.now).toISOString();
     await writeFile("fixtures.json", JSON.stringify(doc, null, 1) + "\n");
     execSync(`git add ${SECOND_STORE} fixtures.json && git ${BOT_IDENTITY} commit -qm "data: live score from the second source"`);
@@ -280,7 +282,7 @@ async function live({ once }) {
   // all but the first find this one running and stop.
   const me = Number(process.env.GITHUB_RUN_ID);
   const others = (await gh.runs("live-check.yml", "in_progress").catch(() => []))
-    .filter((r) => r.id !== me && r.id < me && Date.now() - Date.parse(r.created_at) < RUN_MAX_MS - 2 * PASS_MS);
+    .filter((r) => r.head_branch === "main" && r.id !== me && r.id < me && Date.now() - Date.parse(r.created_at) < RUN_MAX_MS - 2 * PASS_MS);
   if (others.length && !once) return console.log(`Run ${others[0].id} is already on watch.`);
   const started = Date.now();
   const look = makeLook({ gh }), report = makeReport({ gh });

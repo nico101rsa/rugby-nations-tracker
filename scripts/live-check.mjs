@@ -39,6 +39,7 @@ const same = (x, y) => !!x && !!y && x.live === y.live && x.final === y.final &&
 // and it stands until the two are seen to agree on an uneven score; between
 // sightings they merely look out of step (the grand final replay shows it).
 const mirrored = (x, y) => !!x && !!y && x.h != null && y.h != null && x.h !== x.a && x.h === y.a && x.a === y.h;
+export const levelOrAhead = (x, y) => !!x && !!y && x.h != null && x.h >= y.h && x.a >= y.a;
 const agree = (x, y) => !!x && !!y && x.h != null && x.h === y.h && x.a === y.a && x.h !== x.a;
 const stillSwapped = (since, x, y, now) => (mirrored(x, y) ? since ?? now : since && !agree(x, y) ? since : null);
 
@@ -182,6 +183,7 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
     if (espn && !same(truths.at(-1), espn)) truths.push({ t: now, ...espn });
     const me = {
       truths: truths.slice(-60),
+      darkSince: espn ? null : was.darkSince ?? now,
       appSwap: stillSwapped(was.appSwap, phone, espn, now),
       vendorSwap: second ? stillSwapped(was.vendorSwap, espn, second, now) : was.vendorSwap ?? null,
     };
@@ -208,13 +210,15 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
 
     // No vendor state: ESPN down, or the game never listed there.
     const late = !espn && !second && waiting(g, world.espn) && minute < LATE_START_MIN;
-    if (!espn && minute >= NO_SOURCE_MIN && !late && !phone?.final) {
-      // Covered: the second source's score is what the phone shows. It stays
+    // Two looks running: one unanswered request is a blip, and the second
+    // vendor is the slower of the two.
+    if (!espn && now - me.darkSince >= LAG_MS && minute >= NO_SOURCE_MIN && !late && !phone?.final) {
+      // Covered: the phone shows the second source's score, or a newer one. It stays
       // open, so the score keeps being carried over, and pings nobody.
-      const covered = !!second && same(phone, second);
+      const covered = !!phone?.live && !!second && !second.final && levelOrAhead(phone, second);
       raise("no-source", key, {
         quiet: covered,
-        detail: `${minutes(minute * 60000)} minutes in and ESPN has no score for ${label}${covered ? `; the app is showing the second source's (${say(second)})` : second ? `; the second source says ${say(second)}` : ", nor has the second source"}`,
+        detail: `${minutes(minute * 60000)} minutes in and ESPN has no score for ${label}${covered ? `; the app shows ${say(phone)}, the second source ${say(second)}` : second ? `; the second source says ${say(second)}` : ", nor has the second source"}`,
         impact: covered ? "none: the score is still moving" : "the app has no fresh score", heal: second ? "second-score" : null, needs: second ? undefined : "eyes",
       });
     }
@@ -241,7 +245,7 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
         raise("table", key, { detail: `the table has not counted the result: ${miss}`, impact: "the table is a game short", heal: "refresh" }, me.finalSince);
       }
     }
-    return { key, label, minute: Math.round(minute), phone: say(phone), espn: say(espn), second: world.second ? say(second) : "not asked", late, seed: !!phone?.seed };
+    return { key, label, minute: Math.round(minute), phone: say(phone), espn: say(espn), second: world.second ? say(second) : "not asked", late: late && minute >= 5, seed: !!phone?.seed };
   });
 
   if (games.length && world.refresh && !world.refresh.running && !world.refresh.queued) {
