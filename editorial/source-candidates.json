@@ -1164,6 +1164,24 @@
           "error": "no feed found (9 tried; homepage HTTP 403)"
         }
       ]
+    },
+    {
+      "outlet": "Rugby Australia",
+      "host": "australia.rugby",
+      "homepage": "https://australia.rugby",
+      "teams": [
+        "Australia"
+      ],
+      "why": "Provides direct, authoritative coverage of national team developments to supplement thin third-party retrieval.",
+      "proposed": "2026-12-26",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-26",
+          "error": "no feed found (9 tried; homepage HTTP 429)"
+        }
+      ]
     }
   ]
 }

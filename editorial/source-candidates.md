@@ -21,6 +21,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 
 - **El Litoral** (ellitoral.com) — proposed 2026-12-26 for Argentina: Offers better regional coverage of Pumas player developments and domestic transitions which are currently missing from the Argentina feed.
   - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+- **Rugby Australia** (australia.rugby) — proposed 2026-12-26 for Australia: Provides direct, authoritative coverage of national team developments to supplement thin third-party retrieval.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
