@@ -87,6 +87,34 @@ export function pushOutcome({
   return "lost";
 }
 
+// Bring a fix merged while a burst is running into the burst. A burst holds
+// one checkout for up to two hours and only pulls when a push loses a race, so
+// on a quiet stretch a corrected score or kickoff merged mid-match waited for
+// the next lost race, or the next run. Called before each pass; it pulls only
+// when main's scripts/ differs from this checkout's, so an ordinary pass costs
+// one fetch and never touches the tree. Never throws: the pass goes ahead on
+// the code it has.
+export function pickUpFixes({ run = (cmd) => execSync(cmd, { stdio: "pipe" }), log = console.log } = {}) {
+  try {
+    run("git fetch -q origin main");
+    try {
+      run("git diff --quiet HEAD FETCH_HEAD -- scripts/*.mjs scripts/second-scores.json");
+      return false;   // nothing new
+    } catch { /* differs: pull it in */ }
+    try {
+      run(PULL_REBASE);
+    } catch {
+      if (!abortRebase(run)) throw new Error("the pull failed");
+      run("git reset --keep @{u}");
+    }
+    log("[git] picked up a change to scripts/ merged while this burst was running");
+    return true;
+  } catch (err) {
+    log(`[git] could not look for merged fixes (${String(err.message).split("\n")[0]}); carrying on with this checkout`);
+    return false;
+  }
+}
+
 // True when a rebase was in progress and is now aborted (the checkout is back
 // on its own branch, autostash restored); false when there was none to abort.
 function abortRebase(run) {

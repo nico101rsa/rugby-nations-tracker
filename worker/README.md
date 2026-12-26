@@ -21,6 +21,10 @@ Double-firing is harmless: `refresh-data.yml` uses
 pending run per group, so a Worker fire landing beside a scheduled one queues
 rather than duplicating work or spending api-sports quota twice.
 
+It also starts `live-check.yml` on each quarter hour while a Test is on, going
+by the published fixtures.json (`liveCheckDue`; the window is
+`scripts/live-window.mjs`, bundled in).
+
 ## One-time setup (needs Nico — these are credentials)
 
 Three secrets on **this** repo. Deployment then runs from Actions, not the Mac.

@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "worker/**"
+      - "scripts/live-window.mjs"   # bundled into the Worker: when a Test is on
       - ".github/workflows/deploy-worker.yml"
   workflow_dispatch:
 

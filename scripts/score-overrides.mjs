@@ -48,6 +48,38 @@ export const SCORE_OVERRIDES = {
   },
 };
 
+// A GAME ESPN HAS THE WRONG WAY ROUND WHILE IT IS BEING PLAYED (27 Dec 2026).
+// The two tables above and HAND_FINALS (build-fixtures.mjs) need a final
+// score, so a mirrored game stayed wrong on phones until full time. A row here
+// turns ESPN's two sides round on every build, in play and at full time. It is
+// for the games fixtures.json scores (ESPN is their only source: the Six
+// Nations, the World Cup, tests and series), never a Nations Championship one.
+//   key     "<UTC day of kickoff> <HOME>-<AWAY>", as above.
+//   source  the live match report that shows who scored what. The other
+//           vendor alone is not enough: on 27 Nov 2026 both were wrong.
+// A running burst picks a merged row up within three minutes (pickUpFixes in
+// git-push-retry.mjs). If ESPN corrects itself the live check says so at once
+// ("vendors-mirrored"): delete the row. Delete it a day after the game too.
+export const SWAPPED_GAMES = {};
+
+export const isSwapped = (home, away, iso, table = SWAPPED_GAMES) => {
+  const day = utcDay(iso);
+  return !!(table[`${day} ${home}-${away}`] ?? table[`${day} ${away}-${home}`]);
+};
+
+// buildFixtures' `scores` map ({ id: { home, away, … } }) with the swapped
+// games turned round. `rows` are the fixtures the scores belong to.
+export function unswapScores(scores, rows, { table = SWAPPED_GAMES, log = console.log } = {}) {
+  const out = { ...scores };
+  for (const f of rows ?? []) {
+    const s = out[f.id];
+    if (!s || !isSwapped(f.home?.code, f.away?.code, f.date, table)) continue;
+    out[f.id] = { ...s, home: s.away, away: s.home };
+    log(`swapped game: ${f.home.code} ${s.away}-${s.home} ${f.away.code} (ESPN has the sides the other way round)`);
+  }
+  return out;
+}
+
 // ESPN-SEEN MIRRORS. The grand final (France 40-34 South Africa, Sun 29 Nov
 // 2026) was mirrored by api-sports alone: ESPN had it right all game. The
 // live overlay (espn-live-overlay.mjs) now takes ESPN's score whenever it is

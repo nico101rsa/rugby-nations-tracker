@@ -282,6 +282,78 @@ round, grep the refresh-data run logs for `[espn-overlay]`: every lift prints
 the row before and after. If no such line appears in a live round, ESPN is not
 serving this league's scores in play and the feed is back to 12 minutes.
 
+## While a Test is on: a look every five minutes
+
+Nico, Sun 27 Dec 2026: "build in something that when a test is live, that a
+check gets done every 5 minutes, checking the app and also emails from fans,
+because if something goes wrong when it's live, then it's quite critical and we
+need to fix it real time." The grand final had shown South Africa winning for
+three and a half hours with every job green. Two halves:
+
+**1. The machine half, `live-check.yml`** (free, on Actions). From 20 minutes
+before a kickoff to 190 after, `scripts/live-check-run.mjs` downloads the feeds
+from the app's own address every five minutes and compares them with ESPN, read
+separately from the pipeline, and with api-sports, every ten minutes. The rules
+are `evaluate()` in `scripts/live-check.mjs`:
+
+| Rule | Raised when | It repairs by |
+|---|---|---|
+| `behind` | the app has shown an old score or phase for 5 minutes or more | starting a score refresh; if one has been running and the score still stands after 10 minutes, stopping it first; or publishing Pages again when main has the score and the app's address doesn't |
+| `no-source` | 12 minutes in and ESPN has no score | publishing api-sports' score (`second-scores.json`) |
+| `mirrored`, `vendors-mirrored` | the app, ESPN or api-sports has the sides swapped | nothing: a person or Claude settles it |
+| `vendors-differ`, `no-final` | full times disagree; no full time 150 minutes in | nothing, or a refresh |
+| `not-listed`, `table`, `refresh-idle` | the game has left the list; the table is a game short after 10 minutes; no refresh is running | starting a refresh |
+| `feed-unreadable`, `fans-down` | the app's files or the fans counter don't answer twice running | publishing Pages again; deploying the fans Worker again |
+
+It writes every look into one issue, **"Live Test check"** (edited, never
+commented, so it notifies nobody; the weekly review leaves it open). A fault
+fans can see that is still there after 15 minutes opens **"🔴 Live Test fault"**,
+assigned to Nico; it closes itself. The Worker starts it on the quarter hour
+while a Test is on, GitHub's timer is the second starter, and a run finding
+another on watch stops.
+
+**2. The Claude half: on duty beside it.** A routine wakes a session just before
+kickoff and every hour until the last whistle. Every five minutes it:
+
+1. Reads the "Live Test check" issue. If its time is more than 12 minutes old
+   the check has died: change the "Start requested" line in `live-check.yml`
+   and merge.
+2. Settles anything marked "Needs a person or Claude".
+3. Reads new fan mail (Gmail label "App support" and mail to the support
+   address). A report of a wrong live score is a lead, not a fact.
+4. At half time and full time, compares the app's score with a live match
+   report from neither vendor. This is the only cover for a mistake both share
+   (Italy v Fiji, 27 Nov 2026).
+
+What to fix with, all merged the "Ship it" way and on phones in about five
+minutes, because the burst now pulls merged changes to `scripts/` before every
+pass (`pickUpFixes`):
+
+- **Sides swapped at ESPN, in play:** a row in `SWAPPED_GAMES`
+  (`score-overrides.mjs`) with the match report as `source`. If ESPN corrects
+  itself the check raises `vendors-mirrored` at once: delete the row.
+- **A wrong or missing full time:** `HAND_FINALS` in `build-fixtures.mjs`
+  (Nations Championship: `SCORE_OVERRIDES`).
+- **A Nations Championship game in play:** its own burst holds its code in
+  memory, so a merged change waits for the next run (up to 2 hours). Next one
+  is 2028; make `refresh.mjs` do what `fixtures-burst.mjs` does before then.
+- **The pipeline itself:** the smallest change that works, tests, merge.
+
+Fan replies are Gmail drafts only; Nico sends every email himself. Tell him
+during a game only when a fault needs his hands or fans can still see it after
+15 minutes. Everything else is one line for the morning brief.
+
+**Try it without a match:** `node scripts/live-check-run.mjs --replay
+<scenario>` (`live-check-replay.mjs`: the real grand final, a hung refresh,
+ESPN silent, both vendors mirrored and six more). A push to a `claude/live-*`
+branch plays one through the real loop and a real issue on Actions (lines
+`Rehearse:` and `Every:` in the commit message). A fault this misses becomes a scenario.
+
+Limits: with ESPN and api-sports both silent there is no score to show. A game
+with no confirmed kickoff time is not watched. api-sports' free plan gives 100
+calls a day, so the check stops asking at the last 25. First live use: Ireland v
+England, Sat 6 Feb 2027, 07:10 Sydney time.
+
 ## The pulse and fans online now: counted in a Worker, kept in a file
 
 `fans-worker/` is a second Cloudflare Worker (`rugby-tracker-fans`), apart from
@@ -715,6 +787,9 @@ unless a caller passes `page: true`.
   an expired dispatch token, which needs Nico's hands (`worker/README.md`).
   Before this only the weekly health check looked, over 7 days, while the
   Worker was starting 9 refresh runs in 10.
+- **A fault during a Test (27 Dec 2026).** The live check's "🔴 Live Test
+  fault" issue is assigned to Nico when fans can still see something wrong
+  after 15 minutes of repairs ("While a Test is on").
 - **Silent — everything else.** The watchdog re-dispatches any overdue job
   first (self-heal) and records the state in `editorial/health/ops-status.json`
   and `ops-status.md`: current signals, heal attempts and streaks, a 35-day

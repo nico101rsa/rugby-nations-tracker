@@ -18,7 +18,7 @@
 
 import { execSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { pushWithRetries, BOT_IDENTITY } from "./git-push-retry.mjs";
+import { pushWithRetries, pickUpFixes, BOT_IDENTITY } from "./git-push-retry.mjs";
 import { liveTracked } from "./espn-scored.mjs";
 import { correctedKickoffMs, keyOf, KICKOFF_OVERRIDES } from "./kickoff-overrides.mjs";
 
@@ -61,6 +61,8 @@ export function inBurstWindow(fixtures, nowMs = Date.now(), table = KICKOFF_OVER
 // Deps injectable for tests, matching runLiveBurst.
 export async function runFixturesBurst({
   build,
+  // Runs before every pass: a fix merged during the game reaches this burst.
+  pickUp = () => {},
   publish = () => {},
   stillLive = async () => false,
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
@@ -73,6 +75,7 @@ export async function runFixturesBurst({
   let consecutiveFailures = 0;
   while (true) {
     try {
+      pickUp();
       await build();
       iterations++;
       publish(`Live fixtures refresh ${new Date().toISOString()}`);
@@ -150,6 +153,7 @@ const readFixtures = async () => {
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
   const { iterations } = await runFixturesBurst({
     build: () => buildPass(),
+    pickUp: () => { if (process.env.GITHUB_ACTIONS) pickUpFixes(); },
     publish: gitPublish,
     // Re-read from disk each time: the build we just ran is what decides
     // whether the game is still on.

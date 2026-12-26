@@ -20,6 +20,8 @@ import { tourFixtures, loadProbeResults } from "./seed-tour.mjs";
 import { standing as standingAnnounced } from "./seed-announced.mjs";
 import { venueLabel } from "./venues.mjs";
 import { applyKickoffOverrides, correctedKickoffMs, keyOf, KICKOFF_OVERRIDES } from "./kickoff-overrides.mjs";
+import { unswapScores } from "./score-overrides.mjs";
+import { laySecondScores, loadSecondScores } from "./second-scores.mjs";
 import { writeCalendars } from "./build-calendars.mjs";
 import { projectedFinals, repairedFinals, rncComp, withoutPartialFinals } from "./projected-finals.mjs";
 
@@ -301,8 +303,10 @@ export async function fetchSeriesScores(playedSeriesEvents, fetchJson = defaultG
   return scores;
 }
 
+// Every vendor request has a time limit: a request that never answers would
+// hold the refresh run, and every run queued behind it, in the middle of a game.
 async function defaultGetJson(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.json();
 }
@@ -376,7 +380,7 @@ async function main() {
   if (candidates.length) {
     const byId = new Map(merged.map((e) => [`espn-${e.event?.id}`, e]));
     const raw = candidates.map((f) => byId.get(f.id)).filter(Boolean);
-    const scores = withHandFinals(await fetchLiveStates(raw));
+    const scores = withHandFinals(unswapScores(await fetchLiveStates(raw), candidates));
     const liveN = Object.values(scores).filter((s) => s.live).length;
     console.log(`scores: filled ${Object.keys(scores).length}/${candidates.length} ESPN-scored games (${liveN} live)`);
     fixtures = buildFixtures(merged, names, nations, { now, scores, resultKeys });
@@ -421,6 +425,9 @@ async function main() {
   const tour = tourFixtures(await loadProbeResults());
   console.log(`seeded ${tour.length} NZ-tour fixtures (${tour.filter((f) => f.homeScore != null).length} with results)`);
   fixtures.push(...tour);
+  // A game in play that ESPN has no score for takes the second vendor's, which
+  // the live Test check keeps in scripts/second-scores.json (27 Dec 2026).
+  fixtures = laySecondScores(fixtures, await loadSecondScores());
   const out = await publishFixtures(fixtures);
   const kinds = out.fixtures.reduce((m, f) => ((m[f.comp.label] = (m[f.comp.label] ?? 0) + 1), m), {});
   console.log(`fixtures.json written — ${out.fixtures.length} fixtures:`, JSON.stringify(kinds));

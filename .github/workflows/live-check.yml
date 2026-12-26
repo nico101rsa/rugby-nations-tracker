@@ -1,0 +1,80 @@
+name: Live Test check
+
+# While a Test is on, looks at the app every five minutes the way a phone does,
+# repairs what it can and writes down what it saw (scripts/live-check-run.mjs;
+# the rules are in scripts/live-check.mjs, the working agreement in CLAUDE.md,
+# "While a Test is on"). Nico asked for it on Sun 27 Dec 2026.
+#
+# One run covers a whole block of games: it loops until no Test is on, or for
+# 5.5 hours and then starts its own successor. So it needs starting only once.
+# The Cloudflare Worker asks every 15 minutes while a Test is on
+# (worker/src/index.js); GitHub's own timer below is the second starter, for a
+# day the Worker is down. A run that finds no Test on, or another run already on
+# watch, stops within seconds.
+#
+# No concurrency group, on purpose: GitHub would cancel the waiting run each
+# time a newer one queued and fill the list with "cancelled" runs. The script
+# looks for an older run itself.
+#
+# A cloud Claude session can't dispatch a workflow. To start a run from one,
+# change the "Start requested" line at the bottom of this file and merge.
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/live-*"]
+    paths:
+      - .github/workflows/live-check.yml
+      - scripts/live-check.mjs
+      - scripts/live-check-run.mjs
+      - scripts/live-check-replay.mjs
+      - scripts/live-window.mjs
+
+permissions:
+  actions: write    # stop a hung score refresh, start a new one, start the successor
+  contents: write   # the second source's score, when ESPN is silent
+  issues: write     # the status issue, and the page when a fault lasts
+  pages: write      # publish the app's files again when GitHub's own deploy failed
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUGBY_API_KEY: ${{ secrets.RUGBY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # On main: one real look first if a push started it, so an edit proves
+      # itself, then the watch.
+      - name: One look
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node scripts/live-check-run.mjs --once
+
+      - name: Watch
+        if: github.ref == 'refs/heads/main'
+        run: node scripts/live-check-run.mjs
+
+      # On a branch: the tests, every replay, and one replay through the real
+      # loop and a real issue ("Live Test check (rehearsal)"). Lines in the
+      # head commit's message choose it: "Rehearse: espn-silent" and "Every: 300" (seconds
+      # between looks; match speed is 300).
+      - name: Tests
+        if: github.ref != 'refs/heads/main'
+        run: node --test scripts/live-check.test.mjs scripts/fixtures-burst.test.mjs scripts/score-overrides.test.mjs
+      - name: May the job run its repairs?
+        if: github.ref != 'refs/heads/main'
+        run: node scripts/live-check-run.mjs --try-repairs
+      - name: Rehearse
+        if: github.ref != 'refs/heads/main'
+        run: |
+          name=$(git log -1 --format=%B | sed -n 's/^Rehearse: *//p' | head -1)
+          every=$(git log -1 --format=%B | sed -n 's/^Every: *//p' | head -1)
+          node scripts/live-check-run.mjs --replay "${name:-espn-silent}" --every "${every:-5}" --issue
+
+# Start requested: never

@@ -20,9 +20,12 @@
 // pending run per group, so a Worker fire landing next to a scheduled one
 // queues rather than duplicating work or burning api-sports quota twice.
 
+import { liveCheckDue } from "./live-check-due.js";
+
 const REPO = "nico101rsa/rugby-nations-tracker";
 const WORKFLOW = "refresh-data.yml";
 const DIGEST_WORKFLOW = "generate-digests.yml";
+const LIVE_WORKFLOW = "live-check.yml";
 // Must match the string silent-failures.mjs looks for in run titles.
 const WORKER_SOURCE = "cloudflare-worker";
 
@@ -86,6 +89,9 @@ export default {
       }
     };
     ctx.waitUntil(dispatch(env).then(log(WORKFLOW)));
+    if (event.cron === "*/15 * * * *") {
+      ctx.waitUntil(liveCheckDue(event.scheduledTime).then((due) => (due ? dispatch(env, LIVE_WORKFLOW, null).then(log(LIVE_WORKFLOW)) : null)));
+    }
     // Digests ride the quarter-hour cron only. At Sat 08:00 both crons fire a
     // separate event each; gating on the expression keeps that to one dispatch.
     if (event.cron === "*/15 * * * *" && digestDue(new Date(event.scheduledTime))) {
