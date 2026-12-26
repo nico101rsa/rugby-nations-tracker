@@ -28,7 +28,7 @@ import { scoredByEspn } from "./espn-scored.mjs";
 
 const SITE = "https://site.api.espn.com/apis/site/v2/sports/rugby";
 async function getJson(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(20000) });   // never hold a live refresh open
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.json();

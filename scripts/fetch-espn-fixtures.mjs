@@ -135,7 +135,7 @@ export async function getJson(url, { fetchImpl = fetch, sleep = (ms) => new Prom
     if (attempt > 1) await sleep(1500 * (attempt - 1));
     let res;
     try {
-      res = await fetchImpl(url);
+      res = await fetchImpl(url, { signal: AbortSignal.timeout(20000) });   // never hold a live refresh open
     } catch (err) {
       last = new Error(`${err?.message ?? err} for ${url}`);
       continue;
