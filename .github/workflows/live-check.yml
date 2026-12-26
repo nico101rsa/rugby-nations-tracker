@@ -61,8 +61,8 @@ jobs:
         run: node scripts/live-check-run.mjs
 
       # On a branch: the tests, every replay, and one replay through the real
-      # loop and a real issue ("Live Test check (rehearsal)"). The head commit's
-      # trailers choose it: "Rehearse: espn-silent" and "Every: 300" (seconds
+      # loop and a real issue ("Live Test check (rehearsal)"). Lines in the
+      # head commit's message choose it: "Rehearse: espn-silent" and "Every: 300" (seconds
       # between looks; match speed is 300).
       - name: Tests
         if: github.ref != 'refs/heads/main'
@@ -73,8 +73,8 @@ jobs:
       - name: Rehearse
         if: github.ref != 'refs/heads/main'
         run: |
-          name=$(git log -1 --format='%(trailers:key=Rehearse,valueonly)' | head -1)
-          every=$(git log -1 --format='%(trailers:key=Every,valueonly)' | head -1)
+          name=$(git log -1 --format=%B | sed -n 's/^Rehearse: *//p' | head -1)
+          every=$(git log -1 --format=%B | sed -n 's/^Every: *//p' | head -1)
           node scripts/live-check-run.mjs --replay "${name:-espn-silent}" --every "${every:-5}" --issue
 
 # Start requested: never

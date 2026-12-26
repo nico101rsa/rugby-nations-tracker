@@ -255,7 +255,7 @@ export async function pass({ now, look, act: doIt, report, state, rehearsal = fa
     swapped: (g) => isSwapped(g.home.code, g.away.code, g.date),
   });
   const before = new Set(state.open ?? []);
-  const note = (text) => { state.log.push({ t: now, text }); log(`${sydney(now)}  ${text}`); };
+  const note = (text) => { if (state.log.at(-1)?.text === text) return; state.log.push({ t: now, text }); log(`${sydney(now)}  ${text}`); };
   for (const g of games) log(`${sydney(now)}  ${g.label} ${g.minute}': app ${g.phone} | ESPN ${g.espn} | second ${g.second}`);
   for (const f of faults) if (!before.has(f.id)) note(`FAULT ${f.detail}`);
   for (const id of before) if (!faults.some((f) => f.id === id)) note(`cleared: ${id.replace(":", " ")}`);
