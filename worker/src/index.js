@@ -20,13 +20,12 @@
 // pending run per group, so a Worker fire landing next to a scheduled one
 // queues rather than duplicating work or burning api-sports quota twice.
 
-import { gamesOn } from "../../scripts/live-window.mjs";
+import { liveCheckDue } from "./live-check-due.js";
 
 const REPO = "nico101rsa/rugby-nations-tracker";
 const WORKFLOW = "refresh-data.yml";
 const DIGEST_WORKFLOW = "generate-digests.yml";
 const LIVE_WORKFLOW = "live-check.yml";
-const FIXTURES_URL = "https://nico101rsa.github.io/rugby-nations-tracker/fixtures.json";
 // Must match the string silent-failures.mjs looks for in run titles.
 const WORKER_SOURCE = "cloudflare-worker";
 
@@ -43,22 +42,6 @@ function digestDue(now) {
   if (now.getUTCMinutes() >= 15) return false;
   const h = now.getUTCHours();
   return h === 20 || (now.getUTCDay() === 6 && [8, 12, 17, 22].includes(h));
-}
-
-// Is a Test on (or 20 minutes away)? Then the live check should be running:
-// scripts/live-check-run.mjs, one run per block of games. It is asked for on
-// every quarter hour of the block, because a run that finds another on watch
-// stops at once, and one that died is replaced within 15 minutes. If the app's
-// own file can't be read, ask anyway: that is a fault worth looking at in a
-// game, and with no game on the run ends in seconds.
-export async function liveCheckDue(nowMs, get = fetch) {
-  try {
-    const res = await get(FIXTURES_URL, { signal: AbortSignal.timeout(10000) });
-    if (!res.ok) return true;
-    return gamesOn((await res.json()).fixtures, nowMs).length > 0;
-  } catch {
-    return true;
-  }
 }
 
 async function dispatch(env, workflow = WORKFLOW, inputs = { source: WORKER_SOURCE }) {

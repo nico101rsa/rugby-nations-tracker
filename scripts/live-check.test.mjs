@@ -257,7 +257,7 @@ test("every ESPN request the live build makes has a time limit", () => {
 });
 
 test("the Worker starts the check only while a Test is on, or when it can't tell", async () => {
-  const { liveCheckDue } = await import("../worker/src/index.js");
+  const { liveCheckDue } = await import("../worker/src/live-check-due.js");
   const { game } = simulate("healthy");
   const ko = Date.parse(game.date);
   const get = async () => ({ ok: true, json: async () => ({ fixtures: [game] }) });
