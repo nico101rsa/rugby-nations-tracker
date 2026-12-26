@@ -70,6 +70,12 @@ jobs:
       - name: May the job run its repairs?
         if: github.ref != 'refs/heads/main'
         run: node scripts/live-check-run.mjs --try-repairs
+      # The first Test, and the World Cup opener, which ESPN already lists.
+      - name: One look with the real feeds, as if a Test were on
+        if: github.ref != 'refs/heads/main'
+        run: |
+          node scripts/live-check-run.mjs --at 2027-02-05T20:40:00Z
+          node scripts/live-check-run.mjs --at 2027-10-01T11:10:00Z
       - name: Rehearse
         if: github.ref != 'refs/heads/main'
         run: |

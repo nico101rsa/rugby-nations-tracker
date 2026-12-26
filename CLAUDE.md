@@ -347,7 +347,9 @@ during a game only when a fault needs his hands or fans can still see it after
 <scenario>` (`live-check-replay.mjs`: the real grand final, a hung refresh,
 ESPN silent, both vendors mirrored and six more). A push to a `claude/live-*`
 branch plays one through the real loop and a real issue on Actions (lines
-`Rehearse:` and `Every:` in the commit message). A fault this misses becomes a scenario.
+`Rehearse:` and `Every:` in the commit message). `--at <time>` is one look with
+the real feeds and vendors as if it were that minute; it repairs nothing. A
+fault this misses becomes a scenario.
 
 Limits: with ESPN and api-sports both silent there is no score to show. A game
 with no confirmed kickoff time is not watched. api-sports' free plan gives 100

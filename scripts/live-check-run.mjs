@@ -6,6 +6,9 @@
 //   node scripts/live-check-run.mjs --once                one look, no loop
 //   node scripts/live-check-run.mjs --try-repairs         proves the token may start a refresh and publish the
 //                                                         app's files (both harmless off a match day)
+//   node scripts/live-check-run.mjs --at 2027-02-05T20:40:00Z
+//                                                         one look with the real feeds and vendors as if it were
+//                                                         that minute; prints the report and repairs nothing
 //   node scripts/live-check-run.mjs --replay <scenario> [--every <seconds>] [--issue]
 //                                                         a recorded or made-up game (live-check-replay.mjs)
 //
@@ -130,7 +133,10 @@ export function makeLook({ gh, key = process.env.RUGBY_API_KEY, get = getJson, r
         for (const d of new Set(ask.map((g) => day(g.date)))) {
           const res = await fetch(`${SECOND}?date=${d}`, { headers: { "x-apisports-key": key }, signal: AbortSignal.timeout(20000) });
           left = Number(res.headers.get("x-ratelimit-requests-remaining") ?? NaN) || left;
-          states.push(...secondStates((await res.json())?.response, API_SPORTS_CODE_BY_ID));
+          const day = await res.json();
+          // It answers 200 with its reason inside when it refuses a request.
+          if (day?.errors && Object.keys(day.errors).length) log(`second vendor: ${JSON.stringify(day.errors).slice(0, 200)}`);
+          states.push(...secondStates(day?.response, API_SPORTS_CODE_BY_ID));
         }
         second = { at: now, states };
       } catch (err) { log(`second vendor: ${err.message}`); }
@@ -312,6 +318,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       report: issue ? makeReport({ gh, title, page: false }) : undefined,
     });
     if (issue) await gh.findIssue(title).then((i) => i && gh.call("PATCH", `issues/${i.number}`, { state: "closed" }));
+  } else if (arg("--at")) {
+    const now = Date.parse(arg("--at"));
+    let body = "";
+    const state = await pass({
+      now, look: makeLook({ gh: github() }), report: async (b) => { body = b; }, state: { mem: {}, open: [], log: [] },
+      act: async (actions) => actions.map((a) => `(not run) ${a.kind}`),
+    });
+    console.log(body);
+    if (!state.on) { console.log("No Test is on at that minute."); process.exit(1); }
   } else if (process.argv.includes("--try-repairs")) {
     const said = await act([{ kind: "pages", for: [] }, { kind: "refresh", for: [] }], { gh: github() });
     console.log(said.join("\n"));
