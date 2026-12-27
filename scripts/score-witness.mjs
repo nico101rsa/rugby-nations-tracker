@@ -19,6 +19,11 @@
 // fix for the grand final (30 Nov) compared the latest scores and was right only
 // while the slow vendor happened to be level.
 //
+// On 27 Dec 2026 it was also run over 109 finals of past seasons (the Six
+// Nations of 2025 and 2026, the 2025 Rugby Championship, the 2026 tests, the 2023
+// World Cup): ESPN had none of them swapped and the check turned none round. Six
+// tests had no list at all; there the second vendor is the only cover.
+//
 // Can it be wrong the other way, and turn a right score round? A list that is
 // short (a row not in yet) can't do it: a right score is never below the list
 // on one side and above it on the other in just that way. A penalty try, which
@@ -75,7 +80,12 @@ export function sidesOf(home, away, events) {
   if (home == null || away == null || Number(home) === Number(away) || !events?.length) return null;
   const seen = new Set(runningScores(events));
   const right = seen.has(`${home}-${away}`), swapped = seen.has(`${away}-${home}`);
-  return right === swapped ? null : right ? "right" : "swapped";
+  if (right !== swapped) return right ? "right" : "swapped";
+  // Neither: most often a penalty try that no row shows yet. Seven points short
+  // on one side of a true score is still the right way round. Only ever used to
+  // clear a score, never to turn one.
+  const short = (h, a) => seen.has(`${h - 7}-${a}`) || seen.has(`${h}-${a - 7}`);
+  return !right && short(home, away) && !short(away, home) ? "right" : null;
 }
 
 export const flipEvents = (events) => events?.map((e) => ({ ...e, team: e.team === "home" ? "away" : "home" }));

@@ -21,6 +21,8 @@ test("a score is held against its own scoring list, however late it is", () => {
   assert.equal(sidesOf(0, 7, ev), "swapped", "two scores behind and on the wrong side");
   assert.equal(sidesOf(5, 10, ev), "swapped");
   assert.equal(sidesOf(12, 5, ev), null, "a score the list has not reached yet says nothing");
+  assert.equal(sidesOf(17, 5, ev), "right", "seven short is a penalty try no row shows");
+  assert.equal(sidesOf(5, 17, ev), null, "but seven short never turns a score round");
   assert.equal(sidesOf(5, 5, ev), null);
   assert.equal(sidesOf(null, null, ev), null);
   assert.equal(sidesOf(7, 0, []), null);
