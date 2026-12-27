@@ -2,49 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "Fiji Rugby Union",
-      "host": "fijirugby.com",
-      "homepage": "https://www.fijirugby.com",
-      "teams": [
-        "Fiji"
-      ],
-      "why": "Official source to address the persistent lack of 15s-specific news in current retrieval feeds for Fiji.",
-      "proposed": "2026-11-30",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-11-30",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-01",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-02",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-03",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-04",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-05",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-06",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        }
-      ],
-      "decided": "2026-12-06"
-    },
-    {
       "outlet": "The Sydney Morning Herald",
       "host": "smh.com.au",
       "homepage": "https://www.smh.com.au/sport/rugby-union",
@@ -763,6 +720,17 @@
           "hits": {
             "Ireland": 2
           }
+        },
+        {
+          "date": "2026-12-28",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Ireland": 3,
+            "Wales": 2,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -857,6 +825,15 @@
         },
         {
           "date": "2026-12-27",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1
+          }
+        },
+        {
+          "date": "2026-12-28",
           "feedUrl": "https://rugby.com.ar/feed/",
           "items": 10,
           "hits": {
@@ -1009,6 +986,18 @@
             "Italy": 1,
             "Argentina": 6
           }
+        },
+        {
+          "date": "2026-12-28",
+          "feedUrl": "https://uar.com.ar/feed/",
+          "items": 12,
+          "hits": {
+            "Fiji": 1,
+            "France": 3,
+            "Ireland": 1,
+            "Italy": 1,
+            "Argentina": 6
+          }
         }
       ],
       "decided": "2026-12-20"
@@ -1078,6 +1067,15 @@
           "hits": {
             "Ireland": 1,
             "Argentina": 5,
+            "Australia": 1
+          }
+        },
+        {
+          "date": "2026-12-28",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 95,
+          "hits": {
+            "Argentina": 13,
             "Australia": 1
           }
         }
@@ -1170,6 +1168,17 @@
             "New Zealand": 1,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2026-12-28",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 11,
+            "New Zealand": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-25"
@@ -1203,6 +1212,15 @@
             "Scotland": 9,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2026-12-28",
+          "feedUrl": "https://www.scotsman.com/rss",
+          "items": 42,
+          "hits": {
+            "England": 1,
+            "Scotland": 14
+          }
         }
       ],
       "decided": "2026-12-26"
@@ -1226,6 +1244,10 @@
         {
           "date": "2026-12-27",
           "error": "no feed found (9 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-28",
+          "error": "no feed found (9 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -1248,6 +1270,28 @@
         {
           "date": "2026-12-27",
           "error": "no feed found (9 tried; homepage HTTP 429)"
+        },
+        {
+          "date": "2026-12-28",
+          "error": "no feed found (9 tried; homepage HTTP 429)"
+        }
+      ]
+    },
+    {
+      "outlet": "The Fiji Times",
+      "host": "fijitimes.com.fj",
+      "homepage": "https://www.fijitimes.com.fj/",
+      "teams": [
+        "Fiji"
+      ],
+      "why": "It is a primary daily newspaper in Fiji and would provide more immediate coverage of the national team than the stale background items currently appearing.",
+      "proposed": "2026-12-28",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-28",
+          "error": "no feed found (9 tried)"
         }
       ]
     }

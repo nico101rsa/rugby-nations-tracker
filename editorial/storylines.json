@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-27T03:19:52.381Z",
+  "updatedAt": "2026-12-27T20:00:38.557Z",
   "note": "Open editorial storylines — the quiet-day backlog. See docs/adr/0002 in the app repo. Relevance is re-checked by a live search at use time; the dates here are housekeeping only.",
-  "count": 243,
+  "count": 248,
   "storylines": [
     {
       "id": "dan-sheehan-s-injury-3k1o7y",
@@ -3016,6 +3016,11 @@
       "resolution": "until Rassie Erasmus completes his six-match suspension",
       "sources": [
         {
+          "title": "Erasmus: 'Weird' ban punishing South Africa, not me",
+          "link": "https://www.rte.ie/sport/rugby/2026/1214/1602920-erasmus-weird-ban-punishing-south-africa-not-me/",
+          "feedName": "RTÉ Sport Rugby"
+        },
+        {
           "title": "Banned Springboks coach Rassie Erasmus takes fight to World Rugby in public move",
           "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/banned-springboks-coach-rassie-erasmus-35086234",
           "feedName": "WalesOnline"
@@ -3024,15 +3029,10 @@
           "title": "Rassie ranked among sport’s biggest villains",
           "link": "https://www.sarugbymag.co.za/rassie-ranked-among-sports-biggest-villains/",
           "feedName": "SA Rugby Magazine"
-        },
-        {
-          "title": "Stick handed two-game ban for pre-match Ireland comments",
-          "link": "https://www.rte.ie/sport/rugby/2026/1209/1602251-stick-handed-two-game-ban-for-pre-match-ireland-comments/",
-          "feedName": "RTÉ Sport Rugby"
         }
       ],
       "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-28",
       "uses": 0
     },
     {
@@ -4423,7 +4423,7 @@
         }
       ],
       "firstSeen": "2026-12-23",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "uses": 0
     },
     {
@@ -4571,7 +4571,7 @@
         }
       ],
       "firstSeen": "2026-12-24",
-      "lastSeen": "2026-12-24",
+      "lastSeen": "2026-12-28",
       "uses": 0
     },
     {
@@ -4778,7 +4778,7 @@
         }
       ],
       "firstSeen": "2026-12-25",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "uses": 1,
       "lastUsed": "2026-12-27"
     },
@@ -5407,7 +5407,8 @@
       ],
       "firstSeen": "2026-12-27",
       "lastSeen": "2026-12-27",
-      "uses": 0
+      "uses": 1,
+      "lastUsed": "2026-12-28"
     },
     {
       "id": "munster-s-search-for-1p6d4f7",
@@ -5562,12 +5563,22 @@
     },
     {
       "id": "david-m-l-s-fv0sfs",
-      "subject": "David Mélé's potential departure from Toulouse",
+      "subject": "David Mélé's departure from Toulouse for a new Top 14 coaching role",
       "teams": [
         387
       ],
       "resolution": "until Toulouse confirms whether David Mélé joins a new Top 14 staff",
       "sources": [
+        {
+          "title": "Transferts. Top 14. Clermont : Thibaud Lanen conservé, les prospections continuent pour le staff",
+          "link": "https://www.rugbyrama.fr/2026/12/21/transferts-top-14-clermont-thibaut-lanen-conserve-les-prospections-continuent-pour-le-staff-13714030.php",
+          "feedName": "Rugbyrama"
+        },
+        {
+          "title": "Transferts. Top 14 - Exclu Midol. Romain Carmignani attendu dans un club de l&#039;élite, Sébastien Fouassier va prolonger à Aix",
+          "link": "https://www.rugbyrama.fr/2026/12/23/transferts-top-14-exclu-midol-romain-carmignani-attendu-dans-un-club-de-lelite-sebastien-fouassier-va-prolonger-a-aix-13717267.php",
+          "feedName": "Rugbyrama"
+        },
         {
           "title": "Transferts. Top 14. Toulouse : l&#039;entraîneur toulousain David Mélé proche de rejoindre une autre écurie de Top 14",
           "link": "https://www.rugbyrama.fr/2026/12/21/transferts-top-14-toulouse-lentraineur-toulousain-david-mele-proche-de-rejoindre-une-autre-ecurie-de-top-14-13714048.php",
@@ -5575,7 +5586,7 @@
         }
       ],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-28",
       "uses": 0
     },
     {
@@ -5816,6 +5827,99 @@
       ],
       "firstSeen": "2026-12-27",
       "lastSeen": "2026-12-27",
+      "uses": 0
+    },
+    {
+      "id": "kyle-sinckler-s-return-2tw37",
+      "subject": "Kyle Sinckler's return to the Gallagher Premiership from Toulon",
+      "teams": [
+        386,
+        387
+      ],
+      "resolution": "until Sinckler officially signs with a specific English club for the 2027-28 season",
+      "sources": [
+        {
+          "title": "Prem Rugby: Kyle Sinckler lascerà Tolone per tornare in Inghilterra",
+          "link": "https://www.onrugby.it/2026/12/26/prem-rugby-kyle-sinckler-lascera-tolone-per-tornare-in-inghilterra/",
+          "feedName": "OnRugby"
+        }
+      ],
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-28",
+      "uses": 0
+    },
+    {
+      "id": "tom-staniforth-s-potential-1em8z1f",
+      "subject": "Tom Staniforth's potential transfer from Castres to Connacht",
+      "teams": [
+        387,
+        388
+      ],
+      "resolution": "until Connacht officially announce the signing of the second-row forward",
+      "sources": [
+        {
+          "title": "Transferts. Top 14 - Un deuxième ligne du XV de France a donné son accord au Connacht pour la saison prochaine",
+          "link": "https://www.rugbyrama.fr/2026/12/27/transferts-top-14-le-deuxieme-ligne-international-de-castres-tom-staniforth-a-donne-son-accord-a-une-province-irlandaise-13721474.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-28",
+      "uses": 0
+    },
+    {
+      "id": "damian-penaud-s-international-9ufmrx",
+      "subject": "Damian Penaud's international future and selection for the 2027 Six Nations",
+      "teams": [
+        387
+      ],
+      "resolution": "until Fabien Galthié names his squad for the 2027 Six Nations Championship",
+      "sources": [
+        {
+          "title": "Top 14 / XV de France. \"Penaud, les tourments d’un génie\". Blessures, concurrence et légère perte de confiance : enquête sur l’étrange déclassement d’un génie du jeu",
+          "link": "https://www.rugbyrama.fr/2026/12/21/top-14-xv-de-france-penaud-les-tourments-dun-genie-blessures-concurrence-et-legere-perte-de-confiance-enquete-sur-letrange-declassement-dun-genie-du-13711036.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-28",
+      "uses": 0
+    },
+    {
+      "id": "the-scarlets-pursuit-of-1ctfibr",
+      "subject": "The Scarlets' pursuit of a loan signing to reinforce their pack",
+      "teams": [
+        391
+      ],
+      "resolution": "until the Scarlets officially announce a new forward arrival on loan",
+      "sources": [
+        {
+          "title": "Scarlets close in on powerful loan signing in bid to solve pressing problem",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/scarlets-close-powerful-loan-signing-35108943",
+          "feedName": "WalesOnline"
+        }
+      ],
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-28",
+      "uses": 0
+    },
+    {
+      "id": "adrea-cocagi-s-four-149kuk4",
+      "subject": "Adrea Cocagi's four-week suspension and return for Castres",
+      "teams": [
+        28,
+        387
+      ],
+      "resolution": "until Cocagi completes his ban and is eligible for selection again",
+      "sources": [
+        {
+          "title": "Top 14 - Adrea Cocagi (Castres) suspendu quatre semaines après avoir été cité suite à un plaquage dangereux contre La Rochelle",
+          "link": "https://www.rugbyrama.fr/2026/12/23/top-14-adrea-cocagi-castres-suspendu-quatre-semaines-apres-avoir-ete-cite-suite-a-un-plaquage-dangereux-contre-la-rochelle-13717165.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-28",
       "uses": 0
     }
   ]
