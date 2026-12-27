@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { evaluate, planHeals, pageable, espnStates, secondStates, phoneState, MAX_TRIES } from "./live-check.mjs";
-import { pass, statusBody, pageAction, pageBody, espnCode, makeReport, makeLook, STATUS_TITLE, PAGE_TITLE } from "./live-check-run.mjs";
+import { pass, statusBody, pageAction, pageBody, espnCode, makeReport, makeLook, keep, STATUS_TITLE, PAGE_TITLE } from "./live-check-run.mjs";
 import { SCENARIOS, rehearse, simulate } from "./live-check-replay.mjs";
 import { gamesOn, matchBlocks, watchable } from "./live-window.mjs";
 import { keepSecond, laySecondScores, secondKey } from "./second-scores.mjs";
@@ -282,4 +282,31 @@ test("one unanswered ESPN request is not a silence, and a newer score on the pho
   assert.deepEqual(c.faults.map((f) => [f.rule, f.quiet]), [["no-source", true]], "silent, but the phone is ahead of the slower source");
   const d = evaluate(world(35, null, [7, 0], [10, 0]), c.mem);
   assert.equal(d.faults[0].quiet, false, "the second source has moved past it");
+});
+
+test("each game leaves a row: how far behind, how long the wrong side, how late the result", async () => {
+  const row = async (name) => Object.values((await rehearse(name, { pass, log: () => {} })).record)[0];
+  const good = await row("healthy");
+  assert.ok(good.looks > 20 && good.behind === 0 && good.wrongSide === 0 && good.finalLate <= 5, JSON.stringify(good));
+  const names = Object.keys(SCENARIOS);
+  const rows = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await row(n)])));
+  assert.ok(names.some((n) => rows[n].behind >= 10), "a frozen score shows in its row");
+  assert.ok(names.some((n) => rows[n].wrongSide >= 5), "so does a swapped one");
+});
+
+test("two runs over one game make one row, and a failed save never costs a look", async () => {
+  let files = null;
+  const gh = { call: async (m, p, b) => {
+    if (p.startsWith("contents/")) { if (!files) throw new Error("HTTP 404"); return { content: Buffer.from(JSON.stringify(files)).toString("base64") }; }
+    if (p === "git/trees") { files = JSON.parse(b.tree.find((x) => x.path === "games.json").content); return { sha: "t" }; }
+    if (m === "GET") return p.startsWith("git/ref/") ? { object: { sha: "a" } } : { tree: { sha: "b" } };
+    return { sha: "c" };
+  } };
+  const r = { label: "Ireland v England", date: "2027-02-05T20:10:00.000Z", looks: 10, behind: 4, wrongSide: 0, finalLate: null, faults: [], last: 0 };
+  const saved = await keep(gh, { run: "1", on: true, record: { "IRE-ENG": r } }, "");
+  assert.equal(await keep(gh, { run: "1", on: true, record: { "IRE-ENG": { ...r, looks: 11 } } }, saved), saved, "nothing worth writing");
+  await keep(gh, { run: "2", on: false, record: { "IRE-ENG": { ...r, looks: 5, behind: 9, finalLate: 3, final: "FT 20-13" } } }, "");
+  const g = files["2027-02-05 IRE-ENG"];
+  assert.deepEqual([g.looks, g.behind, g.finalLate, g.final], [15, 9, 3, "FT 20-13"]);
+  assert.equal(await keep({ call: async () => { throw new Error("HTTP 500"); } }, { run: "3", record: { "IRE-ENG": r } }, "x", { log: () => {} }), "x");
 });

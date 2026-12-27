@@ -18,8 +18,10 @@
 
 import { execSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
+import { holdBadFeeds } from "./feed-contract.mjs";
 import { pushWithRetries, pickUpFixes, BOT_IDENTITY } from "./git-push-retry.mjs";
 import { liveTracked } from "./espn-scored.mjs";
+import { gamesOn } from "./live-window.mjs";
 import { correctedKickoffMs, keyOf, KICKOFF_OVERRIDES } from "./kickoff-overrides.mjs";
 
 const PRE_MS = 15 * 60000;             // start 15 min before kickoff
@@ -29,7 +31,16 @@ const PRE_MS = 15 * 60000;             // start 15 min before kickoff
 // costs nothing but a few no-op rebuilds.
 const POST_MS = 180 * 60000;
 const POLL_MS = 3 * 60000;
-const BURST_MAX_MS = 2 * 60 * 60000;   // one landed fire covers a full match, well under the 6h job cap
+// Until 27 Dec 2026 this was two hours. A burst that starts on time starts 15
+// minutes before kickoff, so it ended at about the 66th minute of EVERY game and
+// left the finish to whichever run was waiting. On Sat 17 Oct 2026 that run
+// published nothing (git-push-retry.mjs, moveToUpstream) and phones stood on
+// 14-43 for 74 minutes. The loop stops by itself when no game is on; this only
+// has to stay under GitHub's 6-hour job limit, with the other burst before it.
+export const BURST_MAX_MS = 4 * 60 * 60000;
+// nations.json's own burst runs earlier in the same job. While a Nations
+// Championship game is on too, hand the job over at the old length.
+const SHARED_MAX_MS = 2 * 60 * 60000;
 const MAX_CONSECUTIVE_FAILURES = 5;    // ~15 min of nothing working — stop pretending
 
 // Is a test/series/tour game actually in play right now?
@@ -53,6 +64,10 @@ export function inBurstWindow(fixtures, nowMs = Date.now(), table = KICKOFF_OVER
     return Number.isFinite(ko) && nowMs >= ko - PRE_MS && nowMs <= ko + POST_MS;
   });
 }
+
+// Is a Nations Championship game on? Its scores come from the job's other burst.
+export const championshipOn = (fixtures, nowMs = Date.now()) =>
+  gamesOn(fixtures, nowMs).some((f) => String(f.comp?.key ?? "").startsWith("rnc-"));
 
 // Build once, then keep rebuilding while a game is in play. The first build is
 // unconditional: the workflow only reaches this script when a rebuild is
@@ -94,7 +109,7 @@ export async function runFixturesBurst({
       }
     }
     if (now() - started >= burstMs) break;    // burst window elapsed
-    if (!(await stillLive())) break;          // nothing in play any more
+    if (!(await stillLive(now() - started))) break;   // nothing in play any more
     await sleep(intervalMs);
   }
   return { iterations, consecutiveFailures };
@@ -138,6 +153,7 @@ export const PUBLISH_PATHS = ["fixtures.json", "calendar", "standings.json", "sc
 
 function gitPublish(msg) {
   if (!process.env.GITHUB_ACTIONS) return;
+  holdBadFeeds({ names: ["fixtures.json", "standings.json"] });
   execSync(`git add ${PUBLISH_PATHS.join(" ")}`);
   if (!execSync("git diff --cached --name-only").toString().trim()) return; // no change → no Pages build
   execSync(`git ${BOT_IDENTITY} commit -m ${JSON.stringify(msg)}`);
@@ -157,7 +173,11 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     publish: gitPublish,
     // Re-read from disk each time: the build we just ran is what decides
     // whether the game is still on.
-    stillLive: async () => inBurstWindow(await readFixtures()),
+    stillLive: async (forMs) => {
+      const rows = await readFixtures();
+      if (forMs >= SHARED_MAX_MS && championshipOn(rows)) return false;
+      return inBurstWindow(rows);
+    },
   });
   console.log(`[fixtures-burst] ${iterations} build(s)`);
 }

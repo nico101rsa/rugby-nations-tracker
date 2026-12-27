@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { scheduleKickoffs } from "./static-fixtures.mjs";
 import { refresh, refreshNewsOnly, utcDateStr, datesForWindow } from "./fetch-nations.mjs";
 import { runTourProbe } from "./probe-tour.mjs";
+import { holdBadFeeds } from "./feed-contract.mjs";
 import { pushWithRetries, BOT_IDENTITY } from "./git-push-retry.mjs";
 import { makeOverlayPass, OVERLAY_INTERVAL_MS } from "./espn-live-overlay.mjs";
 import { syncProjectedFinals } from "./build-fixtures.mjs";
@@ -80,6 +81,7 @@ function defaultIsLive() {
 function gitPublish(msg) {
   if (!process.env.GITHUB_ACTIONS) return;
   execSync("cp public/nations.json nations.json");   // mirror the file the CDN serves
+  holdBadFeeds({ names: ["nations.json"] });
   execSync("git add -A");
   const staged = execSync("git diff --cached --name-only").toString().trim();
   if (!staged) return;                               // nothing changed → no Pages build

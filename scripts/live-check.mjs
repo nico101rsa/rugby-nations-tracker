@@ -325,3 +325,27 @@ export function planHeals(faults, world, mem) {
 // The faults that ping Nico: seen by fans, and still there after the repairs
 // have had their turn.
 export const pageable = (faults, now) => faults.filter((f) => !f.quiet && now - f.since >= PAGE_MS);
+
+// ---- how good was the app, per game --------------------------------------------
+//
+// One row a game for the scorecard (games.json on the trust-log branch): the
+// longest the app's score ran behind ESPN's, how long it had the wrong side
+// winning, how long after full time the result came, all in minutes and all as
+// seen from a phone. A look is every five minutes, so each is right to about five.
+export function recordLook(rec, { games, faults, mem }, world, { sides = {} } = {}) {
+  const out = { ...rec }, { now } = world;
+  for (const g of games) {
+    if (g.minute < 0) continue;
+    const r = { label: g.label, date: sides[g.key] ?? null, looks: 0, behind: 0, wrongSide: 0, finalLate: null, faults: [], last: now, ...(out[g.key] ?? {}) };
+    const mine = faults.filter((f) => f.game === g.key), me = mem.games?.[g.key];
+    r.looks++;
+    if (me?.behindSince && mine.some((f) => f.rule === "behind")) r.behind = Math.max(r.behind, minutes(now - me.behindSince));
+    if (mine.some((f) => f.rule === "mirrored")) r.wrongSide += minutes(Math.min(now - r.last, 2 * PASS_MS)) || minutes(PASS_MS);
+    const over = me?.truths?.find((t) => t.final);
+    if (r.finalLate == null && over && g.phone.startsWith("FT")) { r.finalLate = Math.max(0, minutes(now - over.t)); r.final = g.phone; }
+    r.faults = [...new Set([...r.faults, ...mine.filter((f) => !f.quiet).map((f) => f.rule)])];
+    r.last = now;
+    out[g.key] = r;
+  }
+  return out;
+}

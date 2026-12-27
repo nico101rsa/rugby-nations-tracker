@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { inBurstWindow, runFixturesBurst, PUBLISH_PATHS, buildPass, BUILD_STEP, STANDINGS_STEPS } from "./fixtures-burst.mjs";
+import { inBurstWindow, runFixturesBurst, championshipOn, BURST_MAX_MS, PUBLISH_PATHS, buildPass, BUILD_STEP, STANDINGS_STEPS } from "./fixtures-burst.mjs";
 
 const KO = Date.parse("2026-08-22T15:10:00.000Z");   // Ellis Park, the game that exposed this
 const series = (over = {}) => ({
@@ -313,4 +313,19 @@ test("every path a workflow git-adds exists in the repo", async () => {
       }
     }
   }
+});
+
+test("a burst that starts 15 minutes before kickoff is still running at full time, and stands aside for the championship's own", async () => {
+  // Every burst used to end after two hours, at about the 66th minute.
+  assert.ok(BURST_MAX_MS >= 195 * 60000 + 15 * 60000);
+  const ko = Date.parse("2027-02-05T20:10:00Z");
+  const game = (key) => [{ date: new Date(ko).toISOString(), comp: { key, kind: "competition" }, home: { code: "IRE", tracked: true }, away: { code: "ENG", tracked: true } }];
+  let t = ko - 15 * 60000, last = 0;
+  await runFixturesBurst({
+    build: async () => { last = t; }, now: () => t, sleep: async (ms) => { t += ms; },
+    stillLive: async () => inBurstWindow(game("6n-2027"), t),
+  });
+  assert.ok(last >= ko + 170 * 60000, `last pass at ${Math.round((last - ko) / 60000)} minutes`);
+  assert.equal(championshipOn(game("rnc-2028"), ko), true);
+  assert.equal(championshipOn(game("6n-2027"), ko), false);
 });

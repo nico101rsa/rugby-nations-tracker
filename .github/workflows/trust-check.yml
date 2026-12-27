@@ -1,0 +1,56 @@
+name: App trust check
+
+# Once an hour, all year: is the app reliable, accurate and timely? It downloads
+# what a phone downloads and holds it against the newest files made, ESPN asked
+# afresh, and Wikipedia (scripts/trust-check.mjs has the rules; CLAUDE.md, "The
+# trust standard"). It repairs what it can without spending a vendor's quota,
+# keeps the record on the `trust-log` branch, and opens "App trust check" only
+# when something is left for Claude.
+#
+# The Cloudflare Worker starts it at half past every hour (worker/src/index.js);
+# GitHub's own timer, which runs hours late, is the second starter.
+on:
+  schedule:
+    - cron: "40 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/live-*"]
+    paths:
+      - .github/workflows/trust-check.yml
+      - scripts/trust-*.mjs
+      - scripts/wiki-fixtures.mjs
+      - scripts/feed-contract.mjs
+
+concurrency:
+  group: trust-check
+  cancel-in-progress: false
+
+permissions:
+  actions: write    # start a refresh, a fixtures rebuild, the rankings or the fan counter's deploy
+  contents: write   # the record, on the trust-log branch
+  issues: write     # "App trust check"
+  pages: write      # publish the app's files again
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look
+        if: github.ref == 'refs/heads/main'
+        run: node scripts/trust-check-run.mjs
+      # On a branch: the look as it is, then one fault planted in what the phones
+      # get at a time. Each planted fault has to be seen.
+      - name: Prove it sees a fault
+        if: github.ref != 'refs/heads/main'
+        run: |
+          node scripts/trust-check-run.mjs --dry
+          for p in stale broken gone kickoff missing final; do echo "=== planted: $p"; node scripts/trust-check-run.mjs --plant $p; done

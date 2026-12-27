@@ -187,5 +187,5 @@ export async function rehearse(name, { pass, report = async () => {}, everyMs = 
     if (everyMs) await new Promise((r) => setTimeout(r, everyMs));
   }
   log(`Raised: ${Object.entries(seen).map(([r, m]) => `${r} at ${m}'`).join(", ") || "nothing"}. Repairs: ${repairs.map((a) => `${a.kind} at ${a.minute}'`).join(", ") || "none"}.`);
-  return { seen, repairs, open: state.open, clearedAt, log: state.log };
+  return { seen, repairs, open: state.open, clearedAt, log: state.log, record: state.record, faultsSeen: state.seen };
 }
