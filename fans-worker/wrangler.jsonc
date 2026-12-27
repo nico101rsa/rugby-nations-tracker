@@ -21,9 +21,16 @@
   // here and created by the deploy: nothing to set up by hand. SQLite-backed
   // classes are the kind the free plan allows.
   "durable_objects": {
-    "bindings": [{ "name": "PULSE", "class_name": "PulseStore" }]
+    "bindings": [
+      { "name": "PULSE", "class_name": "PulseStore" },
+      // The usage counter (src/usage.js), apart from the votes.
+      { "name": "USAGE", "class_name": "UsageStore" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PulseStore"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["PulseStore"] },
+    { "tag": "v2", "new_sqlite_classes": ["UsageStore"] }
+  ],
 
   "observability": {
     "enabled": true

@@ -431,6 +431,12 @@ now" and "people can give their feeling mid game"):
   hour, by followed team, and deletes a row after its hour. The id is made
   per run of the app and never written to the phone. Not archived.
 
+Since 27 Dec 2026 it also keeps **our own usage counter** (`src/usage.js`,
+`/usage`), in an object of its own: the same anonymous notes the app sends
+Aptabase, so the figures go on when a busy month passes Aptabase's limit
+(Nico's yes of 23 Oct 2026). Only the app repo's stats job can read it. It
+spends from the same free daily allowance as the pulse; the README has the sum.
+
 It deploys by itself when `fans-worker/` changes (`deploy-fans-worker.yml`),
 then checks the live Worker.
 
