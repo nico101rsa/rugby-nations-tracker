@@ -94,3 +94,13 @@ jobs:
             -d '{"id":"not-a-number","team":"ENG"}' "$FANS_URL/online")
           echo "bad ping: $code"
           [ "$code" = "400" ] || { echo "::error::a bad ping answered $code, expected 400"; exit 1; }
+          # Our own usage counter: a batch the rules refuse is refused, and
+          # nobody without the stats job's token can read it. A 200 on either
+          # is a fault; so is a 503, which means its storage isn't there.
+          code=$(curl -sS -m 15 -o /dev/null -w '%{http_code}' -X POST -H 'content-type: text/plain' \
+            -d '{"id":"not-a-number"}' "$FANS_URL/usage")
+          echo "bad usage batch: $code"
+          [ "$code" = "400" ] || { echo "::error::a bad usage batch answered $code, expected 400"; exit 1; }
+          code=$(curl -sS -m 15 -o /dev/null -w '%{http_code}' "$FANS_URL/usage?from=2026-01-01&to=2026-12-31")
+          echo "usage without a token: $code"
+          [ "$code" = "401" ] || { echo "::error::reading the usage counter without a token answered $code, expected 401"; exit 1; }
