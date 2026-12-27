@@ -25,6 +25,7 @@ export const LAG_MS = 5 * 60000;          // a change seen on one look and still
 export const NO_SOURCE_MIN = 12;          // minutes after kickoff with no vendor state at all
 export const LATE_START_MIN = 40;         // how long a kickoff may simply be late, by ESPN's own listing
 export const NO_FINAL_MIN = 150;          // kickoff + this and still no full time
+export const FROZEN_MS = 12 * 60000;      // ESPN's own match clock standing still this long, half time aside
 export const TABLE_MS = 10 * 60000;
 export const PAGE_MS = 15 * 60000;        // a fault fans can see, still there after three looks: ping Nico
 const SAME_GAME_MS = 36 * 3600 * 1000;
@@ -97,7 +98,7 @@ export function espnStates(board, codeOf) {
     const pts = (c) => n(typeof c?.score === "object" ? c?.score?.value : c?.score);
     const h = pts(side("home")), a = pts(side("away"));
     if (h == null || a == null || (state === "post" && h === 0 && a === 0)) continue;
-    out.push({ ...who, live: state === "in", final: state === "post", h, a });
+    out.push({ ...who, live: state === "in", final: state === "post", h, a, clock: state === "in" ? (comp?.status ?? e.status)?.type?.shortDetail ?? null : null });
   }
   return out;
 }
@@ -194,7 +195,13 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
     // how old the phone's score is follows from which of them it still shows.
     const truths = [...(was.truths ?? [])];
     if (espn && !same(truths.at(-1), espn)) truths.push({ t: now, ...espn });
+    // ESPN can answer and still have stopped: its match clock says so. Only for a
+    // game whose clock has moved (the Nations Championship's is stuck at 1').
+    const tick = pick(world.espn, g, Date.parse(g.date))?.clock ?? null;
+    const moved = tick !== (was.clock?.at ?? null);
+    const clock = !tick || /^(HT|half)/i.test(tick) ? { at: tick, since: now, moves: was.clock?.moves ?? 0 } : { at: tick, since: moved ? now : was.clock?.since ?? now, moves: (was.clock?.moves ?? 0) + (moved ? 1 : 0) };
     const me = {
+      clock,
       truths: truths.slice(-60),
       darkSince: espn ? null : was.darkSince ?? now,
       sides,
@@ -240,6 +247,13 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
     }
     if (minute >= NO_FINAL_MIN && phone && !phone.final && !(espn?.final)) {
       raise("no-final", key, { detail: `${minutes(minute * 60000)} minutes after kickoff the app still shows ${say(phone)}`, impact: "no result", heal: espn ? null : second?.final ? "second-score" : "refresh", needs: "eyes" });
+    }
+
+    if (espn?.live && clock.moves >= 3 && now - clock.since >= FROZEN_MS) {
+      raise("source-frozen", key, {
+        detail: `ESPN's match clock has stood at ${clock.at} for ${minutes(now - clock.since)} minutes${second ? `; the second source says ${say(second)}` : ""}`,
+        impact: "the score has stopped moving", needs: "eyes",
+      }, clock.since);
     }
 
     // Two vendors. The second one is slower, so only a mirror (the same two

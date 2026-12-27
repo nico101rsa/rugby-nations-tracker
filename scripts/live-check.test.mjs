@@ -183,7 +183,8 @@ test("a stored second score fills only a row with none, goes stale in play, and 
   assert.equal(laySecondScores([game], live, { nowMs: now + 21 * MIN, log: quiet })[0], game);
   const ft = keepSecond(live, [{ game, state: { live: false, h: 20, a: 14 } }], now);
   assert.equal(laySecondScores([game], ft, { nowMs: now + 600 * MIN, log: quiet })[0].status, undefined);
-  assert.deepEqual(keepSecond(ft, [], now + 4 * 86400000), {}, "old games leave the store");
+  assert.equal(keepSecond(ft, [], now + 20 * 86400000), ft, "a result ESPN never lists stays while the season is on");
+  assert.deepEqual(keepSecond(ft, [], now + 61 * 86400000), {}, "old games leave the store");
 });
 
 test("a swapped game is turned round in play and at full time, and the check stops calling it wrong", () => {
@@ -282,6 +283,24 @@ test("one unanswered ESPN request is not a silence, and a newer score on the pho
   assert.deepEqual(c.faults.map((f) => [f.rule, f.quiet]), [["no-source", true]], "silent, but the phone is ahead of the slower source");
   const d = evaluate(world(35, null, [7, 0], [10, 0]), c.mem);
   assert.equal(d.faults[0].quiet, false, "the second source has moved past it");
+});
+
+test("ESPN answering with a clock that has stopped is a fault; half time and a league whose clock never runs are not", () => {
+  const KO = Date.parse("2027-02-05T20:10:00Z");
+  const g = { id: "espn-1", date: "2027-02-05T20:10:00.000Z", home: { code: "IRE", name: "Ireland", tracked: true }, away: { code: "ENG", name: "England", tracked: true }, comp: { key: "6n-2027", kind: "competition" } };
+  const run = (clockAt) => {
+    let mem = {}, first = null;
+    for (let m = 0; m <= 100; m += 5) {
+      const row = { ...g, homeScore: 14, awayScore: 0, status: { short: "x", live: true } }, fixtures = { fixtures: [row] };
+      const r = evaluate({ now: KO + m * MIN, phone: { fixtures, errors: [] }, main: { fixtures }, espn: [{ date: g.date, home: "IRE", away: "ENG", live: true, h: 14, a: 0, clock: clockAt(m) }], refresh: { running: { id: 1, startedAt: KO }, queued: false }, fans: { ok: true } }, mem);
+      mem = r.mem;
+      if (first == null && r.faults.some((f) => f.rule === "source-frozen")) first = m;
+    }
+    return first;
+  };
+  assert.equal(run((m) => `${Math.min(m, 20) + 1}'`), 35, "stood still from the 20th minute");
+  assert.equal(run((m) => (m >= 45 && m < 65 ? "HT" : `${m + 1}'`)), null);
+  assert.equal(run(() => "1'"), null);
 });
 
 test("each game leaves a row: how far behind, how long the wrong side, how late the result", async () => {

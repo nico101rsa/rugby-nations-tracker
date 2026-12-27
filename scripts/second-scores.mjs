@@ -22,6 +22,7 @@ export const SECOND_STORE = "scripts/second-scores.json";
 export const FRESH_MS = 20 * 60000;
 const REREAD_MS = 10 * 60000;    // re-stamp an unchanged score at most this often: each write is a Pages build
 const KEEP_MS = 3 * 86400000;
+const KEEP_FINAL_MS = 60 * 86400000;   // a game ESPN never lists has its result only here
 
 export const secondKey = (f) => `${utcDay(f.date)} ${f.home.code}-${f.away.code}`;
 
@@ -40,7 +41,7 @@ export function keepSecond(store, entries, nowMs = Date.now()) {
   const out = {};
   let moved = false;
   for (const [k, v] of Object.entries(store ?? {})) {
-    if (nowMs - Date.parse(v.at) < KEEP_MS) out[k] = v;
+    if (nowMs - Date.parse(v.at) < (v.live ? KEEP_MS : KEEP_FINAL_MS)) out[k] = v;
     else moved = true;
   }
   for (const { game, state } of entries) {

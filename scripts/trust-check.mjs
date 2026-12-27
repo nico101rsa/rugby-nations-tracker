@@ -138,6 +138,9 @@ export function trustProblems(world) {
     if (f && at(g.date) > now && !g.tbc && !f.tbc && Math.abs(at(g.date) - at(f.date)) > KICKOFF_GAP) {
       add("accurate", `time-feeds ${key}`, `the app gives two kickoff times for ${vs(g)}`, `${g.from}: ${g.date}; ${f.from}: ${f.date}`);
     }
+    // Both finals shown the wrong way round in November were games two vendors
+    // gave opposite home sides. Seen before kickoff, it says where to look.
+    if (f?.turned && at(g.date) > now && at(g.date) - now < 30 * DAY) add("accurate", `home-feeds ${key}`, `the app gives two home sides for ${vs(g)}`, `${g.from}: ${g.home} at home; ${f.from}: ${f.away}`, { lead: true });
     const e = espn && find(g, espn, DAY);
     if (e?.final && differs(g, e)) add("accurate", `score-espn ${key}`, `${vs(g)}: the app and ESPN have different results`, `${g.from}: ${score(g)}; ESPN: ${score(e)}`, { heal, lead: true });
     if (e?.pre && at(g.date) > now && !g.tbc && Math.abs(at(g.date) - at(e.date)) > KICKOFF_GAP) {

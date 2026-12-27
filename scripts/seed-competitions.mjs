@@ -95,22 +95,17 @@ export const SEEDS = {
   },
 };
 
-// A seed applies only while the vendor has published NOTHING for that
-// competition. The moment ESPN carries even one fixture we defer entirely —
-// a half-seeded, half-live list would double-count matches and there is no
-// reliable key to dedupe a seeded fixture against a vendor one (ids differ,
-// and kickoff times move).
+// A seed stands until the vendor lists the WHOLE season, and gives way game by
+// game. The first version stood all fifteen down the moment ESPN carried one,
+// for want of a key to match a seeded game with a vendor's. There is one: in a
+// single round robin two teams meet once. What the old rule cost was found on 27
+// Dec 2026, before it happened: ESPN listing Ireland v England alone would have
+// taken the other fourteen Six Nations games off the app, as one listed final
+// did to the other five on 17 Nov.
 //
-// ⚠️ The test is the registry entry's `seeded` FLAG, not its fixture count.
-// The first version of this asked "does the registry show zero fixtures?" —
-// but build-competitions has already substituted the seed by then, so the
-// count reads 15 and the seed skipped itself, leaving the competition in the
-// registry with no fixtures behind it. The daily integrity check caught that
-// on its first run ("Six Nations 2027 is selectable but has no fixtures in
-// fixtures.json"), which is precisely the class of silent breakage it exists
-// for. `seeded: true` means the vendor is still empty; when ESPN publishes,
-// build-competitions emits a real entry without the flag and this returns
-// nothing.
+// The registry entry says `seeded: true` for as long as the seed stands
+// (build-competitions.mjs keeps the seed's entry while ESPN has fewer games than
+// it). The flag is what this asks, never the count: the count is the seed's own.
 export function applicableSeeds(registry) {
   const byKey = new Map((registry?.competitions ?? []).map((c) => [c.key, c]));
   return Object.values(SEEDS).filter((s) => {
@@ -119,9 +114,31 @@ export function applicableSeeds(registry) {
   });
 }
 
-// Seeded fixtures for competitions the vendor still has nothing for.
-export function seededFixtures(registry) {
-  return applicableSeeds(registry).flatMap((s) => s.fixtures);
+// The seeded games the vendor has no row for. `rows`: the vendor's, as published.
+const pair = (f) => [f.home?.code, f.away?.code].sort().join("-");
+export function seededFixtures(registry, rows = []) {
+  return applicableSeeds(registry).flatMap((s) => {
+    const listed = new Set(rows.filter((r) => r.comp?.key === s.key).map(pair));
+    return s.fixtures.filter((f) => !listed.has(pair(f)));
+  });
+}
+
+// A played game ESPN never listed has no live source and no final from there. The
+// live check keeps the second vendor's (second-scores.mjs, laid over later); what
+// it missed comes from the third, SportsAPI Pro, through the Team pages: both
+// teams' own lists have to give the same score.
+export function fillFromTeamPages(rows, teams, { nowMs = Date.now(), log = console.log } = {}) {
+  const said = (code, opp, date) => {
+    const e = (teams?.[code]?.last ?? []).find((g) => g.opponentCode === opp && Math.abs(Date.parse(g.date) - Date.parse(date)) < 3 * 86400000);
+    return Number.isFinite(e?.us) && Number.isFinite(e?.them) ? [e.us, e.them] : null;
+  };
+  return rows.map((f) => {
+    if (!f.seeded || f.homeScore != null || nowMs - Date.parse(f.date) < 2.5 * 3600000) return f;
+    const h = said(f.home.code, f.away.code, f.date), a = said(f.away.code, f.home.code, f.date);
+    if (!h || !a || h[0] !== a[1] || h[1] !== a[0]) return f;
+    log(`result from the Team pages: ${f.home.code} ${h[0]}-${h[1]} ${f.away.code}`);
+    return { ...f, homeScore: h[0], awayScore: h[1] };
+  });
 }
 
 // A seed's competition entry, shaped like build-competitions' entryFor output
@@ -129,7 +146,7 @@ export function seededFixtures(registry) {
 // classified: a 6-team single round robin IS a table, and the graph would say
 // so — but stating it here keeps the seed honest if a fixture is ever mistyped,
 // because the integrity check recomputes it and compares.
-export function seededCompetition(seed) {
+export function seededCompetition(seed, today = new Date().toISOString().slice(0, 10)) {
   const dates = seed.fixtures.map((f) => f.date.slice(0, 10)).sort();
   const teams = [...new Set(seed.fixtures.flatMap((f) => [f.home.code, f.away.code]))].sort();
   return {
@@ -144,7 +161,7 @@ export function seededCompetition(seed) {
     groups: null,
     teams,
     fixtureCount: seed.fixtures.length,
-    status: "scheduled",
+    status: today > dates.at(-1) ? "finished" : today >= dates[0] ? "live" : "scheduled",
     seeded: true,
   };
 }

@@ -514,12 +514,12 @@ export async function buildRegistry(seasons, today = iso(Date.now()), { previous
     }
     out.push(...entries);
   }
-  // Substitute a seed for any competition the vendor has published nothing
-  // for. Without this the handover chain skips it entirely — see
+  // Substitute a seed for any competition the vendor has not published whole.
+  // Without this the handover chain skips it entirely — see
   // seed-competitions.mjs for why that is worse than it sounds.
   for (const [i, c] of out.entries()) {
     const seed = SEEDS[c.key];
-    if (seed && c.fixtureCount === 0) out[i] = seededCompetition(seed);
+    if (seed && c.fixtureCount < seed.fixtures.length) out[i] = seededCompetition(seed, today);
   }
 
   // Two vendor seasons can publish under one key once the year is read from
