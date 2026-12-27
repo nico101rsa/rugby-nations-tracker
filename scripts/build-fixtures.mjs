@@ -15,7 +15,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fetchEspnEvents, ESPN_TEAM_IDS, UNTRACKED_CODES, leagueOf } from "./fetch-espn-fixtures.mjs";
 import { fetchLeagueFixtures, loadRegistry, keepsResults } from "./fetch-league-fixtures.mjs";
 import { scoredByEspn } from "./espn-scored.mjs";
-import { seededFixtures } from "./seed-competitions.mjs";
+import { seededFixtures, fillFromTeamPages } from "./seed-competitions.mjs";
 import { tourFixtures, loadProbeResults } from "./seed-tour.mjs";
 import { standing as standingAnnounced } from "./seed-announced.mjs";
 import { venueLabel } from "./venues.mjs";
@@ -348,6 +348,15 @@ export function mergeSources(teamEvents, leagueEvents) {
   return [...byId.values()];
 }
 
+// The hand-entered games of a season ESPN has not listed whole: those it has no
+// row for, played ones with their result while the competition is offered.
+export function seededRows(registry, rows, { now, resultKeys = new Set(), teams = null, finals = HAND_FINALS, nowMs = Date.now(), log } = {}) {
+  if (!registry) return [];
+  const kept = seededFixtures(registry, rows).filter((f) => Date.parse(f.date) >= now || resultKeys.has(f.comp.key))
+    .map((f) => (finals[f.id] ? { ...f, homeScore: finals[f.id].home, awayScore: finals[f.id].away } : f));
+  return fillFromTeamPages(kept, teams, { nowMs, log });
+}
+
 async function main() {
   // 24h grace so today's already-kicked-off matches survive the daily build —
   // the app owns the device-local "until the day ends" cutoff.
@@ -394,11 +403,14 @@ async function main() {
     fixtures = buildFixtures(merged, names, nations, { now, scores, resultKeys });
   }
 
-  // Seeded fixtures for competitions the vendor still has nothing for. They
-  // are already in published shape, so they are appended rather than rebuilt,
-  // and they drop out automatically the moment ESPN carries that competition.
-  const seeded = registry ? seededFixtures(registry).filter((f) => new Date(f.date).getTime() >= now) : [];
-  if (seeded.length) console.log(`seeded ${seeded.length} fixtures for competitions ESPN has not published`);
+  // Seeded games the vendor has no row for, one at a time (seed-competitions.mjs).
+  // They are already in published shape. A played one stays, with its result, for
+  // as long as its competition is offered: until 27 Dec 2026 it left the file a day
+  // after kickoff, and a Six Nations ESPN never listed would have lost its results
+  // and its table round by round.
+  const teamPages = await readFile("team-events.json", "utf8").then(JSON.parse).catch(() => null);
+  const seeded = seededRows(registry, fixtures, { now, resultKeys, teams: teamPages?.teams });
+  if (seeded.length) console.log(`seeded ${seeded.length} fixtures for competitions ESPN has not published whole`);
   fixtures.push(...seeded);
   // Announced games ESPN has not listed yet, one at a time (the Rugby
   // Championship's first rounds, the Anzac Day Bledisloe, the World Cup

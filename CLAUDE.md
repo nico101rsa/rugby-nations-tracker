@@ -77,6 +77,9 @@ job: `trust.json` (newest look, a tally per day), `games.json` (one row per Test
 minutes behind, minutes with the wrong side winning, minutes to the result),
 `faults.json` (each fault fans could see). Never merge or delete that branch.
 
+**Tests run on every pull request** (`test.yml`). Merge on green: a score loop in
+the middle of a game pulls merged changes to `scripts/` within minutes.
+
 Prove a change to the rules on a `claude/live-*` branch: `trust-check.yml` runs
 one look there and then plants six faults in what the phones get; each must be
 seen. `--dry` and `--plant <name>` do the same by hand.
@@ -340,6 +343,7 @@ are `evaluate()` in `scripts/live-check.mjs`:
 | `no-source` | 12 minutes in and ESPN has no score | publishing api-sports' score (`second-scores.json`) |
 | `mirrored` | the app has the sides swapped, by ESPN's list of tries and kicks | a score refresh, which turns it; a person or Claude when the list can't say |
 | `vendors-mirrored` | ESPN and api-sports still disagree after each was turned by the list | nothing: a person or Claude settles it |
+| `source-frozen` | ESPN's own match clock has stood still for 12 minutes, half time aside | nothing: check a live report; the second source's score is in the text |
 | `vendors-differ`, `no-final` | full times disagree; no full time 150 minutes in | nothing, or a refresh |
 | `not-listed`, `table`, `refresh-idle` | the game has left the list; the table is a game short after 10 minutes; no refresh is running | starting a refresh |
 | `feed-unreadable`, `fans-down` | the app's files or the fans counter don't answer twice running | publishing Pages again; deploying the fans Worker again |
@@ -530,6 +534,17 @@ A date entered by hand beats SportsAPI Pro's on a team's list while the seed
 stands (`handDated` in `fetch-team-events.mjs`): on 4 Dec 2026 Ireland's page
 gave Ireland v England as Sat 6 Feb 2027 and Fixtures gave Fri 5 Feb, the
 date the Six Nations announced.
+
+**A whole season entered by hand gives way game by game too**
+(`seed-competitions.mjs`, since 27 Dec 2026). ESPN lists none of the 2027 Six
+Nations yet. The seed used to stand down as soon as it listed one game, which
+would have taken the other fourteen off the app, and its played games left
+fixtures.json a day after kickoff, results and table with them. Now each game
+stands until the vendor has a row for that pair, and a played one stays with its
+result while the competition is offered: from the live check's second vendor, else
+from the Team pages when both teams' lists agree, else a row in `HAND_FINALS`
+under the seed's own id. `six-nations-season.test.mjs` plays the season through
+with ESPN listing none, one, five or all of it; do the same for the next seed.
 
 ## The fixtures watch
 
