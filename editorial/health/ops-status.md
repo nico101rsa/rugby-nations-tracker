@@ -18,7 +18,8 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- Australia — same lead story since Fri 25 Dec, first run as "Edwin Langi targets Super Rugby Pacific debut after Australia A call-up" — the novelty gate flagged the latest edition and published anyway
+- Italy — same lead story since Thu 24 Dec, first run as "Benetton and Zebre name 25 Azzurri for Saturday’s URC derby showdown" — the novelty gate flagged the latest edition and published anyway
+- Scotland — same lead story since Fri 25 Dec, first run as "Emerging Scotland and Club XV to play double-header in Gala" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
@@ -30,6 +31,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Sun 27 Dec 2026, 12:28 AEDT — repeat leads: Italy, Scotland
 - Sat 26 Dec 2026, 13:18 AEDT — repeat leads: Australia
 - Fri 25 Dec 2026, 13:31 AEDT — repeat leads: Italy
 - Thu 24 Dec 2026, 13:34 AEDT — all clear
@@ -59,5 +61,3 @@ _All times Sydney time._
 - Sun 29 Nov 2026, 05:14 AEDT — repeat leads: Japan
 - Fri 27 Nov 2026, 15:13 AEDT — all clear
 - Thu 26 Nov 2026, 15:07 AEDT — repeat leads: Italy
-- Sun 22 Nov 2026, 04:31 AEDT — all clear
-- Sat 21 Nov 2026, 14:11 AEDT — repeat leads: Japan
