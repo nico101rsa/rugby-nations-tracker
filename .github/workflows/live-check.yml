@@ -79,13 +79,6 @@ jobs:
           node scripts/live-check-run.mjs --at 2027-10-01T11:10:00Z
       # Whole seasons held against their own scoring lists (score-witness.mjs):
       # every final should read "right", and almost none "no list".
-      - name: What Wikipedia lists
-        if: github.ref != 'refs/heads/main'
-        run: |
-          node scripts/wiki-fixtures.mjs
-          for t in "2027 Six Nations Championship" "2026 Nations Championship" "2027 Rugby Championship" "2027 Men's Rugby World Cup"; do
-            echo "=== $t"; curl -sG https://en.wikipedia.org/w/index.php --data-urlencode "title=$t" -d action=raw | grep -iE -m 12 -A 9 "rugby ?box|{{#lst|{{#section" | head -60 || true
-          done
       - name: Scoring lists of past seasons
         if: github.ref != 'refs/heads/main'
         run: |

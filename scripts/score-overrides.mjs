@@ -7,12 +7,14 @@
 // full time. Italy won 23-21 after leading 17-7 at the break (Federazione
 // Italiana Rugby's match report: "gli Azzurri superano le Fiji 23-21 ...
 // vantaggio 17-7"; RUGBY.com.au: "Italy edge Fiji ... to end seven-game
-// losing streak"). ESPN's ticks and api-sports' ticks agreed with each other,
-// so both vendors carried it that way; the overlay's own flip handling
-// (espn-live-overlay.mjs) was not the cause. A user saw it on the Results tab
+// losing streak"). api-sports had the sides swapped; ESPN was right from the
+// first try, but its score was never "ahead" on both sides, so it was not taken
+// (first written down here as "both vendors"; the recorded copies say
+// otherwise). A user saw it on the Results tab
 // at 07:17 Sydney time. It also banked the game for the South on the
 // Hemisphere Shield card and the morning editions told it as a Fiji win.
-// Nothing in a feed can say a score is mirrored, so a person has to.
+// Since 27 Dec 2026 score-witness.mjs settles whose points a score is from the
+// list of tries and kicks, so a row here is for what that list can't settle.
 //
 // HOW. Same key as kickoff-overrides.mjs and host-overrides.mjs:
 //   key     "<UTC day of the vendor kickoff> <HOME>-<AWAY>", codes as
@@ -56,7 +58,7 @@ export const SCORE_OVERRIDES = {
 // Nations, the World Cup, tests and series), never a Nations Championship one.
 //   key     "<UTC day of kickoff> <HOME>-<AWAY>", as above.
 //   source  the live match report that shows who scored what. The other
-//           vendor alone is not enough: on 27 Nov 2026 both were wrong.
+//           vendor alone is not enough.
 // A running burst picks a merged row up within three minutes (pickUpFixes in
 // git-push-retry.mjs). If ESPN corrects itself the live check says so at once
 // ("vendors-mirrored"): delete the row. Delete it a day after the game too.

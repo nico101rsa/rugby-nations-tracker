@@ -81,3 +81,14 @@ test("enrichLast: NC games enrich from stats.json by event id + homeAway; others
   assert.equal(teams.NZL.last[2].tries, null);
   assert.equal(teams.NZL.last[2].cards, null);
 });
+
+test("a final with a scoring record but no vendor id still counts for both teams", () => {
+  const map = ncStatsByEventId({ matches: [{
+    eventId: null, reconciled: true, date: "2026-11-29T16:40:00+00:00", home: { id: 387 }, away: { id: 467 },
+    scoring: [{ team: "home", type: "try" }, { team: "home", type: "try" }, { team: "away", type: "try" }], cards: [{ team: "away" }],
+  }] });
+  // The team list has them the other way round.
+  const teams = { FRA: { last: [{ id: 17609742, date: "2026-11-29T16:40:00.000Z", homeAway: "A" }] }, RSA: { last: [{ id: 17609742, date: "2026-11-29T16:40:00.000Z", homeAway: "H" }] } };
+  enrichLast(teams, map, {});
+  assert.deepEqual([teams.FRA.last[0].tries, teams.FRA.last[0].cards, teams.RSA.last[0].tries, teams.RSA.last[0].cards], [2, 0, 1, 1]);
+});

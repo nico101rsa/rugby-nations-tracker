@@ -25,6 +25,7 @@ test("reliable: a file that can't be read, is broken, or was never published", (
   const gone = fresh((w) => { w.phone["nations.json"] = null; });
   assert.ok(gone.some((p) => p.id === "unreadable nations.json" && p.heal === "pages" && p.goal === "reliable"));
   assert.ok(fresh((w) => { w.phone["fixtures.json"].fixtures.length = 9; }).some((p) => p.id === "broken fixtures.json" && p.heal === "pages"));
+  assert.equal(fresh((w) => { w.phone["fixtures.json"].fixtures.length = 9; w.wiki = [{ day: "2027-03-13", at: "2027-03-13T20:10:00Z", home: "IRE", away: "FRA", h: null, a: null, page: "6N" }]; }).length, 1, "one broken file is one problem");
   const old = fresh((w) => { w.now += HOUR; w.phone["nations.json"].updatedAt = new Date(w.now - 5 * HOUR).toISOString(); });
   assert.deepEqual(old.map((p) => [p.id, p.heal]), [["unpublished nations.json", "pages"]]);
   assert.deepEqual(fresh((w) => { w.phone["nations.json"].updatedAt = new Date(w.now - HOUR).toISOString(); }), [], "a deploy on its way is not a fault");

@@ -31,10 +31,8 @@
 //                or fewer future games in the whole feed than a floor.
 //
 // What these cannot see: a game nobody has listed in a month that was empty
-// last year too (a one-off like the Anzac Day Test). Nothing in this repo
-// reads a second source for those yet; the cover is WATCHED's re-check dates
-// and the daily check looking ahead as a fan. A weekly read of a second
-// source from Actions is the next step, recorded in the app repo's handoff.
+// last year too (a one-off like the Anzac Day Test). The hourly trust check
+// (trust-check.mjs) reads Wikipedia for those; beyond it, WATCHED's re-check dates.
 
 import { readFile } from "node:fs/promises";
 import { ANNOUNCED_FIXTURES, WATCHED, SAME_GAME_DAYS } from "./seed-announced.mjs";

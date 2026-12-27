@@ -115,7 +115,8 @@ export function trustProblems(world) {
     const newest = Math.max(at(phone[name]?.updatedAt) || 0, at(main[name]?.updatedAt) || 0);
     if (newest && now - newest > limit) add("timely", `stale ${name}`, `${name} has stopped updating`, `last made ${hours(now - newest)} ago; its limit is ${hours(limit)}`, { heal: HEAL[name] ?? null });
   }
-  const files = Object.fromEntries(Object.keys(CONTRACTS).map((n) => [n, phone[n] ?? main[n] ?? null]));
+  // A broken or missing file is one problem, not one per game it lacks: go on with ours.
+  const files = Object.fromEntries(Object.keys(CONTRACTS).map((n) => [n, (out.some((p) => p.id === `broken ${n}`) ? null : phone[n]) ?? main[n] ?? null]));
   const games = appGames(files);
   for (const g of games) {
     const age = now - at(g.date), page = g.from.endsWith("page");
