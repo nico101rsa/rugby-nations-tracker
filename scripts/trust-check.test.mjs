@@ -29,6 +29,7 @@ test("reliable: a file that can't be read, is broken, or was never published", (
   const old = fresh((w) => { w.now += HOUR; w.phone["nations.json"].updatedAt = new Date(w.now - 5 * HOUR).toISOString(); });
   assert.deepEqual(old.map((p) => [p.id, p.heal]), [["unpublished nations.json", "pages"]]);
   assert.deepEqual(fresh((w) => { w.phone["nations.json"].updatedAt = new Date(w.now - HOUR).toISOString(); }), [], "a deploy on its way is not a fault");
+  assert.deepEqual(fresh((w) => { w.phone["nations.json"].updatedAt = new Date(w.now - 5 * HOUR).toISOString(); }).map((p) => p.id), ["unpublished nations.json"], "stuck on phones while ours is made anew every quarter of an hour");
   assert.equal(fresh((w) => { w.fans = { ok: false, detail: "HTTP 429" }; })[0].id, "fans");
 });
 

@@ -84,13 +84,13 @@ export function find(game, list, within = SAME_GAME) {
 }
 const differs = (x, y) => x.h != null && y.h != null && (x.h !== y.h || x.a !== y.a);
 
-// world: { now, phone: { name: doc | null }, errors: { name: why }, raw?: { name: text },
-//          main: { name: doc }, mainAt: { name: ms it was committed },
+// world: { now, phone: { name: doc | null }, errors: { name: why },
+//          main: { name: doc },
 //          espn: [{ date, home, away, h, a, final, live, pre }] | null,
 //          wiki: [{ day, at, home, away, h, a, page }] | null,
 //          fans: { ok, detail } | null, acks: { id: why } }
 export function trustProblems(world) {
-  const { now, phone, main = {}, mainAt = {}, errors = {}, espn, wiki, fans, acks = {} } = world;
+  const { now, phone, main = {}, errors = {}, espn, wiki, fans, acks = {} } = world;
   const out = [];
   const add = (goal, id, title, detail, { seen = true, heal = null, lead = false } = {}) => {
     if (!acks[id] && !out.some((p) => p.id === id)) out.push({ id, goal, seen, title, detail, heal, lead });
@@ -104,7 +104,9 @@ export function trustProblems(world) {
     const wrong = breaches(name, phone[name], main[name] ?? null);
     if (wrong.length) { add("reliable", `broken ${name}`, `${name} is broken on phones`, wrong.join("; "), { heal: main[name] && !breaches(name, main[name]).length ? "pages" : HEAL[name] ?? null }); continue; }
     const mine = at(main[name]?.updatedAt), theirs = at(phone[name].updatedAt);
-    if (mine - theirs > 60000 && now - Math.max(mine, mainAt[name] ?? 0) > BEHIND) {
+    // Ours has been newer for a while; or, for a file made anew every few
+    // minutes, whose newest copy is always young, theirs is past its own limit.
+    if (mine - theirs > 60000 && (now - mine > BEHIND || now - theirs > (MAX_AGE[name] ?? Infinity))) {
       add("reliable", `unpublished ${name}`, `phones are on an old ${name}`, `theirs is from ${phone[name].updatedAt}, the newest was made ${main[name].updatedAt}`, { heal: "pages" });
     }
   }
