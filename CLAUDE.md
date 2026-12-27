@@ -40,6 +40,47 @@ repo (`docs/ARCHITECTURE_IMPROVEMENTS.md`, `GLOSSARY.md`, `docs/adr/`); this
 repo's candidates are D1–D5 there. The top one is D1: `generateEdition` has no
 tests because it fetches its own news.
 
+## The trust standard
+
+Fans use a score app only while they trust it. So this comes before any new
+feature, in every session. One question each, one number each, one check:
+
+| | What a fan may count on | Measured by | Target |
+|---|---|---|---|
+| **Reliable** | every file arrives, whole, and is the newest one made | share of hourly looks where that is true | 99.5% a month |
+| **Accurate** | who plays, when, and the score are right | hours a wrong fact was visible; finals confirmed outside our vendors within a day | 0 hours, all finals |
+| **Timely** | a live score is minutes old, a result follows full time | per Test: longest minutes behind ESPN, minutes from full time to result; off match days, nothing past its age limit | 6 and 5 minutes |
+
+**What keeps it:**
+
+1. **`feed-contract.mjs`, before anything is published.** Every job that commits
+   a file the app downloads runs `--hold` first. A broken file goes back to the
+   published copy and phones keep the last good one. A new feed, or a field a
+   screen starts to rely on, gets its line in `CONTRACTS` in the same change.
+2. **"App trust check", every hour, all year** (`trust-check.mjs`; the Worker
+   starts it on the half hour). It downloads what a phone downloads and holds it
+   against our newest files, ESPN asked afresh, and Wikipedia, which shares
+   nothing with our vendors: missing games, kickoffs, home sides, finals. It
+   starts the keyless repairs itself, three tries at most, and leaves what is
+   left in the "App trust check" issue, marked **For Claude**.
+3. **"Live Test check", every five minutes while a Test is on** (below).
+
+**Who acts:** whoever finds "For Claude" in that issue, the same day, and within
+the hour in a Test week. Wikipedia and ESPN are leads: settle a difference from
+the union's or the competition's page. App right: say why in
+`scripts/trust-acks.json` under the id. App wrong: fix it, and ask what let it
+through. A fault no check saw becomes a rule, a scenario or a test in the same
+change; "it won't happen again" without one is not a fix.
+
+**The record** is on the `trust-log` branch, so it starts no publish and races no
+job: `trust.json` (newest look, a tally per day), `games.json` (one row per Test:
+minutes behind, minutes with the wrong side winning, minutes to the result),
+`faults.json` (each fault fans could see). Never merge or delete that branch.
+
+Prove a change to the rules on a `claude/live-*` branch: `trust-check.yml` runs
+one look there and then plants six faults in what the phones get; each must be
+seen. `--dry` and `--plant <name>` do the same by hand.
+
 ## What this repo is
 
 The data pipeline behind the iOS app, whose source lives in the private sibling
@@ -219,35 +260,32 @@ there is still ESPN's. Limit: not yet seen on a real game; the first is Sat
 is corrected by ESPN's next read within a day of kickoff, or by api-sports
 listing the game.
 
-**A score both vendors mirrored is put right in `scripts/score-overrides.mjs`.**
-The 11th-place final (Italy 23-21 Fiji, Twickenham, Fri 27 Nov 2026) reached
-nations.json the wrong way round from the first point to the last, on ESPN's
-ticks and api-sports' alike: Fiji 23-21 on every phone, the Hemisphere Shield
-point banked for the South, and the morning editions told it as a Fiji win.
-A user caught it at 07:17 Sydney time. A row (key as the kickoff table's;
-`vendor` and `score` by team code, never home/away) is laid over nations.json
-`results` in `slimGames` and over team-events `last` in `applyHostOverrides`,
-so every writer and reader takes it, and only while the vendor still says
-the recorded wrong score: a vendor that corrects itself wins. Confirm from
-the union's or a federation's match report, not from the other vendor; on
-finals weekend the two vendors agreed with each other and were both wrong.
-A digest already written from the wrong score is not rewritten by the fix:
-correct its sentences in nations.json `digests` (both copies) by hand.
+**Whose points are they? ESPN's list of tries and kicks says so**
+(`score-witness.mjs`, since 27 Dec 2026). Two finals reached phones with the wrong
+side winning: Italy 23-21 Fiji (Fri 27 Nov 2026) and the grand final, France 40-34
+South Africa (Sun 29 Nov). Both times api-sports had the two sides swapped and
+ESPN was right; ESPN's score was taken only when it was "ahead" on both sides, and
+a later rule for an exact mirror failed whenever one vendor ran a score behind.
+(Italy v Fiji was first written down as "both vendors wrong". The recorded copies
+say otherwise: `scripts/fixtures/finals-weekend-2026.json`.) Every scoring event
+names its team, so the running score that a source shows can only be reached one
+way round. `sidesOf()` returns "right", "swapped" or null (level, or the list is
+short), and only ever turns a score on "swapped". It is asked of each source on
+its own, in nations.json and fixtures.json alike, and the last clear answer is
+kept in `scripts/score-sides.json`. Tried on 13 recorded games: all 29 swapped
+scores called, none of 231 right ones. On 109 finals of past seasons: none turned
+wrongly. A new vendor or a changed event list: run
+`node scripts/score-witness.mjs --audit <league> <year>`.
 
-**A score one vendor mirrored is caught by the live overlay** (since Mon 30
-Nov 2026). The grand final (France 40-34 South Africa, Sun 29 Nov) was
-mirrored by api-sports alone from 13-3 to full time while ESPN was right;
-the overlay lifted only a score "ahead" on both sides and treated
-api-sports' full time as the record, so phones showed South Africa winning.
-Now, when ESPN has the exact mirror of api-sports' score (same two numbers,
-other way round, not level), ESPN's is published, in play and at full time,
-with a `::warning::` "api-sports has the score mirrored" in the log. At
-full time the row is kept in `scripts/score-mirrors.json`, in the hand
-table's shape, which `allScoreOverrides()` lays under `SCORE_OVERRIDES`, so
-the sweeps and team pages keep it after the burst. A kept row is one
-vendor's word: the daily check confirms it from a match report, then copies
-it into `score-overrides.mjs` (or deletes it if ESPN was the wrong one).
-When both vendors agree on a mirror (Italy v Fiji) nothing can catch it.
+**The hand tables still win.** `scripts/score-overrides.mjs` puts a wrong final
+right: key as the kickoff table's, `vendor` and `score` by team code, never
+home/away. A row is laid over nations.json `results` in `slimGames` and over
+team-events `last` in `applyHostOverrides`, only while the vendor still says the
+recorded wrong score. Confirm from a match report, not from the other vendor. At
+full time a swap is also kept in `scripts/score-mirrors.json`, in the same shape,
+so sweeps and team pages keep it after the burst. A digest already written from a
+wrong score is not rewritten by the fix: correct its sentences in nations.json
+`digests` (both copies) by hand.
 
 **A live row also carries the game's running notes** (`play`, since Sun 15
 Nov 2026; `scripts/live-events.mjs`). Nico asked for a live game card: tries,
@@ -300,7 +338,8 @@ are `evaluate()` in `scripts/live-check.mjs`:
 |---|---|---|
 | `behind` | the app has shown an old score or phase for 5 minutes or more | starting a score refresh; if one has been running and the score still stands after 10 minutes, stopping it first; or publishing Pages again when main has the score and the app's address doesn't |
 | `no-source` | 12 minutes in and ESPN has no score | publishing api-sports' score (`second-scores.json`) |
-| `mirrored`, `vendors-mirrored` | the app, ESPN or api-sports has the sides swapped | nothing: a person or Claude settles it |
+| `mirrored` | the app has the sides swapped, by ESPN's list of tries and kicks | a score refresh, which turns it; a person or Claude when the list can't say |
+| `vendors-mirrored` | ESPN and api-sports still disagree after each was turned by the list | nothing: a person or Claude settles it |
 | `vendors-differ`, `no-final` | full times disagree; no full time 150 minutes in | nothing, or a refresh |
 | `not-listed`, `table`, `refresh-idle` | the game has left the list; the table is a game short after 10 minutes; no refresh is running | starting a refresh |
 | `feed-unreadable`, `fans-down` | the app's files or the fans counter don't answer twice running | publishing Pages again; deploying the fans Worker again |
@@ -322,8 +361,8 @@ kickoff and every hour until the last whistle. Every five minutes it:
 3. Reads new fan mail (Gmail label "App support" and mail to the support
    address). A report of a wrong live score is a lead, not a fact.
 4. At half time and full time, compares the app's score with a live match
-   report from neither vendor. This is the only cover for a mistake both share
-   (Italy v Fiji, 27 Nov 2026).
+   report from neither vendor. This is the only cover for a mistake both share,
+   which has not happened yet.
 
 What to fix with, all merged the "Ship it" way and on phones in about five
 minutes, because the burst now pulls merged changes to `scripts/` before every
@@ -350,6 +389,16 @@ branch plays one through the real loop and a real issue on Actions (lines
 `Rehearse:` and `Every:` in the commit message). `--at <time>` is one look with
 the real feeds and vendors as if it were that minute; it repairs nothing. A
 fault this misses becomes a scenario.
+
+**Every game leaves a row** in `games.json` on the `trust-log` branch (`recordLook`):
+the longest the app ran behind, minutes with the wrong side winning, minutes from
+full time to the result. It is what the scorecard counts.
+
+**The score loop runs to the end of the game** (since 27 Dec 2026). It used to stop
+after two hours, the 66th minute of every game, and leave the rest to the run
+waiting behind it. On Sat 17 Oct 2026 that run could not save over another job's
+file and phones stood on 14-43 for 74 minutes (`git-push-retry.mjs`,
+`moveToUpstream`; `fixtures-burst.mjs`, `BURST_MAX_MS`).
 
 Limits: with ESPN and api-sports both silent there is no score to show. A game
 with no confirmed kickoff time is not watched. api-sports' free plan gives 100
@@ -792,6 +841,8 @@ unless a caller passes `page: true`.
 - **A fault during a Test (27 Dec 2026).** The live check's "🔴 Live Test
   fault" issue is assigned to Nico when fans can still see something wrong
   after 15 minutes of repairs ("While a Test is on").
+- **"App trust check" (27 Dec 2026)** is silent and never assigned. It is open only
+  while something is left for Claude; the trust routine and the daily check read it.
 - **Silent — everything else.** The watchdog re-dispatches any overdue job
   first (self-heal) and records the state in `editorial/health/ops-status.json`
   and `ops-status.md`: current signals, heal attempts and streaks, a 35-day

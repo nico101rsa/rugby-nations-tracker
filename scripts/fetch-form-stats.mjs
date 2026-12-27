@@ -12,6 +12,7 @@
 //   (those games keep null tries/cards and the app drops them from those
 //   averages — never fabricate a zero).
 
+import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
 import { ESPN_TEAM_IDS } from "./fetch-espn-fixtures.mjs";
 
 const ESPN_LEAGUES = [289234, 244293, 180659]; // tests, TRC, 6N
@@ -35,12 +36,16 @@ export function extractEspnStats(statsJson) {
 export function ncStatsByEventId(statsJson) {
   const map = new Map();
   for (const m of statsJson?.matches ?? []) {
-    if (!m.reconciled || m.eventId == null) continue;
+    if (!m.reconciled) continue;
     const side = (s) => ({
       tries: (m.scoring ?? []).filter((e) => e.team === s && (e.type === "try" || e.type === "penaltyTry")).length,
       cards: (m.cards ?? []).filter((e) => e.team === s).length,
     });
-    map.set(m.eventId, { home: side("home"), away: side("away") });
+    if (m.eventId != null) { map.set(m.eventId, { home: side("home"), away: side("away") }); continue; }
+    // A game this vendor lists with its sides swapped has a record and no id of
+    // theirs (France v South Africa and Italy v Fiji, November 2026): found by
+    // team and day instead, whichever way round either lists it.
+    for (const s of ["home", "away"]) if (API_SPORTS_CODE_BY_ID[m[s]?.id]) map.set(`${API_SPORTS_CODE_BY_ID[m[s].id]} ${String(m.date).slice(0, 10)}`, side(s));
   }
   return map;
 }
@@ -51,7 +56,7 @@ export function enrichLast(teams, ncByEventId, espnByCodeDay) {
     for (const g of t.last ?? []) {
       const nc = ncByEventId.get(g.id);
       const espn = espnByCodeDay?.[code]?.get(String(g.date).slice(0, 10));
-      const src = nc ? nc[g.homeAway === "H" ? "home" : "away"] : espn;
+      const src = nc ? nc[g.homeAway === "H" ? "home" : "away"] : ncByEventId.get(`${code} ${String(g.date).slice(0, 10)}`) ?? espn;
       g.tries = src?.tries ?? null;
       g.cards = src?.cards ?? null;
     }

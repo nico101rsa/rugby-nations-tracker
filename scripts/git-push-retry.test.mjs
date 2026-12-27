@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pushWithRetries, PULL_REBASE } from "./git-push-retry.mjs";
+import { pushWithRetries, pushOutcome, PULL_REBASE } from "./git-push-retry.mjs";
 import { execSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -194,4 +194,52 @@ test("the bursts commit with the identity the rebase carries, from one place", (
     assert.match(src, /git \$\{BOT_IDENTITY\} commit/, f);
     assert.doesNotMatch(src, /git pull --rebase/, f);
   }
+});
+
+// ---- with real repositories ------------------------------------------------------
+//
+// Australia v New Zealand, Sat 17 Oct 2026: a burst starts on an old commit with
+// headlines waiting, uncommitted, in nations.json; the run before it has just
+// published both files. Until 27 Dec 2026 its commit stayed local and conflicted
+// on every pass, and phones got no score for 74 minutes.
+
+function twoClones() {
+  const root = mkdtempSync(join(tmpdir(), "burst-"));
+  const run = (cwd) => (cmd) => execSync(cmd, { cwd, stdio: ["ignore", "pipe", "pipe"] });
+  const id = `git config user.name t && git config user.email t@t`;
+  run(root)("git init -q --bare -b main origin.git && git clone -q origin.git other 2>&1 && git clone -q origin.git burst 2>&1");
+  const other = run(join(root, "other")), burst = run(join(root, "burst"));
+  const put = (who, file, text) => writeFileSync(join(root, who, file), text);
+  other(`git checkout -q -b main; ${id}`);
+  put("other", "nations.json", "news 1\n"); put("other", "fixtures.json", "62' 14-43\n");
+  other("git add -A && git commit -qm start && git push -q -u origin main");
+  burst(`git pull -q origin main && git checkout -q main; git branch -q -u origin/main; ${id}`);
+  return { other, burst, put, onMain: (file) => { other("git pull -q"); return readFileSync(join(root, "other", file), "utf8"); }, at: (file) => readFileSync(join(root, "burst", file), "utf8") };
+}
+
+test("a burst that starts behind main, with another step's file uncommitted, publishes from its second pass on", () => {
+  const w = twoClones();
+  w.put("other", "fixtures.json", "66' 14-43\n"); w.put("other", "nations.json", "news 2\n");
+  w.other("git commit -qam 'the run before' && git push -q");
+  w.put("burst", "nations.json", "news 3, not committed\n");
+  const pass = (text) => {
+    w.put("burst", "fixtures.json", text);
+    w.burst("git add fixtures.json && git commit -qm pass");
+    return pushOutcome({ run: w.burst, log: () => {} });
+  };
+  assert.equal(pass("67' 14-43\n"), "dropped");
+  assert.equal(w.at("nations.json"), "news 2\n", "main's copy of a file both changed");
+  assert.equal(pass("70' 21-43\n"), "pushed");
+  assert.equal(w.onMain("fixtures.json"), "70' 21-43\n");
+});
+
+test("an uncommitted file main did not touch is carried over the conflict", () => {
+  const w = twoClones();
+  w.put("other", "fixtures.json", "66' 14-43\n");
+  w.other("git commit -qam 'the run before' && git push -q");
+  w.put("burst", "nations.json", "news 3, not committed\n");
+  w.put("burst", "fixtures.json", "67' 14-43\n");
+  w.burst("git add fixtures.json && git commit -qm pass");
+  assert.equal(pushOutcome({ run: w.burst, log: () => {} }), "dropped");
+  assert.equal(w.at("nations.json"), "news 3, not committed\n");
 });

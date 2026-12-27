@@ -84,7 +84,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fixtures.json calendar team-events.json
+          node scripts/feed-contract.mjs --hold || true   # a broken file never reaches a phone
+          git add fixtures.json calendar team-events.json scripts/score-sides.json
           git diff --cached --quiet && echo "No fixtures or calendar changes" && exit 0
           git commit -m "Fixtures rebuild $(TZ=Australia/Sydney date '+%F %H:%M %Z')"
           git push || (git pull --rebase --autostash -X theirs && git push)

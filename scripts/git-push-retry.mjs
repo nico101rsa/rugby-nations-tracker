@@ -37,12 +37,9 @@ export const PULL_REBASE = `git ${BOT_IDENTITY} pull --rebase --autostash`;
 // fixtures.json, standings.json (whose `updatedAt` is wall-clock) and the
 // ESPN try cache while the fixtures burst does. So when the rebase fails AND
 // a rebase is in progress, abort it and drop this pass's unpushed commit by
-// moving to the upstream. Everything the bursts publish is rebuilt from
-// fresh inputs on every pass, so the next pass republishes on top of the
-// other writer's commit; the loss is one pass. `--keep`, not `--hard`: an
-// uncommitted file another step wrote (refresh.mjs runs before the fixtures
-// burst in the same job) survives unless upstream changed it too, in which
-// case git refuses and the commit simply stays local, as before.
+// moving to the upstream (moveToUpstream, below). Everything the bursts
+// publish is rebuilt from fresh inputs on every pass, so the next pass
+// republishes on top of the other writer's commit; the loss is one pass.
 export function pushWithRetries(opts) {
   return pushOutcome(opts) === "pushed";
 }
@@ -70,14 +67,12 @@ export function pushOutcome({
         run(PULL_REBASE);
       } catch {
         if (abortRebase(run)) {
-          try {
-            run("git reset --keep @{u}");
+          if (moveToUpstream(run)) {
             log("[git] rebase conflicted; aborted it and dropped this pass's commit — the next pass rebuilds on top of main");
             return "dropped";
-          } catch {
-            log("[git] rebase conflicted; aborted it, commit stays local for the next pass");
-            return "kept";
           }
+          log("[git] rebase conflicted; aborted it, commit stays local for the next pass");
+          return "kept";
         }
         /* not a conflict (a fetch or race failure): next attempt */
       }
@@ -104,8 +99,7 @@ export function pickUpFixes({ run = (cmd) => execSync(cmd, { stdio: "pipe" }), l
     try {
       run(PULL_REBASE);
     } catch {
-      if (!abortRebase(run)) throw new Error("the pull failed");
-      run("git reset --keep @{u}");
+      if (!abortRebase(run) || !moveToUpstream(run)) throw new Error("the pull failed");
     }
     log("[git] picked up a change to scripts/ merged while this burst was running");
     return true;
@@ -113,6 +107,26 @@ export function pickUpFixes({ run = (cmd) => execSync(cmd, { stdio: "pipe" }), l
     log(`[git] could not look for merged fixes (${String(err.message).split("\n")[0]}); carrying on with this checkout`);
     return false;
   }
+}
+
+// Drop this checkout's own commits and stand on main. An uncommitted file
+// another step wrote (refresh.mjs runs before the fixtures burst in the same
+// job) is carried over with `--keep`; git refuses that when main changed the
+// same file, and until 27 Dec 2026 the refusal left the commit where it was.
+// It then conflicted again on every later pass. Australia v New Zealand, Sat
+// 17 Oct 2026: the burst that took over at 66 minutes had headlines waiting in
+// nations.json, ran 24 passes, published none of them, and phones stood on
+// 14-43 for 74 minutes, past full time. So: set those files aside, move, put
+// back what still fits. A file main changed too is main's; the step that wrote
+// ours writes it again on its next run.
+function moveToUpstream(run) {
+  try { run("git reset --keep @{u}"); return true; } catch { /* a file both sides changed */ }
+  try {
+    run("git stash");
+    run("git reset --hard @{u}");
+    try { run("git stash pop"); } catch { run("git reset --hard @{u}"); run("git stash drop"); }
+    return true;
+  } catch { return false; }
 }
 
 // True when a rebase was in progress and is now aborted (the checkout is back

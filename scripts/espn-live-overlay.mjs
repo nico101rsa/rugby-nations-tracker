@@ -28,6 +28,10 @@
 //     chalked off), its newer number replaces its older one.
 //   - After every api-sports pass the overlay is laid again before the
 //     publish, so a slower vendor answer cannot drag a fresher score back.
+//   - Which side scored what is settled by ESPN's own list of tries and kicks
+//     (score-witness.mjs, 27 Dec 2026), for ESPN's score and for api-sports',
+//     however many scores behind either is. A game once caught with its sides
+//     swapped stays turned round, across a restarted burst too.
 //   - Anything going wrong here is logged and skipped. It can never fail a
 //     pass: the api-sports feed must keep publishing with ESPN down.
 
@@ -39,6 +43,7 @@ import { saveFinals } from "./espn-finals.mjs";
 import { applyNationsScoreOverrides, saveMirror } from "./score-overrides.mjs";
 import { utcDay } from "./kickoff-overrides.mjs";
 import { liveEventsFrom, withMinutes, playFor, playMoved, PUBLISH_LIVE_EVENTS } from "./live-events.mjs";
+import { scoringFrom, flipEvents, openBook } from "./score-witness.mjs";
 
 const SITE = "https://site.api.espn.com/apis/site/v2/sports/rugby";
 export const ESPN_NATIONS_LEAGUE = 17567;
@@ -89,25 +94,33 @@ export async function fetchEspnNationsStates({ fetchJson = getJson, nowMs = Date
     // A game in play also brings what has happened in it (live-events.mjs):
     // one more keyless request per live game. A summary that can't be read
     // leaves `events` off, and the row keeps the notes it already has.
+    // The same answer holds the scoring list that settles whose points they
+    // are (`scoring`), so a finished game is asked too.
     const play = {};
-    if (state.live) {
-      try {
-        play.events = liveEventsFrom(await fetchJson(`${SITE}/${ESPN_NATIONS_LEAGUE}/summary?event=${event.id}`));
-      } catch { /* keep the last notes */ }
-    }
+    try {
+      const summary = await fetchJson(`${SITE}/${ESPN_NATIONS_LEAGUE}/summary?event=${event.id}`);
+      if (state.live) play.events = liveEventsFrom(summary);
+      const scoring = scoringFrom(summary);
+      if (scoring) play.scoring = scoring;
+    } catch { /* keep the last notes */ }
     out.push({ key: `${sides.home}-${sides.away}`, date: event.date, ...state, ...play });
   }
   return out;
 }
 
 const scoreStr = (h, a) => `${h ?? 0}-${a ?? 0}`;
+const turned = (s) => ({ ...s, home: s.away, away: s.home });
+const bookOf = () => openBook({ store: {} });
 
 // Pure. Lays ESPN's states over a nations.json document and returns
 // { doc, changes }: a new document when something moved, the same object
 // when nothing did. `owned` (key -> "h-a") remembers the scores this module
 // wrote, across passes of one burst; it is updated in place.
-export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new Date().toISOString() } = {}) {
-  const byKey = new Map((states ?? []).map((s) => [s.key, s]));
+export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new Date().toISOString(), book = bookOf() } = {}) {
+  // ESPN's own score first, held against its own scoring list.
+  const day = (s) => `${utcDay(s.date)} ${s.key}`;
+  const byKey = new Map((states ?? []).map((s) =>
+    [s.key, book.verdict(day(s), "espn", s.home, s.away, s.scoring) === "swapped" ? turned(s) : s]));
   const changes = [];
   const mirrors = [];
   let notes = 0;
@@ -139,7 +152,7 @@ export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new 
     // ESPN may list a neutral-venue game (finals weekend) the other way round.
     const [h, a] = key.split("-");
     const flipped = byKey.get(`${a}-${h}`);
-    const s = byKey.get(key) ?? (flipped && { ...flipped, home: flipped.away, away: flipped.home });
+    const s = byKey.get(key) ?? (flipped && { ...turned(flipped), scoring: flipEvents(flipped.scoring) });
     if (!s) return row;
     if (Math.abs(Date.parse(s.date) - Date.parse(row.date)) > MATCH_WINDOW_MS) return row;
 
@@ -152,8 +165,16 @@ export function applyEspnOverlay(doc, states, { owned = new Map(), nowIso = new 
     // mirror (13-3 is not ahead of 3-13 on both sides), and at full time
     // api-sports was the record, so South Africa won the final on phones.
     // ESPN's sides come from its own competitor ids, so take ESPN's.
-    const mirrored = row.home?.score != null && rh !== ra && s.home === ra && s.away === rh;
-    if (mirrored) mirrors.push({ key: `${utcDay(row.date)} ${key}`, vendor: { [h]: rh, [a]: ra }, score: { [h]: s.home, [a]: s.away }, final: !s.live });
+    // The exact mirror shows only while both vendors are level, so
+    // the scoring list decides first: api-sports two scores behind on the
+    // wrong side is still on the wrong side (27 Dec 2026). A row this module
+    // wrote is ESPN's own and has been through that already.
+    const theirs = row.home?.score != null && row.status?.via !== "espn";
+    const verdict = theirs ? book.verdict(`${utcDay(row.date)} ${key}`, "api-sports", rh, ra, s.scoring) : null;
+    const mirrored = theirs && rh !== ra && verdict !== "right" && (verdict === "swapped" || (s.home === ra && s.away === rh));
+    // The final kept for the sweeps is the one api-sports is heading for: its
+    // own mirror of the result, not the score it is behind on now.
+    if (mirrored) mirrors.push({ key: `${utcDay(row.date)} ${key}`, vendor: { [h]: s.away, [a]: s.home }, score: { [h]: s.home, [a]: s.away }, final: !s.live && s.home !== s.away });
     // api-sports' final is the record; ESPN never reopens or rescores it,
     // except to turn a mirrored one the right way round.
     if (rowPhase === "FT" && !row.status?.via && !mirrored) return row;
@@ -216,6 +237,7 @@ export function makeOverlayPass({
   log = console.log,
   warn = console.warn,
   now = () => Date.now(),
+  book = openBook({ log: console.warn }),
   keepFinals = saveFinals,
   keepMirror = saveMirror,
 } = {}) {
@@ -232,8 +254,9 @@ export function makeOverlayPass({
       if (!last.length) return 0;
       // The minute is estimated afresh on every pass, ESPN reachable or not.
       const states = withMinutes(last, halves, now());
-      const lifted = applyEspnOverlay(JSON.parse(await read(path)), states, { owned, nowIso: new Date(now()).toISOString() });
+      const lifted = applyEspnOverlay(JSON.parse(await read(path)), states, { owned, nowIso: new Date(now()).toISOString(), book });
       const { changes, notes } = lifted;
+      const sides = book.save?.() ? 1 : 0;
       // A mirror is a fault in one vendor: say so in the log every pass, and
       // keep ESPN's full-time score for the sweeps after the burst.
       let keptMirrors = 0;
@@ -253,7 +276,7 @@ export function makeOverlayPass({
       // A stand-in ESPN has called full time is kept on disk, or its
       // result would be gone at the next rebuild (espn-finals.mjs). Looked
       // at on every pass, so a pass that died after the lift is made good.
-      const kept = keepFinals(doc) + keptMirrors;
+      const kept = keepFinals(doc) + keptMirrors + sides;
       if (!changes.length && !notes) return kept;
       await write(path, JSON.stringify(doc, null, 2));
       for (const c of changes) log(`[espn-overlay] ${c.key}: ${c.from} -> ${c.to}`);

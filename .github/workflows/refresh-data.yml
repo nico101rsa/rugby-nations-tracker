@@ -48,7 +48,13 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
+      # `ref: main`, not the default: a run that waited behind another starts on
+      # the commit main had when it was ASKED for, up to 15 minutes old on a match
+      # day, and its first push then conflicts with the run it waited for (Sat 17
+      # Oct 2026, scripts/git-push-retry.mjs).
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -123,7 +129,8 @@ jobs:
           # (scripts/build-calendars.mjs); every committer of one commits both.
           # standings.json and the ESPN try cache likewise ride every commit of
           # the job that rebuilt them (fixtures-burst.test.mjs checks both).
-          git add nations.json public/nations.json scripts/.cache-games.json scripts/match-tries.json scripts/tour-results.json fixtures.json calendar standings.json scripts/match-tries-espn.json scripts/espn-finals.json scripts/score-mirrors.json
+          node scripts/feed-contract.mjs --hold || true   # a broken file never reaches a phone
+          git add nations.json public/nations.json scripts/.cache-games.json scripts/match-tries.json scripts/tour-results.json fixtures.json calendar standings.json scripts/match-tries-espn.json scripts/espn-finals.json scripts/score-mirrors.json scripts/score-sides.json
           git diff --cached --quiet && echo "No data changes" && exit 0
           git commit -m "Data refresh $(TZ=Australia/Sydney date '+%F %H:%M %Z')"
           # Shares main with the team-events, rankings, news-harvest and

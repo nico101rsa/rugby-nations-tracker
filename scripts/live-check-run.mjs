@@ -23,15 +23,18 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { evaluate, planHeals, pageable, espnStates, secondStates, stateFor, levelOrAhead, PASS_MS } from "./live-check.mjs";
+import { evaluate, planHeals, pageable, recordLook, espnStates, secondStates, stateFor, levelOrAhead, PASS_MS } from "./live-check.mjs";
 import { gamesOn, matchBlocks } from "./live-window.mjs";
-import { ESPN_TEAM_IDS, UNTRACKED_CODES, ESPN_LEAGUES } from "./fetch-espn-fixtures.mjs";
+import { ESPN_TEAM_IDS, UNTRACKED_CODES, leagueOf } from "./fetch-espn-fixtures.mjs";
 import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
 import { isSwapped } from "./score-overrides.mjs";
 import { keepSecond, laySecondScores, loadSecondScores, SECOND_STORE } from "./second-scores.mjs";
 import { pushWithRetries, BOT_IDENTITY } from "./git-push-retry.mjs";
+import { scoringFrom } from "./score-witness.mjs";
 import { sydney } from "./watchdog.mjs";
 import { ALERT_OWNER } from "./notify.mjs";
+import { readLog, writeLog } from "./trust-log.mjs";
+import { addFaults } from "./faults.mjs";
 
 const SITE = "https://nico101rsa.github.io/rugby-nations-tracker";
 const FANS = "https://rugby-tracker-fans.4jc94jpbb7.workers.dev/health";
@@ -100,9 +103,8 @@ export function makeLook({ gh, key = process.env.RUGBY_API_KEY, get = getJson, r
     const world = { now, phone, main, espn: [], second: null, fans: null, refresh: null };
     if (!games.length) return world;
 
-    const registry = (await disk("competitions").catch(() => null))?.competitions ?? [];
-    const leagues = new Set(games.map((g) => registry.find((c) => c.key === g.comp?.key)?.espnLeagueId
-      ?? Object.entries(ESPN_LEAGUES).find(([, name]) => name === (String(g.comp?.key).startsWith("trc-") ? "The Rugby Championship" : "International Test Match"))?.[0]));
+    const registry = await disk("competitions").catch(() => null);
+    const leagues = new Set(games.map((g) => leagueOf(g, registry)));
     const day = (d) => new Date(d).toISOString().slice(0, 10);
     await Promise.all([
       ...[...leagues].map(async (l) => {
@@ -120,6 +122,13 @@ export function makeLook({ gh, key = process.env.RUGBY_API_KEY, get = getJson, r
         } catch (err) { log(`refresh runs: ${err.message}`); }
       })(),
     ]);
+
+    // Each game's list of tries and kicks: it says whose points a score is.
+    world.scoring = {};
+    await Promise.all(games.filter((g) => Date.parse(g.date) <= now && /^espn-\d+$/.test(g.id)).map(async (g) => {
+      try { world.scoring[g.id] = scoringFrom(await get(`${ESPN}/${leagueOf(g, registry)}/summary?event=${g.id.slice(5)}`)); }
+      catch (err) { log(`scoring list, ${g.home.code} v ${g.away.code}: ${err.message}`); }
+    }));
 
     // The second vendor: every other look, every look while a game has no
     // score from ESPN, and never for the Nations Championship, whose own feed
@@ -160,7 +169,11 @@ const DO = {
   "second-score": async (a, { world, games }) => {
     const wanted = new Set(a.for.map((id) => id.split(":")[1]));
     const entries = games.filter((g) => wanted.has(`${g.home.code}-${g.away.code}`))
-      .map((game) => ({ game, state: stateFor(game, world.second?.states) })).filter((e) => e.state);
+      .map((game) => {
+        const state = stateFor(game, world.second?.states);
+        const swapped = world.secondTurned?.has(`${game.home.code}-${game.away.code}`);
+        return { game, state: state && swapped ? { ...state, h: state.a, a: state.h } : state };
+      }).filter((e) => e.state);
     const store = await loadSecondScores();
     const next = keepSecond(store, entries, world.now);
     if (next === store) return null;
@@ -269,7 +282,12 @@ export async function pass({ now, look, act: doIt, report, state, rehearsal = fa
   for (const id of before) if (!faults.some((f) => f.id === id)) note(`cleared: ${id.replace(":", " ")}`);
   const actions = planHeals(faults, world, mem);
   for (const what of await doIt(actions, { world, games: mem.known })) note(what);
-  const next = { mem, open: faults.map((f) => f.id), log: state.log, on: games.length > 0, faults, actions };
+  const next = { mem, open: faults.map((f) => f.id), log: state.log, on: games.length > 0, faults, actions, run: state.run };
+  next.record = recordLook(state.record ?? {}, { games, faults, mem }, world, { sides: Object.fromEntries((mem.known ?? []).map((g) => [`${g.home.code}-${g.away.code}`, g.date])) });
+  // Faults fans could see for a quarter of an hour, for the bug record.
+  next.seen = { ...(state.seen ?? {}) };
+  for (const f of pageable(faults, now)) next.seen[f.id] = { key: `live ${f.id}`, saw: `During a game: ${f.detail}.`, area: "scores", since: f.since, check: "Live Test check" };
+  for (const id of Object.keys(next.seen)) if (!faults.some((f) => f.id === id)) next.seen[id].cleared ??= now;
   // A run that finds no Test on leaves the last game's record where it is.
   if (!next.on && !state.on && !state.force) return next;
   const all = world.phone.fixtures?.fixtures ?? world.main?.fixtures?.fixtures ?? [];
@@ -282,6 +300,30 @@ export async function pass({ now, look, act: doIt, report, state, rehearsal = fa
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Each game's row, written when it changes in a way that matters (a worse
+// minute, a result), and the faults for the bug record. Neither may ever cost a look.
+export async function keep(gh, state, saved, { log = console.log } = {}) {
+  const rows = Object.entries(state.record ?? {}), mark = JSON.stringify([rows.map(([k, r]) => [k, r.behind, r.wrongSide, r.finalLate, r.faults, state.on ? 0 : r.looks]), state.seen]);
+  if (!rows.length || mark === saved) return mark;
+  try {
+    const all = (await readLog(gh, "games.json")) ?? {};
+    for (const [k, r] of rows) {
+      // A long day is watched by several runs: each keeps its own part, and the
+      // game's figures are made from all of them.
+      const id = `${String(r.date).slice(0, 10)} ${k}`, { label, date, ...part } = r;
+      const parts = { ...(all[id]?.parts ?? {}), [state.run ?? "local"]: { ...part, last: new Date(r.last).toISOString() } }, each = Object.values(parts);
+      all[id] = {
+        label, date, final: each.map((x) => x.final).filter(Boolean).at(-1) ?? null, looks: each.reduce((n, x) => n + x.looks, 0),
+        behind: Math.max(...each.map((x) => x.behind)), wrongSide: each.reduce((n, x) => n + x.wrongSide, 0),
+        finalLate: each.map((x) => x.finalLate).find((x) => x != null) ?? null, faults: [...new Set(each.flatMap((x) => x.faults))], parts,
+      };
+    }
+    const seen = Object.values(state.seen ?? {}), old = seen.length ? (await readLog(gh, "faults.json")) ?? [] : [], newer = addFaults(old, seen);
+    await writeLog(gh, { "games.json": all, ...(newer === old ? {} : { "faults.json": newer }) }, `Live Test check: ${rows.map(([k]) => k).join(", ")}`);
+    return mark;
+  } catch (err) { log(`record: ${err.message}`); return saved; }
+}
+
 async function live({ once }) {
   const gh = github();
   // One at a time. The Worker starts this every 15 minutes while a Test is on;
@@ -292,7 +334,7 @@ async function live({ once }) {
   if (others.length && !once) return console.log(`Run ${others[0].id} is already on watch.`);
   const started = Date.now();
   const look = makeLook({ gh }), report = makeReport({ gh });
-  let state = { mem: {}, open: [], log: [], force: once }, failed = 0;
+  let state = { mem: {}, open: [], log: [], force: once, run: process.env.GITHUB_RUN_ID }, failed = 0, saved = "";
   while (true) {
     const t = Date.now();
     // Main moves under a long run: read the newest files, and publish on top.
@@ -301,6 +343,7 @@ async function live({ once }) {
       state = await pass({ now: t, look, report, state, act: (a, ctx) => act(a, { gh, ...ctx }) });
       failed = 0;
     } catch (err) { console.log(`::warning::look failed: ${err.stack}`); failed++; }
+    if (!failed) saved = await keep(gh, state, saved);
     if (once || failed > 5 || (!failed && !state.on)) break;
     if (Date.now() - started > RUN_MAX_MS) { await gh.dispatch("live-check.yml").catch((e) => console.log(e.message)); break; }
     await sleep(Math.max(15000, PASS_MS - (Date.now() - t)));
