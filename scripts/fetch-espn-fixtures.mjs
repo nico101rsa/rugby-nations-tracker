@@ -58,6 +58,11 @@ export const ESPN_LEAGUES = {
   180659: "Six Nations",
   164205: "World Cup",
 };
+// ESPN's league id for one fixtures.json row: the registry's own, else the
+// Rugby Championship's or the one all tests and series sit in.
+export const leagueOf = (row, registry) =>
+  registry?.competitions?.find((c) => c.key === row.comp?.key)?.espnLeagueId
+  ?? Object.entries(ESPN_LEAGUES).find(([, name]) => name === (String(row.comp?.key).startsWith("trc-") ? "The Rugby Championship" : "International Test Match"))?.[0];
 
 const teamIdFromRef = (ref) => (String(ref ?? "").match(/\/teams\/(\d+)/) ?? [])[1] ?? null;
 

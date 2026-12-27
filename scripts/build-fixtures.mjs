@@ -12,7 +12,7 @@
 // round numbers). Live/today status is merged client-side from the live feed.
 
 import { readFile, writeFile } from "node:fs/promises";
-import { fetchEspnEvents, ESPN_TEAM_IDS, UNTRACKED_CODES } from "./fetch-espn-fixtures.mjs";
+import { fetchEspnEvents, ESPN_TEAM_IDS, UNTRACKED_CODES, leagueOf } from "./fetch-espn-fixtures.mjs";
 import { fetchLeagueFixtures, loadRegistry, keepsResults } from "./fetch-league-fixtures.mjs";
 import { scoredByEspn } from "./espn-scored.mjs";
 import { seededFixtures } from "./seed-competitions.mjs";
@@ -20,7 +20,8 @@ import { tourFixtures, loadProbeResults } from "./seed-tour.mjs";
 import { standing as standingAnnounced } from "./seed-announced.mjs";
 import { venueLabel } from "./venues.mjs";
 import { applyKickoffOverrides, correctedKickoffMs, keyOf, KICKOFF_OVERRIDES } from "./kickoff-overrides.mjs";
-import { unswapScores } from "./score-overrides.mjs";
+import { unswapScores, isSwapped } from "./score-overrides.mjs";
+import { settleStates, openBook } from "./score-witness.mjs";
 import { laySecondScores, loadSecondScores } from "./second-scores.mjs";
 import { writeCalendars } from "./build-calendars.mjs";
 import { projectedFinals, repairedFinals, rncComp, withoutPartialFinals } from "./projected-finals.mjs";
@@ -380,7 +381,14 @@ async function main() {
   if (candidates.length) {
     const byId = new Map(merged.map((e) => [`espn-${e.event?.id}`, e]));
     const raw = candidates.map((f) => byId.get(f.id)).filter(Boolean);
-    const scores = withHandFinals(unswapScores(await fetchLiveStates(raw), candidates));
+    // Whose points are they? ESPN's own list of tries and kicks settles it
+    // (score-witness.mjs), unless a person already has (SWAPPED_GAMES).
+    const book = openBook();
+    const settled = await settleStates(await fetchLiveStates(raw), candidates, {
+      leagueOf: (f) => leagueOf(f, registry), fetchJson: defaultGetJson, book, skip: (f) => isSwapped(f.home.code, f.away.code, f.date),
+    });
+    book.save();
+    const scores = withHandFinals(unswapScores(settled, candidates));
     const liveN = Object.values(scores).filter((s) => s.live).length;
     console.log(`scores: filled ${Object.keys(scores).length}/${candidates.length} ESPN-scored games (${liveN} live)`);
     fixtures = buildFixtures(merged, names, nations, { now, scores, resultKeys });

@@ -159,9 +159,9 @@ test("fetchEspnNationsStates: the scoreboard plus one summary per game in play; 
     },
   });
   const base = `https://site.api.espn.com/apis/site/v2/sports/rugby/${ESPN_NATIONS_LEAGUE}`;
-  // The live game's notes are asked for; a finished game's are not. This
-  // stub's summary has no rows: no events.
-  assert.deepEqual(urls, [`${base}/scoreboard?dates=2026`, `${base}/summary?event=1`]);
+  // Both games' summaries are asked for: the live one's notes, and the scoring
+  // list that says whose points they are. This stub's has no rows.
+  assert.deepEqual(urls, [`${base}/scoreboard?dates=2026`, `${base}/summary?event=1`, `${base}/summary?event=2`]);
   assert.deepEqual(states, [
     { key: "FRA-FIJ", date: "2026-11-07T20:10Z", home: 40, away: 10, live: true, short: "2nd Half", events: [] },
     { key: "WAL-JPN", date: "2026-11-07T16:40Z", home: 28, away: 21, live: false, short: "FT" },

@@ -18,6 +18,7 @@
 // settle (which of two vendors is right).
 
 import { gamesOn } from "./live-window.mjs";
+import { sidesOf } from "./score-witness.mjs";
 
 export const PASS_MS = 5 * 60000;
 export const LAG_MS = 5 * 60000;          // a change seen on one look and still missing on the next
@@ -32,6 +33,7 @@ const n = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : 
 const minutes = (ms) => Math.round(ms / 60000);
 export const scoreOf = (s) => (s && s.h != null ? `${s.h}-${s.a}` : "no score");
 const say = (s) => (!s ? "nothing" : s.final ? `FT ${scoreOf(s)}` : s.live ? `live ${scoreOf(s)}` : "not started");
+const TURNED = " (sent with the sides swapped, turned round here)";
 const same = (x, y) => !!x && !!y && x.live === y.live && x.final === y.final && x.h === y.h && x.a === y.a;
 // The same two numbers, the other way round. Lag can't do this: a score only
 // goes up, so an older one is never ahead on one side and behind on the other
@@ -40,6 +42,7 @@ const same = (x, y) => !!x && !!y && x.live === y.live && x.final === y.final &&
 // sightings they merely look out of step (the grand final replay shows it).
 const mirrored = (x, y) => !!x && !!y && x.h != null && y.h != null && x.h !== x.a && x.h === y.a && x.a === y.h;
 export const levelOrAhead = (x, y) => !!x && !!y && x.h != null && x.h >= y.h && x.a >= y.a;
+const mirrorOf = (s) => (s ? { ...s, h: s.a, a: s.h } : s);
 const agree = (x, y) => !!x && !!y && x.h != null && x.h === y.h && x.a === y.a && x.h !== x.a;
 const stillSwapped = (since, x, y, now) => (mirrored(x, y) ? since ?? now : since && !agree(x, y) ? since : null);
 
@@ -139,6 +142,7 @@ function tableMisses(game, world) {
 // world: { now, phone: { fixtures, nations, standings, errors: [name] },
 //          main: { fixtures, nations }, espn: [states] | null,
 //          second: { at, states } | null, fans: { ok, detail } | null,
+//          scoring: { [game id]: [{ team, type }] }   ESPN's list of tries and kicks,
 //          refresh: { running: { id, startedAt } | null, queued: bool } | null }
 // mem: what evaluate() returned last time (`mem`), {} at the start.
 //
@@ -174,8 +178,17 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
     const phone = phoneState(g, world.phone, codeById);
     const onMain = world.main ? phoneState(g, world.main, codeById) : null;
     const listed = stateFor(g, world.espn);
-    const espn = listed && swapped(g) ? { ...listed, h: listed.a, a: listed.h } : listed;
-    const second = world.second ? stateFor(g, world.second.states) : null;
+    // Whose points they are is settled by ESPN's list of tries and kicks
+    // (score-witness.mjs), for each source on its own; the last clear answer
+    // stands while the list can't say. A person's word (`swapped`) beats it.
+    const rows = world.scoring?.[g.id] ?? null;
+    const answer = (source, st) => (st && sidesOf(st.h, st.a, rows)) ?? was.sides?.[source] ?? null;
+    const heard = world.second ? stateFor(g, world.second.states) : null;
+    const sides = { espn: answer("espn", listed), second: answer("second", heard) };
+    const espn = (swapped(g) || sides.espn === "swapped") ? mirrorOf(listed) : listed;
+    const second = sides.second === "swapped" ? mirrorOf(heard) : heard;
+    if (sides.second === "swapped") (world.secondTurned ??= new Set()).add(key);
+    const appSays = phone && sidesOf(phone.h, phone.a, rows);
 
     // Every state ESPN has shown for this game and when it was first seen:
     // how old the phone's score is follows from which of them it still shows.
@@ -184,7 +197,8 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
     const me = {
       truths: truths.slice(-60),
       darkSince: espn ? null : was.darkSince ?? now,
-      appSwap: stillSwapped(was.appSwap, phone, espn, now),
+      sides,
+      appSwap: appSays === "swapped" ? was.appSwap ?? now : appSays === "right" ? null : stillSwapped(was.appSwap, phone, espn, now),
       vendorSwap: second ? stillSwapped(was.vendorSwap, espn, second, now) : was.vendorSwap ?? null,
     };
     next.games[key] = me;
@@ -194,7 +208,9 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
     } else if (me.appSwap) {
       raise("mirrored", key, {
         detail: `the app has the two sides' points the wrong way round: it shows ${say(phone)}, ESPN has ${say(espn)}`,
-        impact: "the app shows the wrong side winning", needs: "eyes", heal: onMain && same(onMain, espn) ? "pages" : null,
+        impact: "the app shows the wrong side winning",
+        // With the sides settled, the next score refresh puts it right by itself.
+        ...(onMain && same(onMain, espn) ? { heal: "pages" } : sides.espn || swapped(g) ? { heal: "refresh" } : { heal: null, needs: "eyes" }),
       }, me.appSwap);
     } else if (phone && espn && !same(phone, espn)) {
       const shown = truths.findLastIndex((t) => same(t, phone));
@@ -245,7 +261,7 @@ export function evaluate(world, mem = {}, { codeById = {}, schedule = null, swap
         raise("table", key, { detail: `the table has not counted the result: ${miss}`, impact: "the table is a game short", heal: "refresh" }, me.finalSince);
       }
     }
-    return { key, label, minute: Math.round(minute), phone: say(phone), espn: say(espn), second: world.second ? say(second) : "not asked", late: late && minute >= 5, seed: !!phone?.seed };
+    return { key, label, minute: Math.round(minute), phone: say(phone), espn: say(espn) + (sides.espn === "swapped" ? TURNED : ""), second: world.second ? say(second) + (sides.second === "swapped" ? TURNED : "") : "not asked", late: late && minute >= 5, seed: !!phone?.seed };
   });
 
   if (games.length && world.refresh && !world.refresh.running && !world.refresh.queued) {
@@ -294,7 +310,7 @@ export function planHeals(faults, world, mem) {
       const oldest = Math.min(...asking.map((f) => f.since));
       if (run) {
         // Only a score that has stopped moving says the run itself is hung.
-        const stuck = asking.some((f) => f.rule === "behind" || f.rule === "no-final") && world.now - oldest >= LAG_MS + PASS_MS && world.now - run.startedAt >= 8 * 60000;
+        const stuck = asking.some((f) => f.rule === "behind" || f.rule === "no-final" || f.rule === "mirrored") && world.now - oldest >= LAG_MS + PASS_MS && world.now - run.startedAt >= 8 * 60000;
         if (!stuck) continue;
         action.cancel = run.id;
       } else if (world.refresh?.queued) continue;

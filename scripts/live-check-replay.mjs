@@ -56,8 +56,22 @@ export const SCENARIOS = {
     heal: { "second-score": "second" }, expect: ["no-source"], firstBy: { "no-source": 35 },
   },
   "both-mirrored": {
-    title: "ESPN has the sides swapped and the app follows it (Italy v Fiji, 27 Nov 2026): only the second source differs",
+    title: "ESPN has the sides swapped, gives no list of tries and kicks, and the app follows it: only the second source differs",
     espn: flip(GOOD), second: later(GOOD, 5), phone: later(flip(GOOD), 4), expect: ["vendors-mirrored"], firstBy: { "vendors-mirrored": 20 },
+  },
+  "second-mirrored": {
+    title: "The second source has the sides swapped (api-sports in both bad finals of Nov 2026): the scoring list settles it and nobody is called",
+    espn: GOOD, second: later(flip(GOOD), 9), phone: later(GOOD, 4), scoring: GOOD, expect: [],
+  },
+  "second-mirrored-espn-silent": {
+    title: "The same, and then ESPN stops answering: the second source's score is published the right way round",
+    espn: [...until(GOOD, 30), [30, "-"]], second: later(flip(GOOD), 5), phone: [...until(later(GOOD, 4), 33), [33, "-"]], scoring: until(GOOD, 30), refreshSince: -15,
+    heal: { "second-score": "turned" }, expect: ["no-source"], firstBy: { "no-source": 35 },
+  },
+  "espn-mirrored": {
+    title: "ESPN's score and the app's have the sides swapped and nobody else is there to ask: ESPN's own scoring list gives it away",
+    espn: flip(GOOD), phone: later(flip(GOOD), 4), scoring: GOOD, refreshSince: -15,
+    heal: { refresh: "truth" }, expect: ["mirrored"], firstBy: { mirrored: 20 }, clearedBy: 40,
   },
   "late-kickoff": {
     title: "Kickoff is 25 minutes late: nothing is wrong",
@@ -81,6 +95,17 @@ const at = (tl, minute) => (tl ?? []).filter(([m]) => m <= minute).at(-1)?.[1] ?
 export function parse(s) {
   const m = /^(FT )?(\d+)-(\d+)$/.exec(s);
   return m ? { live: !m[1], final: !!m[1], h: Number(m[2]), a: Number(m[3]) } : null;
+}
+
+// The tries and kicks a score line is made of.
+const KICKS = { 2: ["conversion"], 3: ["penalty"], 5: ["try"], 7: ["try", "conversion"], 8: ["try", "penalty"], 10: ["try", "conversion", "penalty"] };
+export function scoringOf(tl, minute) {
+  let was = { h: 0, a: 0 };
+  return tl.filter(([m]) => m <= minute).flatMap(([m, s]) => {
+    const now = parse(s) ?? was, rows = [["home", now.h - was.h], ["away", now.a - was.a]].flatMap(([team, pts]) => (KICKS[pts] ?? []).map((type) => ({ min: m, team, type })));
+    was = now;
+    return rows;
+  });
 }
 
 // The simulated world of one scenario: look() and act() as live-check-run's
@@ -126,6 +151,7 @@ export function simulate(name) {
         },
         main: feed(at(sc.main ?? sc.phone, minute)),
         espn: list(sc.espn), second: sc.second ? { at: now, states: list(sc.second).filter((s) => !s.pre) } : null,
+        scoring: sc.scoring ? { [game.id]: scoringOf(sc.scoring, minute) } : null,
         fans: { ok: !(sc.fansDown && minute >= sc.fansDown[0] && minute < sc.fansDown[1]), detail: "HTTP 503" },
         refresh: { running: { ...run }, queued: false },
       };
@@ -135,6 +161,8 @@ export function simulate(name) {
       const effect = sc.heal?.[a.kind];
       if (a.kind === "refresh" && a.cancel) { run.id++; run.startedAt = world.now; }
       if (effect === "follow") source = (m) => (m < minute + 3 ? at(sc.phone, m) : at(sc.espn, m - 3));
+      if (effect === "truth") source = (m) => (m < minute + 3 ? at(sc.phone, m) : at(sc.scoring, m - 3));
+      if (effect === "turned") source = (m) => (m < minute + 2 ? at(sc.phone, m) : flip([[0, at(sc.second, m - 2)]])[0][1]);
       if (effect === "second") source = (m) => (m < minute + 2 ? at(sc.phone, m) : at(sc.second, m - 2));
       return `(replay) ${a.kind}${a.cancel ? ", after stopping the running one" : ""}`;
     }),

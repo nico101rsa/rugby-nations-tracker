@@ -134,7 +134,7 @@ export function buildPass({ run = (cmd) => execSync(cmd, { stdio: "inherit" }), 
 // kickoff to the app and not to the calendars. standings.json and the ESPN try
 // cache are rebuilt on every pass (buildPass) and ride it too. All of them are
 // byte-stable when nothing moved, so this adds nothing to a quiet pass's no-op.
-export const PUBLISH_PATHS = ["fixtures.json", "calendar", "standings.json", "scripts/match-tries-espn.json"];
+export const PUBLISH_PATHS = ["fixtures.json", "calendar", "standings.json", "scripts/match-tries-espn.json", "scripts/score-sides.json"];
 
 function gitPublish(msg) {
   if (!process.env.GITHUB_ACTIONS) return;

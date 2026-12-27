@@ -25,11 +25,12 @@ import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { evaluate, planHeals, pageable, espnStates, secondStates, stateFor, levelOrAhead, PASS_MS } from "./live-check.mjs";
 import { gamesOn, matchBlocks } from "./live-window.mjs";
-import { ESPN_TEAM_IDS, UNTRACKED_CODES, ESPN_LEAGUES } from "./fetch-espn-fixtures.mjs";
+import { ESPN_TEAM_IDS, UNTRACKED_CODES, leagueOf } from "./fetch-espn-fixtures.mjs";
 import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
 import { isSwapped } from "./score-overrides.mjs";
 import { keepSecond, laySecondScores, loadSecondScores, SECOND_STORE } from "./second-scores.mjs";
 import { pushWithRetries, BOT_IDENTITY } from "./git-push-retry.mjs";
+import { scoringFrom } from "./score-witness.mjs";
 import { sydney } from "./watchdog.mjs";
 import { ALERT_OWNER } from "./notify.mjs";
 
@@ -100,9 +101,8 @@ export function makeLook({ gh, key = process.env.RUGBY_API_KEY, get = getJson, r
     const world = { now, phone, main, espn: [], second: null, fans: null, refresh: null };
     if (!games.length) return world;
 
-    const registry = (await disk("competitions").catch(() => null))?.competitions ?? [];
-    const leagues = new Set(games.map((g) => registry.find((c) => c.key === g.comp?.key)?.espnLeagueId
-      ?? Object.entries(ESPN_LEAGUES).find(([, name]) => name === (String(g.comp?.key).startsWith("trc-") ? "The Rugby Championship" : "International Test Match"))?.[0]));
+    const registry = await disk("competitions").catch(() => null);
+    const leagues = new Set(games.map((g) => leagueOf(g, registry)));
     const day = (d) => new Date(d).toISOString().slice(0, 10);
     await Promise.all([
       ...[...leagues].map(async (l) => {
@@ -120,6 +120,13 @@ export function makeLook({ gh, key = process.env.RUGBY_API_KEY, get = getJson, r
         } catch (err) { log(`refresh runs: ${err.message}`); }
       })(),
     ]);
+
+    // Each game's list of tries and kicks: it says whose points a score is.
+    world.scoring = {};
+    await Promise.all(games.filter((g) => Date.parse(g.date) <= now && /^espn-\d+$/.test(g.id)).map(async (g) => {
+      try { world.scoring[g.id] = scoringFrom(await get(`${ESPN}/${leagueOf(g, registry)}/summary?event=${g.id.slice(5)}`)); }
+      catch (err) { log(`scoring list, ${g.home.code} v ${g.away.code}: ${err.message}`); }
+    }));
 
     // The second vendor: every other look, every look while a game has no
     // score from ESPN, and never for the Nations Championship, whose own feed
@@ -160,7 +167,11 @@ const DO = {
   "second-score": async (a, { world, games }) => {
     const wanted = new Set(a.for.map((id) => id.split(":")[1]));
     const entries = games.filter((g) => wanted.has(`${g.home.code}-${g.away.code}`))
-      .map((game) => ({ game, state: stateFor(game, world.second?.states) })).filter((e) => e.state);
+      .map((game) => {
+        const state = stateFor(game, world.second?.states);
+        const swapped = world.secondTurned?.has(`${game.home.code}-${game.away.code}`);
+        return { game, state: state && swapped ? { ...state, h: state.a, a: state.h } : state };
+      }).filter((e) => e.state);
     const store = await loadSecondScores();
     const next = keepSecond(store, entries, world.now);
     if (next === store) return null;

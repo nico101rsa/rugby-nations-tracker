@@ -151,7 +151,7 @@ test("gives up after 5 consecutive failures rather than looping uselessly", asyn
 // burst's case, drops the calendar change entirely until the next daily run.
 
 test("the burst's mid-match publish adds calendar/, standings.json and the try cache with fixtures.json", async () => {
-  assert.deepEqual(PUBLISH_PATHS, ["fixtures.json", "calendar", "standings.json", "scripts/match-tries-espn.json"]);
+  assert.deepEqual(PUBLISH_PATHS, ["fixtures.json", "calendar", "standings.json", "scripts/match-tries-espn.json", "scripts/score-sides.json"]);
   const src = await readFile(new URL("./fixtures-burst.mjs", import.meta.url), "utf8");
   const fn = src.slice(src.indexOf("function gitPublish"));
   assert.match(fn, /execSync\(`git add \$\{PUBLISH_PATHS\.join\(" "\)\}`\)/);

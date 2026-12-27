@@ -30,6 +30,7 @@ on:
       - scripts/live-check-run.mjs
       - scripts/live-check-replay.mjs
       - scripts/live-window.mjs
+      - scripts/score-witness.mjs
 
 permissions:
   actions: write    # stop a hung score refresh, start a new one, start the successor
@@ -66,7 +67,7 @@ jobs:
       # between looks; match speed is 300).
       - name: Tests
         if: github.ref != 'refs/heads/main'
-        run: node --test scripts/live-check.test.mjs scripts/fixtures-burst.test.mjs scripts/score-overrides.test.mjs
+        run: node --test scripts/live-check.test.mjs scripts/fixtures-burst.test.mjs scripts/score-overrides.test.mjs scripts/score-witness.test.mjs scripts/espn-live-overlay.test.mjs
       - name: May the job run its repairs?
         if: github.ref != 'refs/heads/main'
         run: node scripts/live-check-run.mjs --try-repairs
@@ -76,6 +77,16 @@ jobs:
         run: |
           node scripts/live-check-run.mjs --at 2027-02-05T20:40:00Z
           node scripts/live-check-run.mjs --at 2027-10-01T11:10:00Z
+      # Whole seasons held against their own scoring lists (score-witness.mjs):
+      # every final should read "right", and almost none "no list".
+      - name: Scoring lists of past seasons
+        if: github.ref != 'refs/heads/main'
+        run: |
+          node scripts/score-witness.mjs --audit 180659 2026
+          node scripts/score-witness.mjs --audit 180659 2025
+          node scripts/score-witness.mjs --audit 244293 2025
+          node scripts/score-witness.mjs --audit 289234 2026
+          node scripts/score-witness.mjs --audit 164205 2023
       - name: Rehearse
         if: github.ref != 'refs/heads/main'
         run: |
