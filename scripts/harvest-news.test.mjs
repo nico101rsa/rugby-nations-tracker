@@ -97,3 +97,21 @@ test("keepItem: a feed with a topic keeps only matching items; feeds without one
   assert.equal(keepItem(topic, item({ title: "Fiji records budget surplus", desc: undefined })), false);
   assert.equal(keepItem({ id: "bbc" }, item({ title: "Anything at all" })), true);
 });
+
+test("keepItem: a section reads the address, not the words", () => {
+  const paper = { id: "independentie", section: /\/sport\/rugby\//i };
+  const at = (path) => item({ title: "Magic Munster impress", link: `https://www.independent.ie/sport/${path}` });
+  assert.equal(keepItem(paper, at("rugby/magic-munster-impress/a/1.html")), true);
+  assert.equal(keepItem(paper, at("rugby/united-rugby-championship/munster-v-leinster/a/2.html")), true);
+  assert.equal(keepItem(paper, at("the-big-sports-quiz-of-2026/a/3.html")), false);
+  assert.equal(keepItem(paper, at("soccer/international-soccer/teneo-survey/a/4.html")), false);
+  assert.equal(keepItem(paper, item({ link: undefined })), false);
+});
+
+test("keepItem: maxAgeDays drops what a feed that stopped still serves", () => {
+  const feed = { id: "rugbycomar", maxAgeDays: 14 };
+  const dated = (date) => keepItem(feed, item({ date }), new Date("2026-12-28T06:00:00Z"));
+  assert.equal(dated("Sun, 04 May 2025 23:08:38 +0000"), false, "Rugby.com.ar's newest story on the day it was added");
+  assert.equal(dated("Tue, 22 Dec 2026 20:59:53 +0000"), true);
+  assert.equal(dated(""), true, "no date: kept, as for every other feed");
+});

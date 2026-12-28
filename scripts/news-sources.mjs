@@ -31,7 +31,9 @@ import { unwrapRedirect } from "./novelty.mjs";
 // keeps anything else out (the probe matched "Fiji" in title + description,
 // where politics and weather say "Fiji" too; the spine's aboutness test is
 // title-only). A feed with `topic` keeps only items whose title or
-// description match it (harvest-news.mjs keepItem).
+// description match it, one with `section` only items whose link does, and one
+// with `maxAgeDays` nothing the outlet dated earlier (harvest-news.mjs
+// keepItem).
 export const FEEDS = [
   { id: "planetrugby", name: "Planet Rugby", url: "https://www.planetrugby.com/rss" },
   { id: "bbc", name: "BBC Rugby Union", url: "https://feeds.bbci.co.uk/sport/rugby-union/rss.xml" },
@@ -140,6 +142,25 @@ export const FEEDS = [
     url: "https://islandsbusiness.com/feed/",
     topic: /\b(rugby|drua|flying fijians|fijiana|sevens|7s|pacific nations|fiji airways)\b/i,
   },
+  // Three more, adopted by Nico on 28 Dec 2026, for Ireland and Argentina.
+  // Read from the runner that day before they went in:
+  // - The probe read The Independent's whole-paper feed, where 1 item in 50
+  //   was rugby (its "Ireland" counts were politics and courts). The paper has
+  //   a rugby feed, about ten days deep; `section` keeps out the quizzes and
+  //   the soccer that are mixed into it.
+  // - UAR is Argentina's union, in Spanish: a house feed like the WRU's and
+  //   the FIR's. It posts a few times a month, so its feed reaches back weeks.
+  // - Rugby.com.ar has posted nothing since 4 May 2025, though its feed still
+  //   answers with ten items, which is all the probe counts. `maxAgeDays`
+  //   keeps those out and lets it start by itself if the site comes back.
+  {
+    id: "independentie",
+    name: "The Independent (Ireland)",
+    url: "https://www.independent.ie/sport/rugby/rss/",
+    section: /\/sport\/rugby\//i,
+  },
+  { id: "uar", name: "Unión Argentina de Rugby", url: "https://uar.com.ar/feed/", team: 460, maxAgeDays: 14 },
+  { id: "rugbycomar", name: "Rugby.com.ar", url: "https://rugby.com.ar/feed/", maxAgeDays: 14 },
 ];
 
 // Aliases decide whether a feed item is ABOUT a team. Coaches and nicknames are
@@ -148,18 +169,18 @@ export const FEEDS = [
 // "New South Wales", and the untracked nations (Tonga, Georgia, Samoa) must not
 // fire on anything.
 export const TEAM_ALIASES = {
-  386: ["England", "Red Rose", "Borthwick", "Inghilterra"],
+  386: ["England", "Red Rose", "Borthwick", "Inghilterra", "Inglaterra"],
   387: ["France", "French", "Les Bleus", "Galthie", "Galthié", "Francia"],
   388: ["Ireland", "Irish", "Andy Farrell", "Irlanda"],
   389: ["Italy", "Italian", "Italia", "Italrugby", "Azzurri", "Quesada"],
-  390: ["Scotland", "Scottish", "Townsend", "Scozia"],
-  391: ["Wales", "Welsh", "Sherratt", "Tandy", "Galles"],
-  460: ["Argentina", "Argentine", "Pumas", "Contepomi"],
+  390: ["Scotland", "Scottish", "Townsend", "Scozia", "Escocia"],
+  391: ["Wales", "Welsh", "Sherratt", "Tandy", "Galles", "Gales"],
+  460: ["Argentina", "Argentine", "Argentino", "Argentinos", "Argentinas", "Pumas", "Contepomi"],
   461: ["Australia", "Australian", "Wallabies", "Schmidt"],
-  463: ["Japan", "Japanese", "Brave Blossoms", "Giappone"],
-  465: ["New Zealand", "All Blacks", "Rennie", "Nuova Zelanda"],
-  467: ["South Africa", "Springbok", "Springboks", "Boks", "Rassie", "Erasmus", "Sudafrica"],
-  28: ["Fiji", "Fijian", "Flying Fijians", "Figi"],
+  463: ["Japan", "Japanese", "Brave Blossoms", "Giappone", "Japón"],
+  465: ["New Zealand", "All Blacks", "Rennie", "Nuova Zelanda", "Nueva Zelanda"],
+  467: ["South Africa", "Springbok", "Springboks", "Boks", "Rassie", "Erasmus", "Sudafrica", "Sudáfrica"],
+  28: ["Fiji", "Fijian", "Flying Fijians", "Figi", "Fiyi"],
 };
 
 // "New South Wales" must not match Wales, and "Tonga" must not match anything.
@@ -167,6 +188,8 @@ export const TEAM_ALIASES = {
 // for the substrings that would otherwise produce a false positive.
 const ALIAS_VETO = [
   [/new south wales/i, "Wales"],
+  // Spanish for Wales, but only as a name: "gales" are also English weather.
+  [/\bgales\b/, "Gales"],
   [/wales\s*(u20|under-20|women)/i, "Wales"],
   [/england\s*(u20|under-20|women)/i, "England"],
 ];
@@ -235,7 +258,7 @@ export function dropLeague(items) {
 // its summary is still a men's story. Sevens is ruled out in the writer and
 // checker prompts rather than here, because the word turns up in men's XV
 // headlines ("Springbok sevens graduate earns a first senior call-up").
-export const WOMENS = /\b(women'?s?|womens|ladies|girls|wxv|red roses|black ferns|wallaroos|fijiana|les bleues|azzurre|sakura)\b/i;
+export const WOMENS = /\b(women'?s?|womens|ladies|girls|wxv|red roses|black ferns|wallaroos|fijiana|les bleues|azzurre|sakura|yaguaret(es)?|femenin[oa]s?)\b/i;
 
 export function isWomens(text) {
   return WOMENS.test(String(text || ""));
