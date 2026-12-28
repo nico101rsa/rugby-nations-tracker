@@ -417,7 +417,7 @@ waiting behind it. On Sat 17 Oct 2026 that run could not save over another job's
 file and phones stood on 14-43 for 74 minutes (`git-push-retry.mjs`,
 `moveToUpstream`; `fixtures-burst.mjs`, `BURST_MAX_MS`).
 
-Limits: with ESPN and api-sports both silent there is no score to show. A game
+Limits: with all three sources silent there is no score to show. A game
 with no confirmed kickoff time is not watched. api-sports' free plan gives 100
 calls a day, so the check stops asking at the last 25. First live use: Ireland v
 England, Sat 6 Feb 2027, 07:10 Sydney time.
