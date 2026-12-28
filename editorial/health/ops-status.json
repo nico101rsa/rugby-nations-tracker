@@ -1,26 +1,13 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "attention",
+ "state": "ok",
  "paging": [],
  "page": null,
  "overdue": [],
  "unknown": [],
  "heals": {},
  "signals": {
-  "repeatLeads": [
-   {
-    "team": "Italy",
-    "since": "2026-12-24",
-    "heading": "Benetton and Zebre name 25 Azzurri for Saturday’s URC derby showdown",
-    "flagged": true
-   },
-   {
-    "team": "Scotland",
-    "since": "2026-12-25",
-    "heading": "Emerging Scotland and Club XV to play double-header in Gala",
-    "flagged": true
-   }
-  ],
+  "repeatLeads": [],
   "ladderLastRung": null,
   "squadGaps": []
  },
@@ -144,6 +131,10 @@
   {
    "at": "2026-12-27T01:28:41.687Z",
    "summary": "repeat leads: Italy, Scotland"
+  },
+  {
+   "at": "2026-12-28T02:06:24.015Z",
+   "summary": "all clear"
   }
  ]
 }
