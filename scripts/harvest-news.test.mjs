@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { itemKey, mergeIntoPool, prunePool, keepItem, RETENTION_HOURS } from "./harvest-news.mjs";
+import { itemKey, mergeIntoPool, prunePool, keepItem, emptyReason, RETENTION_HOURS } from "./harvest-news.mjs";
 
 const NOW = new Date("2026-07-20T10:00:00Z");
 const hoursAgo = (h) => new Date(NOW.getTime() - h * 3_600_000).toISOString();
@@ -114,4 +114,9 @@ test("keepItem: maxAgeDays drops what a feed that stopped still serves", () => {
   assert.equal(dated("Sun, 04 May 2025 23:08:38 +0000"), false, "Rugby.com.ar's newest story on the day it was added");
   assert.equal(dated("Tue, 22 Dec 2026 20:59:53 +0000"), true);
   assert.equal(dated(""), true, "no date: kept, as for every other feed");
+});
+
+test("emptyReason: a dead feed and a feed with no rugby today read differently", () => {
+  assert.match(emptyReason(0), /nothing readable/);
+  assert.match(emptyReason(40), /none of its 40 items is kept/);
 });

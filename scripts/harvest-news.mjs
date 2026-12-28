@@ -96,14 +96,20 @@ export function keepItem(feed, item, now = new Date()) {
   return feed.topic.test(`${item?.title ?? ""} ${item?.desc ?? ""}`);
 }
 
+// Two faults hid behind one "no items" until 29 Dec 2026: a feed that answers
+// with nothing readable (moved, or a web page in its place: needs a person) and
+// one that answers but has no rugby today (nothing to do).
+export const emptyReason = (read) => (read ? `answers, but none of its ${read} items is kept (topic, section or age)` : "answers with nothing readable as a feed");
+
 async function fetchFeed(feed) {
   const res = await fetch(feed.url, {
     headers: { "user-agent": UA },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const items = parseRss(await res.text()).filter((item) => keepItem(feed, item));
-  if (!items.length) throw new Error("no items");
+  const read = parseRss(await res.text());
+  const items = read.filter((item) => keepItem(feed, item));
+  if (!items.length) throw new Error(emptyReason(read.length));
   // Position is where the outlet placed it — borrowed editorial ranking.
   return items.map((item, position) => ({
     title: item.title,
