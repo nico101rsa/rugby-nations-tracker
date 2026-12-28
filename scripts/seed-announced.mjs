@@ -131,6 +131,8 @@ export const WATCHED = [
   ["SHOWN on Wikipedia's date: Scotland v France (29 Aug, Murrayfield) and France v Scotland (4 Sep 2027, Stade de France). Confirm with Scottish Rugby or the FFR", "Wikipedia. Searched 14 Dec 2026: still reported as under discussion, neither union has announced", "2027-01-18"],
   ["NOT SHOWN: Japan v Georgia, listed for both 11 and 18 Sep 2027 with no venue (one entry looks like a duplicate)", "Wikipedia", "2027-01-18"],
   ["NOT SHOWN: Japan's and Fiji's games before the World Cup (July to September 2027). Both played the Pacific Nations Cup in those months in 2026; no 2027 edition or warm-up has been dated. Check World Rugby, the JRFU and Fiji Rugby; the empty months are acknowledged in fixture-acks.json until then", "nothing announced as of 14 Dec 2026", "2027-01-18"],
+  ["NOT SHOWN: Italy v Spain, a World Cup warm-up in summer 2027 in an Adriatic town. One betting site dates it 12 Sep; Parisse said August. Check the FIR", "FIR president Andrea Duodo in ALLRUGBY, 17 Nov 2026; Sergio Parisse in OnRugby, 21 Sep 2026", "2027-01-18"],
+  ["NOT SHOWN: Wales v Spain, a World Cup warm-up in the U.K. in the weeks before the tournament, no date. Check the WRU", "Spanish union president Juan Carlos Martin in RugbyPass, 25 Apr 2026", "2027-01-18"],
 ].map(([what, from, recheckBy]) => ({ what, from, recheckBy }));
 
 export const ANNOUNCED_FIXTURES = ANNOUNCED.map(([date, home, away, comp, venue, source]) => ({
