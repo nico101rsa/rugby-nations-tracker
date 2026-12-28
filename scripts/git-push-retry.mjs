@@ -93,7 +93,7 @@ export function pickUpFixes({ run = (cmd) => execSync(cmd, { stdio: "pipe" }), l
   try {
     run("git fetch -q origin main");
     try {
-      run("git diff --quiet HEAD FETCH_HEAD -- scripts/*.mjs scripts/second-scores.json");
+      run("git diff --quiet HEAD FETCH_HEAD -- scripts/*.mjs scripts/second-scores.json scripts/score-sides.json");
       return false;   // nothing new
     } catch { /* differs: pull it in */ }
     try {

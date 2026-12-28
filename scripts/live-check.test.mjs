@@ -10,6 +10,7 @@ import { SCENARIOS, rehearse, simulate } from "./live-check-replay.mjs";
 import { gamesOn, matchBlocks, watchable } from "./live-window.mjs";
 import { keepSecond, laySecondScores, secondKey } from "./second-scores.mjs";
 import { unswapScores, isSwapped, SWAPPED_GAMES } from "./score-overrides.mjs";
+import { settleScores } from "./live-check-run.mjs";
 import { pickUpFixes } from "./git-push-retry.mjs";
 import { runFixturesBurst } from "./fixtures-burst.mjs";
 import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
@@ -25,6 +26,10 @@ for (const [name, sc] of Object.entries(SCENARIOS)) {
     assert.deepEqual(Object.keys(r.seen).sort(), [...sc.expect].sort());
     for (const [rule, minute] of Object.entries(sc.firstBy ?? {})) assert.ok(r.seen[rule] <= minute, `${rule} first seen at ${r.seen[rule]}', wanted by ${minute}'`);
     if (sc.clearedBy) assert.ok(r.clearedAt != null && r.clearedAt <= sc.clearedBy, `cleared at ${r.clearedAt}', wanted by ${sc.clearedBy}'`);
+    if (sc.right) {
+      assert.equal(r.phone, sc.right.at(-1)[1], "the right full time is on the phone");
+      assert.ok(r.wrong.length * 5 <= (sc.within ?? 20), `the phone was wrong on the looks at ${r.wrong.join(", ")}'`);
+    }
   });
 }
 
@@ -35,13 +40,15 @@ test("the grand final as it really went: caught on the first look after the side
   assert.deepEqual(r.repairs, [], "no repair guesses which vendor is right");
 });
 
-test("a repair that does not work is given up after three tries, and handed on", async () => {
+test("a repair that does not work is tried three times, then only now and then: the outage may end while nobody is awake", async () => {
   const sc = SCENARIOS["publish-stuck"];
   const stuck = { ...sc, heal: {} };
   SCENARIOS["__stuck"] = stuck;
   try {
     const r = await rehearse("__stuck", { pass, log: quiet });
-    assert.equal(r.repairs.filter((a) => a.kind === "pages").length, MAX_TRIES);
+    const at = r.repairs.filter((a) => a.kind === "pages").map((a) => a.minute);
+    assert.ok(at.length > MAX_TRIES);
+    assert.ok(at[MAX_TRIES - 1] - at[0] <= 30 && at.slice(MAX_TRIES).every((m, i) => m - at[MAX_TRIES - 1 + i] >= 25), at.join());
   } finally { delete SCENARIOS["__stuck"]; }
 });
 
@@ -328,4 +335,45 @@ test("two runs over one game make one row, and a failed save never costs a look"
   const g = files["2027-02-05 IRE-ENG"];
   assert.deepEqual([g.looks, g.behind, g.finalLate, g.final], [15, 9, 3, "FT 20-13"]);
   assert.equal(await keep({ call: async () => { throw new Error("HTTP 500"); } }, { run: "3", record: { "IRE-ENG": r } }, "x", { log: () => {} }), "x");
+});
+
+test("an entry made to replace a score applies only while the source still shows that score", () => {
+  const { game } = simulate("healthy");
+  const now = Date.parse(game.date) + 60 * MIN, row = (h, a, live = true) => ({ ...game, homeScore: h, awayScore: a, ...(live ? { status: { short: "60'", live: true } } : {}) });
+  const store = keepSecond({}, [{ game, state: { live: true, h: 17, a: 7 }, over: { h: 10, a: 0 } }], now), lay = (r) => laySecondScores([r], store, { nowMs: now, log: quiet })[0];
+  assert.deepEqual([lay(row(10, 0)).homeScore, lay(row(10, 0)).awayScore], [17, 7], "ESPN has stopped");
+  assert.equal(lay(row(10, 7)).homeScore, 10, "ESPN moves again: it wins at once");
+  assert.equal(lay(row(10, 0, false)).homeScore, 10, "a full time never gives way to a running score");
+  const ft = keepSecond({}, [{ game, state: { live: false, h: 20, a: 14 }, over: { h: 17, a: 14 } }], now);
+  const done = laySecondScores([row(17, 14, false)], ft, { nowMs: now + 5 * 86400000, log: quiet })[0];
+  assert.deepEqual([done.homeScore, done.awayScore, done.status], [20, 14, undefined]);
+});
+
+test("settleScores: a stale score is replaced on the published list, a dropped game goes back in, and nothing else moves", () => {
+  const { game } = simulate("healthy");
+  const now = Date.parse(game.date) + 60 * MIN, other = { ...game, id: "x", home: { code: "SCO" }, away: { code: "ITA" }, homeScore: 3, awayScore: 3, status: { live: true } };
+  const opts = (rows, store = {}) => ({ store, doc: { fixtures: rows }, games: [game], now, log: quiet });
+  const entry = { game: "IRE-ENG", state: { live: true, final: false, h: 17, a: 7 }, over: { h: 10, a: 0 } };
+  const out = settleScores([entry], opts([other, { ...game, homeScore: 10, awayScore: 0, status: { live: true } }]));
+  assert.deepEqual(out.doc.fixtures.map((f) => [f.homeScore, f.awayScore]), [[3, 3], [17, 7]]);
+  assert.equal(settleScores([entry], opts(out.doc.fixtures, out.store)), null, "a second look writes nothing");
+  const back = settleScores([{ ...entry, over: null, row: game }], opts([other]));
+  assert.deepEqual(back.doc.fixtures.map((f) => [f.home.code, f.homeScore]), [["SCO", 3], ["IRE", 17]]);
+  const ft = { ...game, homeScore: 20, awayScore: 14 };
+  assert.deepEqual(settleScores([{ ...entry, over: null }], opts([ft]))?.doc.fixtures ?? [ft], [ft], "a full time stays");
+});
+
+test("no fault that a third source can settle is left for a person", async () => {
+  for (const name of Object.keys(SCENARIOS).filter((n) => SCENARIOS[n].right)) {
+    const r = await rehearse(name, { pass, log: quiet });
+    const allowed = ["refresh-dead", "game-dropped"].includes(name) ? r.needsEyes : [];
+    assert.deepEqual(r.needsEyes.filter((x) => !allowed.includes(x)), [], name);
+  }
+});
+
+test("a game called off is not put back: no source has it any more", () => {
+  const { game } = simulate("healthy");
+  const world = (m) => ({ now: Date.parse(game.date) + m * MIN, phone: { fixtures: { fixtures: [] }, errors: [] }, main: { fixtures: { fixtures: [] } }, espn: [], second: { at: 0, states: [] }, refresh: null });
+  const a = evaluate(world(-20), { known: [game] }), b = evaluate(world(-10), a.mem);
+  assert.equal(b.faults.find((f) => f.rule === "not-listed").also, undefined);
 });

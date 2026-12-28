@@ -23,14 +23,15 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { execSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { evaluate, planHeals, pageable, recordLook, espnStates, secondStates, stateFor, levelOrAhead, PASS_MS } from "./live-check.mjs";
+import { evaluate, planHeals, pageable, recordLook, espnStates, secondStates, stateFor, allGames, PASS_MS } from "./live-check.mjs";
 import { gamesOn, matchBlocks } from "./live-window.mjs";
 import { ESPN_TEAM_IDS, UNTRACKED_CODES, leagueOf } from "./fetch-espn-fixtures.mjs";
 import { API_SPORTS_CODE_BY_ID } from "./static-fixtures.mjs";
 import { isSwapped } from "./score-overrides.mjs";
 import { keepSecond, laySecondScores, loadSecondScores, SECOND_STORE } from "./second-scores.mjs";
 import { pushWithRetries, BOT_IDENTITY } from "./git-push-retry.mjs";
-import { scoringFrom } from "./score-witness.mjs";
+import { scoringFrom, gameKey, loadSides, SIDES_STORE } from "./score-witness.mjs";
+import { makeReferee } from "./referee.mjs";
 import { sydney } from "./watchdog.mjs";
 import { ALERT_OWNER } from "./notify.mjs";
 import { readLog, writeLog } from "./trust-log.mjs";
@@ -99,8 +100,9 @@ export function makeLook({ gh, key = process.env.RUGBY_API_KEY, get = getJson, r
       }),
       ...["fixtures", "nations"].map(async (name) => { main[name] = await disk(name).catch(() => null); }),
     ]);
-    const games = gamesOn(phone.fixtures?.fixtures ?? main.fixtures?.fixtures, now);
-    const world = { now, phone, main, espn: [], second: null, fans: null, refresh: null };
+    const games = gamesOn(allGames(phone.fixtures?.fixtures, main.fixtures?.fixtures, mem.known), now);
+    const book = await disk(SIDES_STORE.replace(/\.json$/, "")).catch(() => null);
+    const world = { now, phone, main, book, espn: [], second: null, third: null, fans: null, refresh: null };
     if (!games.length) return world;
 
     const registry = await disk("competitions").catch(() => null);
@@ -167,30 +169,49 @@ const DO = {
   pages: async (a, { gh }) => { await gh.call("POST", "pages/builds"); return "published the app's files again"; },
   fans: async (a, { gh }) => { await gh.dispatch("deploy-fans-worker.yml"); return "deployed the fans counter again"; },
   "second-score": async (a, { world, games }) => {
-    const wanted = new Set(a.for.map((id) => id.split(":")[1]));
-    const entries = games.filter((g) => wanted.has(`${g.home.code}-${g.away.code}`))
-      .map((game) => {
-        const state = stateFor(game, world.second?.states);
-        const swapped = world.secondTurned?.has(`${game.home.code}-${game.away.code}`);
-        return { game, state: state && swapped ? { ...state, h: state.a, a: state.h } : state };
-      }).filter((e) => e.state);
-    const store = await loadSecondScores();
-    const next = keepSecond(store, entries, world.now);
-    if (next === store) return null;
-    await writeFile(SECOND_STORE, JSON.stringify(next, null, 1) + "\n");
-    // Straight onto the published list as well: with ESPN down the ordinary
-    // build fails, and nothing else would carry the score to a phone.
-    const doc = JSON.parse(await readFile("fixtures.json", "utf8"));
-    // A running score gives way only to a newer one.
-    const old = (f) => f.status?.live && entries.some(({ game, state }) => game.home.code === f.home?.code && game.away.code === f.away?.code
-      && (state.final || !levelOrAhead({ h: f.homeScore, a: f.awayScore }, state)));
-    doc.fixtures = laySecondScores(doc.fixtures.map((f) => (old(f) ? (({ homeScore, awayScore, status, ...rest }) => rest)(f) : f)), next, { nowMs: world.now });
-    doc.updatedAt = new Date(world.now).toISOString();
-    await writeFile("fixtures.json", JSON.stringify(doc, null, 1) + "\n");
-    execSync(`git add ${SECOND_STORE} fixtures.json && git ${BOT_IDENTITY} commit -qm "data: live score from the second source"`);
-    return pushWithRetries() ? "published the second source's score" : "could not publish the second source's score yet";
+    const store = await loadSecondScores(), doc = JSON.parse(await readFile("fixtures.json", "utf8"));
+    const out = settleScores(a.entries, { store, doc, games, now: world.now });
+    let sides = false;
+    for (const { game: key, side } of a.entries) {
+      const game = side && games.find((g) => `${g.home.code}-${g.away.code}` === key);
+      if (!game) continue;
+      // The next score refresh turns the source round, or stops turning it, by this.
+      const kept = loadSides();
+      if (kept[gameKey(game)]?.espn === side) continue;
+      await writeFile(SIDES_STORE, JSON.stringify({ ...kept, [gameKey(game)]: { ...kept[gameKey(game)], espn: side, at: new Date(world.now).toISOString() } }, null, 1) + "\n");
+      sides = true;
+    }
+    if (!out && !sides) return null;
+    if (out) {
+      if (out.store !== store) await writeFile(SECOND_STORE, JSON.stringify(out.store, null, 1) + "\n");
+      // Straight onto the published list as well: with ESPN down or the ordinary
+      // build broken, nothing else would carry the score to a phone.
+      await writeFile("fixtures.json", JSON.stringify(out.doc, null, 1) + "\n");
+    }
+    execSync(`git add ${SECOND_STORE} ${SIDES_STORE} fixtures.json && git ${BOT_IDENTITY} commit -qm "data: live score put right by the live Test check"`);
+    return pushWithRetries() ? "put the settled score on phones" : "could not publish the settled score yet";
   },
 };
+
+// Pure. The stored scores and the published list with these entries in them, or
+// null when that changes nothing. An entry: { game: "IRE-ENG", state, over, row };
+// `row` is a game that has dropped out of the list and goes back in.
+export function settleScores(entries, { store, doc, games, now, log = console.log }) {
+  const found = (entries ?? []).map((e) => ({ ...e, game: games.find((g) => `${g.home.code}-${g.away.code}` === e.game) })).filter((e) => e.game);
+  const next = keepSecond(store, found.filter((e) => e.state), now);
+  const bare = ({ homeScore, awayScore, status, ...rest }) => rest;
+  const is = (f, { game }) => game.home.code === f.home?.code && game.away.code === f.away?.code && gameKey(f) === gameKey(game);
+  const back = found.filter((e) => e.row && !doc.fixtures.some((f) => is(f, e))).map((e) => bare(e.row));
+  const rows = [...doc.fixtures, ...back].map((f) => {
+    const e = f.homeScore != null && found.find((x) => x.state && is(f, x));
+    // The score is settled, so it replaces whatever running score is there, and a
+    // full time only when the entry was made to replace that one.
+    return e && (f.homeScore !== e.state.h || f.awayScore !== e.state.a || !!f.status?.live !== !!e.state.live) && (f.status?.live || e.over) ? bare(f) : f;
+  }).sort((x, y) => Date.parse(x.date) - Date.parse(y.date));
+  const laid = laySecondScores(rows, next, { nowMs: now, log });
+  if (next === store && JSON.stringify(laid) === JSON.stringify(doc.fixtures)) return null;
+  return { store: next, doc: { ...doc, fixtures: laid, updatedAt: new Date(now).toISOString() } };
+}
 
 export async function act(actions, ctx) {
   const done = [];
@@ -213,8 +234,9 @@ export function statusBody({ now, look, faults, log, next = null, rehearsal = fa
   if (rehearsal) lines.push("**Rehearsal: a replayed game. Nothing here is live and no repair is run.**", "");
   lines.push(`Last look: **${sydney(now)}** (every 5 minutes while a Test is on).`, "");
   if (look.length) {
-    lines.push("| Game | Min | The app | ESPN | Second source |", "|---|---|---|---|---|");
-    for (const g of look) lines.push(`| ${cell(g.label)} | ${g.minute < 0 ? `in ${-g.minute}` : g.minute}${g.late ? " (late start)" : ""} | ${g.phone} | ${g.espn} | ${g.second} |`);
+    const third = look.some((g) => g.third);
+    lines.push(`| Game | Min | The app | ESPN | Second source |${third ? " Third source |" : ""}`, `|---|---|---|---|---|${third ? "---|" : ""}`);
+    for (const g of look) lines.push(`| ${cell(g.label)} | ${g.minute < 0 ? `in ${-g.minute}` : g.minute}${g.late ? " (late start)" : ""} | ${g.phone} | ${g.espn} | ${g.second} |${third ? ` ${g.third ?? "not asked"} |` : ""}`);
   } else lines.push(`No Test is on.${next ? ` Next: ${next.games.join(", ")}, from ${sydney(next.from + 20 * 60000)}.` : ""}`);
   lines.push("", faults.length ? "**Open faults**" : look.length ? "**No faults.**" : "", "");
   for (const f of faults) lines.push(`- ${f.detail}. Fans: ${f.impact}. Since ${clock(f.since)}.${f.needs === "eyes" ? " **Needs a person or Claude to settle.**" : ""} \`${f.id}\``);
@@ -269,12 +291,21 @@ export function makeReport({ gh, title = STATUS_TITLE, page = true, log = consol
 // ---- the loop ---------------------------------------------------------------------
 
 // One look: see, judge, repair, write down. Returns what the next look needs.
-export async function pass({ now, look, act: doIt, report, state, rehearsal = false, log = console.log }) {
+export async function pass({ now, look, act: doIt, report, state, referee = null, rehearsal = false, log = console.log }) {
   const world = await look(now, state.mem);
-  const { games, faults, mem } = evaluate(world, state.mem, {
+  const judge = () => evaluate(world, state.mem, {
     codeById: API_SPORTS_CODE_BY_ID, schedule: world.schedule ?? null,
     swapped: (g) => isSwapped(g.home.code, g.away.code, g.date),
   });
+  let seen = judge();
+  // A fault two sources can't settle: ask the third, and judge the same look again.
+  const open = seen.faults.filter((f) => f.ask && f.game);
+  if (open.length && referee) {
+    const byKey = (g) => open.some((f) => f.game === `${g.home.code}-${g.away.code}`);
+    world.third = await referee(now, gamesOn(seen.mem.known, now).filter(byKey));
+    if (world.third) seen = judge();
+  }
+  const { games, faults, mem } = seen;
   const before = new Set(state.open ?? []);
   const note = (text) => { if (state.log.at(-1)?.text === text) return; state.log.push({ t: now, text }); log(`${sydney(now)}  ${text}`); };
   for (const g of games) log(`${sydney(now)}  ${g.label} ${g.minute}': app ${g.phone} | ESPN ${g.espn} | second ${g.second}`);
@@ -333,16 +364,21 @@ async function live({ once }) {
     .filter((r) => r.head_branch === "main" && r.id !== me && r.id < me && Date.now() - Date.parse(r.created_at) < RUN_MAX_MS - 2 * PASS_MS);
   if (others.length && !once) return console.log(`Run ${others[0].id} is already on watch.`);
   const started = Date.now();
-  const look = makeLook({ gh }), report = makeReport({ gh });
+  const look = makeLook({ gh }), report = makeReport({ gh }), referee = makeReferee();
   let state = { mem: {}, open: [], log: [], force: once, run: process.env.GITHUB_RUN_ID }, failed = 0, saved = "";
   while (true) {
     const t = Date.now();
     // Main moves under a long run: read the newest files, and publish on top.
     try { execSync("git fetch -q origin main && git reset -q --hard origin/main", { stdio: "pipe" }); } catch (err) { console.log(`git: ${err.message.split("\n")[0]}`); }
     try {
-      state = await pass({ now: t, look, report, state, act: (a, ctx) => act(a, { gh, ...ctx }) });
+      state = await pass({ now: t, look, report, state, referee, act: (a, ctx) => act(a, { gh, ...ctx }) });
       failed = 0;
-    } catch (err) { console.log(`::warning::look failed: ${err.stack}`); failed++; }
+    } catch (err) {
+      console.log(`::warning::look failed: ${err.stack}`);
+      // What earlier looks remembered may be what trips it: start clean, and keep
+      // only which games are on.
+      if (++failed >= 2) state = { ...state, mem: { known: state.mem.known } };
+    }
     if (!failed) saved = await keep(gh, state, saved);
     if (once || failed > 5 || (!failed && !state.on)) break;
     if (Date.now() - started > RUN_MAX_MS) { await gh.dispatch("live-check.yml").catch((e) => console.log(e.message)); break; }
@@ -365,7 +401,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const now = Date.parse(arg("--at"));
     let body = "";
     const state = await pass({
-      now, look: makeLook({ gh: github() }), report: async (b) => { body = b; }, state: { mem: {}, open: [], log: [] },
+      now, look: makeLook({ gh: github() }), referee: makeReferee(), report: async (b) => { body = b; }, state: { mem: {}, open: [], log: [] },
       act: async (actions) => actions.map((a) => `(not run) ${a.kind}`),
     });
     console.log(body);

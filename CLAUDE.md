@@ -339,14 +339,24 @@ are `evaluate()` in `scripts/live-check.mjs`:
 
 | Rule | Raised when | It repairs by |
 |---|---|---|
-| `behind` | the app has shown an old score or phase for 5 minutes or more | starting a score refresh; if one has been running and the score still stands after 10 minutes, stopping it first; or publishing Pages again when main has the score and the app's address doesn't |
-| `no-source` | 12 minutes in and ESPN has no score | publishing api-sports' score (`second-scores.json`) |
-| `mirrored` | the app has the sides swapped, by ESPN's list of tries and kicks | a score refresh, which turns it; a person or Claude when the list can't say |
-| `vendors-mirrored` | ESPN and api-sports still disagree after each was turned by the list | nothing: a person or Claude settles it |
-| `source-frozen` | ESPN's own match clock has stood still for 12 minutes, half time aside | nothing: check a live report; the second source's score is in the text |
-| `vendors-differ`, `no-final` | full times disagree; no full time 150 minutes in | nothing, or a refresh |
-| `not-listed`, `table`, `refresh-idle` | the game has left the list; the table is a game short after 10 minutes; no refresh is running | starting a refresh |
+| `behind` | the app has shown an old score or phase for 5 minutes or more | starting a score refresh; stopping a hung one first; publishing Pages again when main has the score and the app's address doesn't; after 15 minutes, putting the score on phones itself, and at once from then on |
+| `no-source` | 12 minutes in and ESPN has no score | publishing the second source's score, else the third's |
+| `mirrored`, `vendors-mirrored` | the app, ESPN or api-sports has the sides swapped | ESPN's list of tries and kicks settles it, else the third source's casting vote; the right way round is published on the same look and kept in `score-sides.json` |
+| `source-frozen` | ESPN answers but has stopped, and another source is ahead | publishing that source's score, until ESPN moves again |
+| `vendors-differ`, `no-final` | full times disagree; no full time 150 minutes in | two of the three sources, else the scoring list, decide; their full time replaces the wrong one |
+| `not-listed`, `table`, `refresh-idle` | the game has left the list; the table is a game short after 10 minutes; no refresh is running | starting a refresh; putting the game back in the list itself while a source still has it |
 | `feed-unreadable`, `fans-down` | the app's files or the fans counter don't answer twice running | publishing Pages again; deploying the fans Worker again |
+
+**Nobody has to be awake** (Nico, Mon 28 Dec 2026: "you would need to fix it while
+the live games are on and i am sleeping. that is the whole point"). Most Six
+Nations games are between 1 and 7 AM in Sydney, and a Claude session that a routine
+wakes may not merge. So a new kind of fault gets a repair here, never a line that
+says a person will settle it. The third source is SportsAPI Pro (`referee.mjs`): the
+Team pages' key and free calls, asked only while a fault needs it, 40 calls a run
+at most. A settled score goes in `second-scores.json` with `over`, the score it
+replaces, so a source that corrects itself wins at once. Still open to a person: all
+three sources silent or split, GitHub itself down, and a table that a refresh
+doesn't mend. The Nations Championship (next 2028) has its own repairs, not these.
 
 It writes every look into one issue, **"Live Test check"** (edited, never
 commented, so it notifies nobody; the weekly review leaves it open). A fault
@@ -361,7 +371,9 @@ kickoff and every hour until the last whistle. Every five minutes it:
 1. Reads the "Live Test check" issue. If its time is more than 12 minutes old
    the check has died: change the "Start requested" line in `live-check.yml`
    and merge.
-2. Settles anything marked "Needs a person or Claude".
+2. Settles anything marked "Needs a person or Claude": since 28 Dec 2026 only what
+   the check could not. A session woken by a routine can't merge: it prepares the
+   fix and says so in its thread.
 3. Reads new fan mail (Gmail label "App support" and mail to the support
    address). A report of a wrong live score is a lead, not a fact.
 4. At half time and full time, compares the app's score with a live match
@@ -388,7 +400,8 @@ during a game only when a fault needs his hands or fans can still see it after
 
 **Try it without a match:** `node scripts/live-check-run.mjs --replay
 <scenario>` (`live-check-replay.mjs`: the real grand final, a hung refresh,
-ESPN silent, both vendors mirrored and six more). A push to a `claude/live-*`
+ESPN silent, frozen or swapped with nobody else to ask, and more; a scenario with
+`right` must end with the right score on the phone). A push to a `claude/live-*`
 branch plays one through the real loop and a real issue on Actions (lines
 `Rehearse:` and `Every:` in the commit message). `--at <time>` is one look with
 the real feeds and vendors as if it were that minute; it repairs nothing. A

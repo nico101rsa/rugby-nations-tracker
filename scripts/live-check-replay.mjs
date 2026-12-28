@@ -6,6 +6,8 @@
 //   phone / espn / second   [[minute, state], ...], a state being "7-3" (in
 //                           play), "FT 40-34", "-" (nothing), "pre" (listed,
 //                           not started) or "gone" (not in the feed at all)
+//   third                   the third source, asked only when a fault needs it
+//   clock                   the minute at which ESPN's match clock stops
 //   heal                    what the world does when a repair is run, so a
 //                           scenario can show the repair working
 //   expect                  the rules that must fire, and no others
@@ -71,7 +73,59 @@ export const SCENARIOS = {
   "espn-mirrored": {
     title: "ESPN's score and the app's have the sides swapped and nobody else is there to ask: ESPN's own scoring list gives it away",
     espn: flip(GOOD), phone: later(flip(GOOD), 4), scoring: GOOD, refreshSince: -15,
-    heal: { refresh: "truth" }, expect: ["mirrored"], firstBy: { mirrored: 20 }, clearedBy: 40,
+    heal: { refresh: "truth", "second-score": "truth" }, expect: ["mirrored"], firstBy: { mirrored: 20 }, clearedBy: 40,
+  },
+  // The rest of these are Nico's of 28 Dec 2026: "you would need to fix it while the
+  // live games are on and i am sleeping". Each must end with the right score on the
+  // phone (`right`), and nobody called.
+  "both-mirrored-settled": {
+    title: "ESPN has the sides swapped, with no list of tries and kicks, and the app follows it: the third source settles it on the same look",
+    espn: flip(GOOD), second: later(GOOD, 5), third: later(GOOD, 2), phone: later(flip(GOOD), 4), heal: { "second-score": "laid" },
+    expect: ["mirrored"], firstBy: { mirrored: 20 }, clearedBy: 25, right: GOOD,
+  },
+  "second-mirrored-no-list": {
+    title: "The second source has the sides swapped and there is no list: the third source clears ESPN and nothing is touched",
+    espn: GOOD, second: later(flip(GOOD), 9), third: later(GOOD, 2), phone: later(GOOD, 4), expect: [], right: GOOD,
+  },
+  "espn-frozen": {
+    title: "ESPN answers all night but stopped at the 30th minute: the second source carries the score to full time",
+    espn: until(GOOD, 30), clock: 30, second: later(GOOD, 5), phone: until(later(GOOD, 4), 33), refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["source-frozen", "no-final"], firstBy: { "source-frozen": 45 }, right: later(GOOD, 5),
+  },
+  "espn-frozen-alone": {
+    title: "The same with the second source silent: the third one carries it",
+    espn: until(GOOD, 30), clock: 30, third: later(GOOD, 3), phone: until(later(GOOD, 4), 33), refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["source-frozen", "no-final"], firstBy: { "source-frozen": 45 }, right: later(GOOD, 3),
+  },
+  "espn-crawling": {
+    title: "ESPN's clock runs on but its score stopped at 10-0: the second source is ahead for ten minutes, the third agrees, and theirs is shown",
+    espn: until(GOOD, 30), clock: 200, second: later(GOOD, 5), third: later(GOOD, 3), phone: until(later(GOOD, 4), 33), refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["source-frozen", "no-final"], firstBy: { "source-frozen": 60 }, right: later(GOOD, 5),
+  },
+  "two-silent": {
+    title: "ESPN and the second source both stop answering at 30 minutes: the third source's score is published",
+    espn: [...until(GOOD, 30), [30, "-"]], second: [...until(later(GOOD, 5), 30), [30, "-"]], third: later(GOOD, 3), phone: until(later(GOOD, 4), 33), refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["no-source"], firstBy: { "no-source": 40 }, right: later(GOOD, 3),
+  },
+  "two-silent-third-mirrored": {
+    title: "The same, and the third source has the sides swapped: ESPN's own scores before it went quiet give that away",
+    espn: [...until(GOOD, 30), [30, "-"]], second: [...until(later(GOOD, 5), 30), [30, "-"]], third: later(flip(GOOD), 3), phone: until(later(GOOD, 4), 33), refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["no-source"], firstBy: { "no-source": 40 }, right: later(GOOD, 3),
+  },
+  "wrong-full-time": {
+    title: "ESPN ends the game a penalty short: the other two agree, and their full time replaces it",
+    espn: [...until(GOOD, 97), [103, "FT 17-14"]], second: later(GOOD, 5), third: later(GOOD, 5), phone: [...until(later(GOOD, 4), 101), [107, "FT 17-14"]], refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["vendors-differ"], firstBy: { "vendors-differ": 110 }, right: GOOD,
+  },
+  "refresh-dead": {
+    title: "The score job is broken and no restart helps: after a quarter of an hour the check puts ESPN's score on phones itself",
+    espn: GOOD, second: later(GOOD, 9), phone: until(later(GOOD, 4), 20), refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["behind"], firstBy: { behind: 35 }, right: GOOD, within: 20,
+  },
+  "game-dropped": {
+    title: "The game drops out of the list in the 40th minute and the refresh does not bring it back: the check puts it back",
+    espn: GOOD, second: later(GOOD, 9), phone: [...until(later(GOOD, 4), 40), [40, "gone"]], refreshSince: -15,
+    heal: { "second-score": "laid" }, expect: ["not-listed", "behind"], firstBy: { "not-listed": 40 }, right: GOOD, within: 25,
   },
   "late-kickoff": {
     title: "Kickoff is 25 minutes late: nothing is wrong",
@@ -139,7 +193,8 @@ export function simulate(name) {
     look: async (now) => {
       const minute = (now - ko) / 60000;
       const phoneSays = source ? source(minute) : at(sc.phone, minute);
-      const list = (tl) => { const v = at(tl, minute); const s = parse(v); return s ? [{ date, home, away, ...s }] : v === "pre" ? [{ date, home, away, pre: true }] : []; };
+      const clock = sc.clock ? { clock: `${Math.max(1, Math.round(Math.min(minute, sc.clock)))}'` } : {};
+      const list = (tl) => { const v = at(tl, minute); const s = parse(v); return s ? [{ date, home, away, ...s, ...(s.live && tl === sc.espn ? clock : {}) }] : v === "pre" ? [{ date, home, away, pre: true }] : []; };
       const down = sc.down && minute >= sc.down[0] && minute < sc.down[1];
       const done = !!parse(phoneSays)?.final && sc.table !== "stuck";
       const played = done ? 1 : 0;
@@ -163,9 +218,17 @@ export function simulate(name) {
       if (effect === "follow") source = (m) => (m < minute + 3 ? at(sc.phone, m) : at(sc.espn, m - 3));
       if (effect === "truth") source = (m) => (m < minute + 3 ? at(sc.phone, m) : at(sc.scoring, m - 3));
       if (effect === "turned") source = (m) => (m < minute + 2 ? at(sc.phone, m) : flip([[0, at(sc.second, m - 2)]])[0][1]);
+      // What the check itself wrote, minute by minute, on top of a phone that is stuck.
+      if (effect === "laid") {
+        const e = a.entries.find((x) => x.state), was = source ?? ((m) => at(sc.phone, m));
+        // With the side written down, the score refresh turns the source round from here on.
+        if (e?.side === "swapped") source = (m) => (m < minute + 2 ? was(m) : flip([[0, at(sc.espn, m - 2)]])[0][1]);
+        else if (e) source = (m) => (m < minute + 2 ? was(m) : `${e.state.final ? "FT " : ""}${e.state.h}-${e.state.a}`);
+      }
       if (effect === "second") source = (m) => (m < minute + 2 ? at(sc.phone, m) : at(sc.second, m - 2));
       return `(replay) ${a.kind}${a.cancel ? ", after stopping the running one" : ""}`;
     }),
+    referee: sc.third ? async (now) => { const s = parse(at(sc.third, (now - ko) / 60000)); return { at: now, states: s ? [{ date, home, away, ...s }] : [] }; } : null,
     truth: (now) => stateFor(game, [{ date, home, away, ...parse(at(sc.espn, (now - ko) / 60000)) }]),
   };
 }
@@ -176,16 +239,21 @@ export async function rehearse(name, { pass, report = async () => {}, everyMs = 
   const sim = simulate(name);
   log(`Replay: ${sim.sc.title}`);
   let state = { mem: {}, open: [], log: [] };
-  const seen = {}, repairs = [];
+  const seen = {}, repairs = [], wrong = [], needsEyes = new Set();
   let clearedAt = null;
   for (let now = sim.from; now <= sim.to; now += stepMin * 60000) {
-    state = await pass({ now, look: sim.look, act: sim.act, report, state, rehearsal: true, log });
+    state = await pass({ now, look: sim.look, act: sim.act, report, state, referee: sim.referee, rehearsal: true, log });
     const minute = (now - sim.ko) / 60000;
-    for (const f of state.faults) seen[f.rule] ??= minute;
+    for (const f of state.faults) { seen[f.rule] ??= minute; if (f.needs === "eyes") needsEyes.add(f.rule); }
+    // Is the phone, two minutes after this look, on a score the game had lately?
+    if (sim.sc.right && minute >= 5) {
+      const got = sim.phoneAt(minute + 2), ok = [...sim.sc.right.filter(([m]) => m <= minute + 2 && m > minute - 10).map(([, s]) => s), at(sim.sc.right, minute - 10)];
+      if (!ok.includes(got)) wrong.push(minute);
+    }
     repairs.push(...state.actions.map((a) => ({ minute, ...a })));
     clearedAt = state.open.length ? null : clearedAt ?? minute;
     if (everyMs) await new Promise((r) => setTimeout(r, everyMs));
   }
   log(`Raised: ${Object.entries(seen).map(([r, m]) => `${r} at ${m}'`).join(", ") || "nothing"}. Repairs: ${repairs.map((a) => `${a.kind} at ${a.minute}'`).join(", ") || "none"}.`);
-  return { seen, repairs, open: state.open, clearedAt, log: state.log, record: state.record, faultsSeen: state.seen };
+  return { seen, repairs, open: state.open, clearedAt, log: state.log, record: state.record, faultsSeen: state.seen, wrong, needsEyes: [...needsEyes], phone: sim.phoneAt((sim.to - sim.ko) / 60000) };
 }

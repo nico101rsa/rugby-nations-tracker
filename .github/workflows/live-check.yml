@@ -30,6 +30,7 @@ on:
       - scripts/live-check-run.mjs
       - scripts/live-check-replay.mjs
       - scripts/live-window.mjs
+      - scripts/referee.mjs
       - scripts/score-witness.mjs
 
 permissions:
@@ -45,6 +46,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RUGBY_API_KEY: ${{ secrets.RUGBY_API_KEY }}
+      SPORTSAPIPRO_KEY: ${{ secrets.SPORTSAPIPRO_KEY }}   # the third source, asked only to settle a fault (scripts/referee.mjs)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,7 +69,7 @@ jobs:
       # between looks; match speed is 300).
       - name: Tests
         if: github.ref != 'refs/heads/main'
-        run: node --test scripts/live-check.test.mjs scripts/fixtures-burst.test.mjs scripts/score-overrides.test.mjs scripts/score-witness.test.mjs scripts/espn-live-overlay.test.mjs
+        run: node --test scripts/live-check.test.mjs scripts/fixtures-burst.test.mjs scripts/score-overrides.test.mjs scripts/score-witness.test.mjs scripts/espn-live-overlay.test.mjs scripts/referee.test.mjs
       - name: May the job run its repairs?
         if: github.ref != 'refs/heads/main'
         run: node scripts/live-check-run.mjs --try-repairs
@@ -77,6 +79,12 @@ jobs:
         run: |
           node scripts/live-check-run.mjs --at 2027-02-05T20:40:00Z
           node scripts/live-check-run.mjs --at 2027-10-01T11:10:00Z
+      # Does the third source answer, and with a score per side? A day with games.
+      - name: The third source on two past match days
+        if: github.ref != 'refs/heads/main'
+        run: |
+          node scripts/referee.mjs 2026-11-29
+          node scripts/referee.mjs 2026-11-21
       # Whole seasons held against their own scoring lists (score-witness.mjs):
       # every final should read "right", and almost none "no list".
       - name: Scoring lists of past seasons
