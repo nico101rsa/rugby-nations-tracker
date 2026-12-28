@@ -1,37 +1,27 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-28._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-29._
 
 ## Ready — carried stories about the team they were proposed for
 
-- **The Independent (Ireland)** (independent.ie) — proposed 2026-12-16 for Ireland: Bolsters Irish domestic news retrieval to avoid recurring starvation.
-  - feed: https://www.independent.ie/rss; probes: 13; stories about tracked teams: Ireland 76, France 4, England 3, Australia 2, Wales 2, Scotland 1, Argentina 1, Japan 1
-- **Rugby.com.ar** (rugby.com.ar) — proposed 2026-12-18 for Argentina: Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.
-  - feed: https://rugby.com.ar/feed/; probes: 11 (1 failed); stories about tracked teams: Argentina 20, Australia 10
-- **UAR (Unión Argentina de Rugby)** (uar.com.ar) — proposed 2026-12-20 for Argentina: Official union news provides necessary context and local updates missing from the general international press.
-  - feed: https://uar.com.ar/feed/; probes: 9 (1 failed); stories about tracked teams: Argentina 52, France 24, Fiji 8, Ireland 8, Italy 8
 - **La Nación (Rugby)** (lanacion.com.ar) — proposed 2026-12-20 for Argentina: Provides dedicated coverage of Los Pumas and domestic Argentine rugby which is currently missing from international feeds.
-  - feed: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml; probes: 9 (3 failed); stories about tracked teams: Argentina 43, Australia 4, Ireland 1
+  - feed: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml; probes: 10 (3 failed); stories about tracked teams: Argentina 52, Australia 5, England 2, Ireland 1, France 1
 - **RugbyMeet** (rugbymeet.com) — proposed 2026-12-25 for Italy: Offers more frequent Italian rugby coverage to supplement the current focus on FIR official announcements.
-  - feed: https://www.rugbymeet.com/feed?gn; probes: 4; stories about tracked teams: Italy 44, France 4, New Zealand 4, South Africa 3
+  - feed: https://www.rugbymeet.com/feed?gn; probes: 5; stories about tracked teams: Italy 55, France 5, New Zealand 5, South Africa 4
 - **The Scotsman** (scotsman.com) — proposed 2026-12-26 for Scotland: Provides more consistent depth on national squad movements compared to current feeds which are cycling old match reports.
-  - feed: https://www.scotsman.com/rss; probes: 3; stories about tracked teams: Scotland 28, England 2, South Africa 1
+  - feed: https://www.scotsman.com/rss; probes: 4; stories about tracked teams: Scotland 46, England 2, South Africa 1, Australia 1
 
 ## Being probed
 
 - **El Litoral** (ellitoral.com) — proposed 2026-12-26 for Argentina: Offers better regional coverage of Pumas player developments and domestic transitions which are currently missing from the Argentina feed.
-  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
+  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **Rugby Australia** (australia.rugby) — proposed 2026-12-26 for Australia: Provides direct, authoritative coverage of national team developments to supplement thin third-party retrieval.
-  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
+  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **The Fiji Times** (fijitimes.com.fj) — proposed 2026-12-28 for Fiji: It is a primary daily newspaper in Fiji and would provide more immediate coverage of the national team than the stale background items currently appearing.
-  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
-- **The Sydney Morning Herald** (smh.com.au) — proposed 2026-12-01 for Australia: Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.
-  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
-- **Kyodo News** (english.kyodonews.net) — proposed 2026-12-01 for Japan: Provides dedicated coverage of Japanese sport including the national rugby team to supplement limited international feeds.
-  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **The Offside Line** (theoffsideline.com) — proposed 2026-12-02 for Scotland: Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **La Gazzetta dello Sport (Rugby)** (gazzetta.it) — proposed 2026-12-05 for Italy: It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.
@@ -63,4 +53,9 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
 
 ## Adopted
 
-- Nothing adopted yet.
+- **The Independent (Ireland)** (independent.ie) — proposed 2026-12-16 for Ireland: Bolsters Irish domestic news retrieval to avoid recurring starvation.
+  - feed: https://www.independent.ie/rss; probes: 14; stories about tracked teams: Ireland 81, France 4, England 3, Australia 2, Wales 2, Scotland 1, Argentina 1, Japan 1, South Africa 1
+- **Rugby.com.ar** (rugby.com.ar) — proposed 2026-12-18 for Argentina: Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.
+  - feed: https://rugby.com.ar/feed/; probes: 12 (1 failed); stories about tracked teams: Argentina 22, Australia 11, New Zealand 1, South Africa 1
+- **UAR (Unión Argentina de Rugby)** (uar.com.ar) — proposed 2026-12-20 for Argentina: Official union news provides necessary context and local updates missing from the general international press.
+  - feed: https://uar.com.ar/feed/; probes: 10 (1 failed); stories about tracked teams: Argentina 59, France 26, Fiji 9, Ireland 9, Italy 9, South Africa 3, Scotland 1

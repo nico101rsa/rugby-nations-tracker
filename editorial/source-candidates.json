@@ -2,92 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "The Sydney Morning Herald",
-      "host": "smh.com.au",
-      "homepage": "https://www.smh.com.au/sport/rugby-union",
-      "teams": [
-        "Australia"
-      ],
-      "why": "Provides consistent, high-quality professional rugby journalism to supplement current reports on the Wallabies' Nations Championship performance.",
-      "proposed": "2026-12-01",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-12-01",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-02",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-03",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-04",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-05",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-06",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-07",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-12-07"
-    },
-    {
-      "outlet": "Kyodo News",
-      "host": "english.kyodonews.net",
-      "homepage": "https://english.kyodonews.net/",
-      "teams": [
-        "Japan"
-      ],
-      "why": "Provides dedicated coverage of Japanese sport including the national rugby team to supplement limited international feeds.",
-      "proposed": "2026-12-01",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-12-01",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-02",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-03",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-04",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-05",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-06",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-07",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-12-07"
-    },
-    {
       "outlet": "The Offside Line",
       "host": "theoffsideline.com",
       "homepage": "https://www.theoffsideline.com/",
@@ -613,7 +527,7 @@
       ],
       "why": "Bolsters Irish domestic news retrieval to avoid recurring starvation.",
       "proposed": "2026-12-16",
-      "status": "ready",
+      "status": "adopted",
       "feedUrl": "https://www.independent.ie/rss",
       "probes": [
         {
@@ -731,6 +645,15 @@
             "Wales": 2,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-29",
+          "feedUrl": "https://www.independent.ie/rss",
+          "items": 50,
+          "hits": {
+            "Ireland": 5,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-16"
@@ -744,7 +667,7 @@
       ],
       "why": "Provides dedicated domestic coverage of the Jaguares and Argentina's RWC bid developments.",
       "proposed": "2026-12-18",
-      "status": "ready",
+      "status": "adopted",
       "feedUrl": "https://rugby.com.ar/feed/",
       "probes": [
         {
@@ -840,6 +763,17 @@
             "Argentina": 2,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-29",
+          "feedUrl": "https://rugby.com.ar/feed/",
+          "items": 10,
+          "hits": {
+            "Argentina": 2,
+            "Australia": 1,
+            "New Zealand": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-19"
@@ -896,7 +830,7 @@
       ],
       "why": "Official union news provides necessary context and local updates missing from the general international press.",
       "proposed": "2026-12-20",
-      "status": "ready",
+      "status": "adopted",
       "feedUrl": "https://uar.com.ar/feed/",
       "probes": [
         {
@@ -998,6 +932,20 @@
             "Italy": 1,
             "Argentina": 6
           }
+        },
+        {
+          "date": "2026-12-29",
+          "feedUrl": "https://uar.com.ar/feed/",
+          "items": 12,
+          "hits": {
+            "Fiji": 1,
+            "France": 2,
+            "Ireland": 1,
+            "Italy": 1,
+            "Scotland": 1,
+            "Argentina": 7,
+            "South Africa": 3
+          }
         }
       ],
       "decided": "2026-12-20"
@@ -1076,6 +1024,17 @@
           "items": 95,
           "hits": {
             "Argentina": 13,
+            "Australia": 1
+          }
+        },
+        {
+          "date": "2026-12-29",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 88,
+          "hits": {
+            "England": 2,
+            "France": 1,
+            "Argentina": 9,
             "Australia": 1
           }
         }
@@ -1179,6 +1138,17 @@
             "New Zealand": 1,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2026-12-29",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 11,
+            "New Zealand": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-25"
@@ -1221,6 +1191,15 @@
             "England": 1,
             "Scotland": 14
           }
+        },
+        {
+          "date": "2026-12-29",
+          "feedUrl": "https://www.scotsman.com/rss",
+          "items": 46,
+          "hits": {
+            "Scotland": 18,
+            "Australia": 1
+          }
         }
       ],
       "decided": "2026-12-26"
@@ -1248,6 +1227,10 @@
         {
           "date": "2026-12-28",
           "error": "no feed found (9 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-29",
+          "error": "no feed found (9 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -1274,6 +1257,10 @@
         {
           "date": "2026-12-28",
           "error": "no feed found (9 tried; homepage HTTP 429)"
+        },
+        {
+          "date": "2026-12-29",
+          "error": "no feed found (9 tried; homepage HTTP 429)"
         }
       ]
     },
@@ -1291,6 +1278,10 @@
       "probes": [
         {
           "date": "2026-12-28",
+          "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2026-12-29",
           "error": "no feed found (9 tried)"
         }
       ]
