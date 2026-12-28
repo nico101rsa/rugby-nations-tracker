@@ -84,8 +84,14 @@ export function prunePool(pool, now, retentionHours = RETENTION_HOURS) {
 // A feed with a `topic` (news-sources.mjs FEEDS) is a general news site whose
 // rugby is a category: keep only the items that are about rugby at all, so
 // the positions below are rugby-only ranks and a court report that names
-// "Fiji" never reaches a shortlist. Feeds without a topic keep everything.
-export function keepItem(feed, item) {
+// "Fiji" never reaches a shortlist. A feed with a `section` keeps only the items
+// whose address is in that section: surer than words, where the outlet files by
+// sport. A feed with `maxAgeDays` drops what the outlet itself dated earlier, so
+// a feed that has gone quiet can't offer old stories as finds. An item with no
+// readable date stays. Feeds with none of these keep everything.
+export function keepItem(feed, item, now = new Date()) {
+  if (feed?.section && !feed.section.test(item?.link ?? "")) return false;
+  if (feed?.maxAgeDays && now.getTime() - Date.parse(item?.date || "") > feed.maxAgeDays * 86_400_000) return false;
   if (!feed?.topic) return true;
   return feed.topic.test(`${item?.title ?? ""} ${item?.desc ?? ""}`);
 }

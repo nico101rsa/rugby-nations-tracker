@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   houseTeams,
   mentionsTeam,
+  isWomens,
   TEAM_ALIASES,
   significantTokens,
   titleSimilarity,
@@ -634,4 +635,25 @@ test("FEEDS: the 3 Nov adoptions keep union news and drop the rest", () => {
   assert.equal(f("batimes").topic.test("Argentina's inflation slows again"), false);
   assert.equal(f("stuff").topic.test("All Blacks name squad for northern tour"), true);
   assert.equal(f("stuff").topic.test("Warriors re-sign halfback for 2027 NRL season"), false);
+});
+
+test("FEEDS: the three outlets adopted on 28 Dec 2026", () => {
+  const f = (id) => FEEDS.find((x) => x.id === id);
+  assert.equal(new URL(f("independentie").url).pathname, "/sport/rugby/rss/", "the rugby feed, not the whole paper's");
+  assert.ok(f("independentie").section);
+  assert.equal(f("uar").team, 460, "Argentina's union: a house feed");
+  assert.ok(f("uar").maxAgeDays && f("rugbycomar").maxAgeDays, "both reach back weeks or more");
+});
+
+test("Spanish headlines: each team is found, and owns the right story", () => {
+  assert.equal(mentionsTeam("Los Pumas cerrarán el año ante Escocia en Twickenham", TEAM_ALIASES[390]), true);
+  assert.equal(mentionsTeam("Los Pumitas cayeron ante Sudáfrica", TEAM_ALIASES[467]), true);
+  assert.equal(mentionsTeam("Las cuatro franquicias argentinas confirmaron sus planteles", TEAM_ALIASES[460]), true);
+  assert.equal(mentionsTeam("Gales anunció su plantel", TEAM_ALIASES[391]), true);
+  assert.equal(mentionsTeam("Edinburgh game off as gales hit Scotland", TEAM_ALIASES[391]), false, "English weather");
+  const title = "Los Pumas cerrarán el año ante Escocia en Twickenham";
+  assert.equal(ownership(title, 390, { house: [460] }).otherTeam, "Argentina");
+  assert.equal(ownership(title, 460, { house: [460] }).otherTeam, null);
+  assert.equal(isWomens("Las Yaguaretés siguen con chances en Los Ángeles"), true);
+  assert.equal(isWomens("Seleccionado femenino: las convocadas"), true);
 });

@@ -709,6 +709,11 @@ is adopted without asking again: add it to `FEEDS` with a topic filter if it is
 a whole-site feed, as the 3 Nov four were. The French and Spanish ones match
 through the aliases already there ("France" in "XV de France", "Pumas").
 
+**Read a "ready" feed's dates and addresses before adopting it** (28 Dec 2026).
+The probe counts items, not their age or subject: Rugby.com.ar came out "ready"
+on ten stories from May 2025, and The Independent (Ireland) on politics and
+court news that said "Ireland", while its rugby feed sat at another address.
+
 **Whose story is it** (`ownership()` in `scripts/news-sources.mjs`, 3 Nov
 2026). A headline that names two tracked teams belongs to the one it is about:
 the team with the clearly higher subject weight. A team's shortlist still
