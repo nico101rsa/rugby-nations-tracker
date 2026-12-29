@@ -1241,32 +1241,61 @@ export function geminiUsage() {
 
 export function resetGeminiUsage() {
   geminiTally.clear();
+  geminiStickyIdx = 0;
 }
 
-export async function geminiCall(apiKey, prompt) {
+// A request the model takes and never answers. Node waits five minutes for the
+// first byte and then throws a bare "fetch failed", which nothing retried: from
+// 18 to 29 Dec 2026 that cost fifteen editions, each 5 minutes after its last
+// log line, and a team without a later run that day kept yesterday's news. So
+// a request gets its own limit (a whole edition's two calls usually take 35
+// seconds), and no answer, or a dropped connection, is tried again like a 503:
+// twice on a model, then on the next one, four times in all, so a service that
+// is really down costs a team about nine minutes and not the whole ladder.
+export const GEMINI_ANSWER_MS = 120_000;
+const NO_ANSWER_PER_MODEL = 2;
+const NO_ANSWER_IN_ALL = 4;
+
+export async function geminiCall(apiKey, prompt, { fetchFn = fetch, wait = sleep, answerMs = GEMINI_ANSWER_MS } = {}) {
   const waits = [15000, 45000];
   let lastErr;
+  let silent = 0;
   for (let mi = geminiStickyIdx; mi < GEMINI_FALLBACKS.length; mi++) {
     const model = GEMINI_FALLBACKS[mi];
+    let silentHere = 0;
     for (let attempt = 0; attempt <= waits.length; attempt++) {
-      await sleep(GEMINI_PAUSE_MS);
-      const res = await fetch(GEMINI_URL(model), {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }] }),
-      });
+      await wait(GEMINI_PAUSE_MS);
+      let res, body;
+      try {
+        res = await fetchFn(GEMINI_URL(model), {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }] }),
+          signal: AbortSignal.timeout(answerMs), // covers reading the body too
+        });
+        body = res.ok ? await res.json() : await res.text();
+      } catch (e) {
+        bump(model, "other");
+        lastErr = new Error(`gemini(${model}) no answer: ${String(e?.cause?.code ?? e?.message ?? e).slice(0, 120)}`);
+        silent++;
+        silentHere++;
+        if (silent >= NO_ANSWER_IN_ALL) throw lastErr;
+        if (silentHere >= NO_ANSWER_PER_MODEL || attempt === waits.length) break;
+        console.warn(`  ${lastErr.message}, retrying in ${waits[attempt] / 1000}s`);
+        await wait(waits[attempt]);
+        continue;
+      }
       if (res.ok) {
         geminiStickyIdx = mi;
         bump(model, "ok");
-        const body = await res.json();
         return (body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("\n");
       }
       bump(model, res.status === 429 || res.status === 503 ? String(res.status) : "other");
-      lastErr = new Error(`gemini(${model}) ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      lastErr = new Error(`gemini(${model}) ${res.status}: ${body.slice(0, 200)}`);
       if (res.status !== 429 && res.status !== 503) throw lastErr;
       if (attempt < waits.length) {
         console.warn(`  gemini(${model}) ${res.status}, retrying in ${waits[attempt] / 1000}s`);
-        await sleep(waits[attempt]);
+        await wait(waits[attempt]);
       }
     }
     console.warn(`  ${model} exhausted, trying next model`);
