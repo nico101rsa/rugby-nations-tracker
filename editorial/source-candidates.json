@@ -2,49 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "The Offside Line",
-      "host": "theoffsideline.com",
-      "homepage": "https://www.theoffsideline.com/",
-      "teams": [
-        "Scotland"
-      ],
-      "why": "Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.",
-      "proposed": "2026-12-02",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-12-02",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-03",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-04",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-05",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-06",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-07",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        },
-        {
-          "date": "2026-12-08",
-          "error": "no feed found (8 tried; homepage HTTP 403)"
-        }
-      ],
-      "decided": "2026-12-08"
-    },
-    {
       "outlet": "La Gazzetta dello Sport (Rugby)",
       "host": "gazzetta.it",
       "homepage": "https://www.gazzetta.it/rugby/",
@@ -1037,6 +994,15 @@
             "Argentina": 9,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-30",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 96,
+          "hits": {
+            "Italy": 1,
+            "Argentina": 9
+          }
         }
       ],
       "decided": "2026-12-23"
@@ -1149,6 +1115,17 @@
             "New Zealand": 1,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2026-12-30",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 12,
+            "New Zealand": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-25"
@@ -1200,6 +1177,17 @@
             "Scotland": 18,
             "Australia": 1
           }
+        },
+        {
+          "date": "2026-12-30",
+          "feedUrl": "https://www.scotsman.com/rss",
+          "items": 53,
+          "hits": {
+            "England": 1,
+            "Italy": 1,
+            "Scotland": 17,
+            "Wales": 1
+          }
         }
       ],
       "decided": "2026-12-26"
@@ -1231,6 +1219,10 @@
         {
           "date": "2026-12-29",
           "error": "no feed found (9 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-30",
+          "error": "no feed found (9 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -1261,6 +1253,10 @@
         {
           "date": "2026-12-29",
           "error": "no feed found (9 tried; homepage HTTP 429)"
+        },
+        {
+          "date": "2026-12-30",
+          "error": "no feed found (9 tried; homepage HTTP 429)"
         }
       ]
     },
@@ -1283,6 +1279,10 @@
         {
           "date": "2026-12-29",
           "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2026-12-30",
+          "error": "no feed found (9 tried)"
         }
       ]
     },
@@ -1301,6 +1301,64 @@
         {
           "date": "2026-12-29",
           "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2026-12-30",
+          "error": "no feed found (9 tried)"
+        }
+      ]
+    },
+    {
+      "outlet": "RNZ Rugby",
+      "host": "rnz.co.nz",
+      "homepage": "https://www.rnz.co.nz/news/sport/rugby",
+      "teams": [
+        "New Zealand"
+      ],
+      "why": "It provides consistent, non-paywalled coverage of the All Blacks and domestic New Zealand rugby to supplement 'Stuff'.",
+      "proposed": "2026-12-30",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-30",
+          "error": "no feed found (9 tried)"
+        }
+      ]
+    },
+    {
+      "outlet": "ABC News Rugby Union",
+      "host": "abc.net.au",
+      "homepage": "https://www.abc.net.au/news/sport/rugby-union",
+      "teams": [
+        "Australia"
+      ],
+      "why": "A reliable, free-to-access source for Wallabies and Super Rugby news to fill gaps when 'The Roar' is thin.",
+      "proposed": "2026-12-30",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-30",
+          "error": "no feed found (9 tried; homepage HTTP 404)"
+        }
+      ]
+    },
+    {
+      "outlet": "Kyodo News (Rugby)",
+      "host": "english.kyodonews.net",
+      "homepage": "https://english.kyodonews.net/news/sports/rugby.html",
+      "teams": [
+        "Japan"
+      ],
+      "why": "The primary English-language source for official Japan XV and League One developments.",
+      "proposed": "2026-12-30",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2026-12-30",
+          "error": "no feed found (9 tried; homepage HTTP 404)"
         }
       ]
     }

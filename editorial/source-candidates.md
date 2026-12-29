@@ -1,31 +1,35 @@
 # News-source candidates
 
-_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-29._
+_Proposed by the daily editorial review, probed daily by `scripts/probe-source-candidates.mjs`, decided after 7 probes. Nothing here feeds the app until it is added to `scripts/news-sources.mjs` by hand — the weekly review puts the ready ones to Nico. Updated 2026-12-30._
 
 ## Ready — carried stories about the team they were proposed for
 
 - **La Nación (Rugby)** (lanacion.com.ar) — proposed 2026-12-20 for Argentina: Provides dedicated coverage of Los Pumas and domestic Argentine rugby which is currently missing from international feeds.
-  - feed: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml; probes: 10 (3 failed); stories about tracked teams: Argentina 52, Australia 5, England 2, Ireland 1, France 1
+  - feed: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml; probes: 11 (3 failed); stories about tracked teams: Argentina 61, Australia 5, England 2, Ireland 1, France 1, Italy 1
 - **RugbyMeet** (rugbymeet.com) — proposed 2026-12-25 for Italy: Offers more frequent Italian rugby coverage to supplement the current focus on FIR official announcements.
-  - feed: https://www.rugbymeet.com/feed?gn; probes: 5; stories about tracked teams: Italy 55, France 5, New Zealand 5, South Africa 4
+  - feed: https://www.rugbymeet.com/feed?gn; probes: 6; stories about tracked teams: Italy 67, France 6, New Zealand 6, South Africa 5
 - **The Scotsman** (scotsman.com) — proposed 2026-12-26 for Scotland: Provides more consistent depth on national squad movements compared to current feeds which are cycling old match reports.
-  - feed: https://www.scotsman.com/rss; probes: 4; stories about tracked teams: Scotland 46, England 2, South Africa 1, Australia 1
+  - feed: https://www.scotsman.com/rss; probes: 5; stories about tracked teams: Scotland 63, England 3, South Africa 1, Australia 1, Italy 1, Wales 1
 
 ## Being probed
 
 - **El Litoral** (ellitoral.com) — proposed 2026-12-26 for Argentina: Offers better regional coverage of Pumas player developments and domestic transitions which are currently missing from the Argentina feed.
-  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
+  - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
 - **Rugby Australia** (australia.rugby) — proposed 2026-12-26 for Australia: Provides direct, authoritative coverage of national team developments to supplement thin third-party retrieval.
-  - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
+  - feed: not found; probes: 5 (5 failed); stories about tracked teams: none
 - **The Fiji Times** (fijitimes.com.fj) — proposed 2026-12-28 for Fiji: It is a primary daily newspaper in Fiji and would provide more immediate coverage of the national team than the stale background items currently appearing.
-  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+  - feed: not found; probes: 3 (3 failed); stories about tracked teams: none
 - **Rugby.com.au** (rugby.com.au) — proposed 2026-12-29 for Australia: Provides a primary, domestic source for Australian rugby news to reduce reliance on secondary Irish or French reporting.
+  - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+- **RNZ Rugby** (rnz.co.nz) — proposed 2026-12-30 for New Zealand: It provides consistent, non-paywalled coverage of the All Blacks and domestic New Zealand rugby to supplement 'Stuff'.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+- **ABC News Rugby Union** (abc.net.au) — proposed 2026-12-30 for Australia: A reliable, free-to-access source for Wallabies and Super Rugby news to fill gaps when 'The Roar' is thin.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+- **Kyodo News (Rugby)** (english.kyodonews.net) — proposed 2026-12-30 for Japan: The primary English-language source for official Japan XV and League One developments.
   - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
-- **The Offside Line** (theoffsideline.com) — proposed 2026-12-02 for Scotland: Provides dedicated coverage of Scottish rugby that can bridge the gap during periods where general news feeds are thin.
-  - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **La Gazzetta dello Sport (Rugby)** (gazzetta.it) — proposed 2026-12-05 for Italy: It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.
   - feed: not found; probes: 7 (7 failed); stories about tracked teams: none
 - **Japan Rugby League One (Official News)** (league-one.jp) — proposed 2026-12-05 for Japan: Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.
