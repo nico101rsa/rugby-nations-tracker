@@ -19,6 +19,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **The Fiji Times** (fijitimes.com.fj) — proposed 2026-12-28 for Fiji: It is a primary daily newspaper in Fiji and would provide more immediate coverage of the national team than the stale background items currently appearing.
   - feed: not found; probes: 2 (2 failed); stories about tracked teams: none
+- **Rugby.com.au** (rugby.com.au) — proposed 2026-12-29 for Australia: Provides a primary, domestic source for Australian rugby news to reduce reliance on secondary Irish or French reporting.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 

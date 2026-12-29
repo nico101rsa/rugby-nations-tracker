@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-29T00:16:26.139Z",
+  "updatedAt": "2026-12-29T02:41:57.009Z",
   "note": "Open editorial storylines — the quiet-day backlog. See docs/adr/0002 in the app repo. Relevance is re-checked by a live search at use time; the dates here are housekeeping only.",
-  "count": 242,
+  "count": 248,
   "storylines": [
     {
       "id": "rassie-erasmus-six-match-1cfevvt",
@@ -154,6 +154,11 @@
       "resolution": "until a long-term decision on the coaching staff is confirmed following the autumn campaign",
       "sources": [
         {
+          "title": "How captain Lake has led Wales through tough times",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/c5vg24y10mkro?at_medium=RSS&at_campaign=rss",
+          "feedName": "BBC Rugby Union"
+        },
+        {
           "title": "The Rassie Erasmus ultimatum that 'spooked' an Ireland star into making life-changing decision",
           "link": "https://www.planetrugby.com/news/the-rassie-erasmus-ultimatum-that-spooked-an-ireland-star-into-making-life-changing-decision",
           "feedName": "Planet Rugby"
@@ -162,15 +167,10 @@
           "title": "Welsh powerhouse knocking down door as Six Nations doubts create new opportunities",
           "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/welsh-powerhouse-knocking-down-door-35109373",
           "feedName": "WalesOnline"
-        },
-        {
-          "title": "Wales: Legend misses cut and half-back gamble taken in World Cup squad prediction",
-          "link": "https://www.planetrugby.com/news/wales-2027-rugby-world-cup-predicted-squad",
-          "feedName": "Planet Rugby"
         }
       ],
       "firstSeen": "2026-12-02",
-      "lastSeen": "2026-12-28",
+      "lastSeen": "2026-12-29",
       "uses": 0
     },
     {
@@ -1407,7 +1407,7 @@
         }
       ],
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-27",
+      "lastSeen": "2026-12-29",
       "uses": 0
     },
     {
@@ -5527,7 +5527,8 @@
       ],
       "firstSeen": "2026-12-28",
       "lastSeen": "2026-12-28",
-      "uses": 0
+      "uses": 1,
+      "lastUsed": "2026-12-29"
     },
     {
       "id": "billy-vunipola-s-knee-s64ytw",
@@ -5632,7 +5633,8 @@
       "id": "the-future-of-billy-cc00ky",
       "subject": "The future of Billy Vunipola at Montpellier",
       "teams": [
-        387
+        387,
+        461
       ],
       "resolution": "until Montpellier confirms if Billy Vunipola will extend his contract",
       "sources": [
@@ -5704,6 +5706,140 @@
           "title": "Serie A Elite: Valorugby, sirene di mercato per un giocatore verso lo URC",
           "link": "https://www.onrugby.it/2026/12/28/serie-a-elite-valorugby-sirene-di-mercato-per-un-giocatore-verso-lo-urc/",
           "feedName": "OnRugby"
+        }
+      ],
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "uses": 0
+    },
+    {
+      "id": "the-financial-and-points-u2hkfw",
+      "subject": "The financial and points-deduction appeals of Agen, Dax, and Grenoble",
+      "teams": [
+        460
+      ],
+      "resolution": "until the appeals process regarding their points deductions is resolved",
+      "sources": [
+        {
+          "title": "Pro D2 - Grenoble dégringole, le SUA gagne une place... Ce que les sanctions infligées au FCG, Dax et Agen changent au classement à la mi-saison",
+          "link": "https://www.rugbyrama.fr/2026/12/22/pro-d2-grenoble-degringole-le-sua-gagne-une-place-ce-que-les-sanctions-infligees-au-fcg-dax-et-agen-changent-au-classement-a-la-mi-saison-13716060.php",
+          "feedName": "Rugbyrama"
+        },
+        {
+          "title": "Pro D2. Discipline. Retraits de points et amendes à plusieurs milliers d&#039;euros : Grenoble et Dax sévèrement sanctionnés, Agen également puni",
+          "link": "https://www.rugbyrama.fr/2026/12/22/pro-d2-discipline-retraits-de-points-et-amendes-a-plusieurs-milliers-deuros-grenoble-et-dax-severement-sanctionnes-agen-egalement-puni-13716055.php",
+          "feedName": "Rugbyrama"
+        },
+        {
+          "title": "Pro D2 - Sanctionnés lourdement, Agen, Dax et Grenoble vont faire appel de leurs retraits de points et amendes",
+          "link": "https://www.rugbyrama.fr/2026/12/23/pro-d2-sanctionnes-lourdement-agen-dax-et-grenoble-vont-faire-appel-de-leurs-retraits-de-points-et-amendes-13717030.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "uses": 0
+    },
+    {
+      "id": "kyle-sinckler-s-move-mvjq9u",
+      "subject": "Kyle Sinckler's move from Toulon to Saracens",
+      "teams": [
+        386,
+        387
+      ],
+      "resolution": "until he formally joins Saracens for the 2027-28 season",
+      "sources": [
+        {
+          "title": "Prem Rugby: Kyle Sinckler lascerà Tolone per tornare in Inghilterra",
+          "link": "https://www.onrugby.it/2026/12/26/prem-rugby-kyle-sinckler-lascera-tolone-per-tornare-in-inghilterra/",
+          "feedName": "OnRugby"
+        },
+        {
+          "title": "Saracens sign England and Lions prop Sinckler",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cqvggxk33k30o?at_medium=RSS&at_campaign=rss",
+          "feedName": "BBC Rugby Union"
+        },
+        {
+          "title": "Transferts / Top 14 - Kyle Sinckler quittera Toulon pour retourner en Angleterre avec la Coupe du monde 2027 en ligne de mire",
+          "link": "https://www.rugbyrama.fr/2026/12/24/transferts-top-14-kyle-sinckler-quittera-toulon-pour-retourner-en-angleterre-avec-la-coupe-du-monde-2027-en-ligne-de-mire-13718945.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "uses": 0
+    },
+    {
+      "id": "connacht-s-interest-in-16nadt2",
+      "subject": "Connacht's interest in signing Tom Staniforth",
+      "teams": [
+        388
+      ],
+      "resolution": "until the deal is either confirmed or abandoned",
+      "sources": [
+        {
+          "title": "Transferts. Top 14 - Un deuxième ligne du XV de France a donné son accord au Connacht pour la saison prochaine",
+          "link": "https://www.rugbyrama.fr/2026/12/27/transferts-top-14-le-deuxieme-ligne-international-de-castres-tom-staniforth-a-donne-son-accord-a-une-province-irlandaise-13721474.php",
+          "feedName": "Rugbyrama"
+        },
+        {
+          "title": "Connacht set to sign Australian-born France lock Tom Staniforth as Leinster’s Alex Soroka  is linked with a loan move to Wales",
+          "link": "https://www.independent.ie/sport/rugby/connacht-rugby/connacht-set-to-sign-australian-born-france-lock-tom-staniforth-as-leinsters-alex-soroka-is-linked-with-a-loan-move-to-wales/a/166774123.html",
+          "feedName": "The Independent (Ireland)"
+        }
+      ],
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "uses": 0
+    },
+    {
+      "id": "the-recovery-and-return-12dt1f4",
+      "subject": "The recovery and return of Wales lock Teddy Williams",
+      "teams": [
+        391
+      ],
+      "resolution": "until he is fully recovered from his knee surgery",
+      "sources": [
+        {
+          "title": "Cardiff's Williams to miss start of Six Nations",
+          "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cm0ee1q4ezn1o?at_medium=RSS&at_campaign=rss",
+          "feedName": "BBC Rugby Union"
+        }
+      ],
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "uses": 0
+    },
+    {
+      "id": "potential-loan-signings-for-1wmafbv",
+      "subject": "Potential loan signings for the Scarlets",
+      "teams": [
+        391
+      ],
+      "resolution": "until the club secures a replacement for their pack",
+      "sources": [
+        {
+          "title": "Scarlets close in on powerful loan signing in bid to solve pressing problem",
+          "link": "https://www.walesonline.co.uk/sport/rugby/rugby-news/scarlets-close-powerful-loan-signing-35108943",
+          "feedName": "WalesOnline"
+        }
+      ],
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "uses": 0
+    },
+    {
+      "id": "the-fitness-of-kapeli-1niz3nh",
+      "subject": "The fitness of Kapeli Pifeleti for the 2027 World Cup",
+      "teams": [
+        461
+      ],
+      "resolution": "until his post-shoulder surgery rehabilitation is complete",
+      "sources": [
+        {
+          "title": "USA Sweat on Kapeli Pifeleti Availability for Rugby World Cup 2027",
+          "link": "https://www.americasrugbynews.com/2026/12/28/usa-sweat-on-kapeli-pifeleti-availability-for-rugby-world-cup-2027/",
+          "feedName": "Americas Rugby News"
         }
       ],
       "firstSeen": "2026-12-29",
