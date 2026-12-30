@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: OK — every watched job is current and no editorial signal is up.**
+**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
 
 ## Paging Nico
 
@@ -18,7 +18,8 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- None — every briefing moved on.
+- New Zealand — same lead story since Tue 29 Dec, first run as "Jordie Barrett celebrates viral beer-chugging tribute from New Zealand cricket fans" — the novelty gate flagged the latest edition and published anyway
+- Scotland — same lead story since Tue 29 Dec, first run as "Gregor Brown and Nathan McBeth set for summer exit from Glasgow" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
@@ -30,6 +31,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Wed 30 Dec 2026, 13:39 AEDT — repeat leads: New Zealand, Scotland
 - Mon 28 Dec 2026, 13:06 AEDT — all clear
 - Sun 27 Dec 2026, 12:28 AEDT — repeat leads: Italy, Scotland
 - Sat 26 Dec 2026, 13:18 AEDT — repeat leads: Australia

@@ -1,13 +1,26 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "ok",
+ "state": "attention",
  "paging": [],
  "page": null,
  "overdue": [],
  "unknown": [],
  "heals": {},
  "signals": {
-  "repeatLeads": [],
+  "repeatLeads": [
+   {
+    "team": "New Zealand",
+    "since": "2026-12-29",
+    "heading": "Jordie Barrett celebrates viral beer-chugging tribute from New Zealand cricket fans",
+    "flagged": true
+   },
+   {
+    "team": "Scotland",
+    "since": "2026-12-29",
+    "heading": "Gregor Brown and Nathan McBeth set for summer exit from Glasgow",
+    "flagged": true
+   }
+  ],
   "ladderLastRung": null,
   "squadGaps": []
  },
@@ -135,6 +148,10 @@
   {
    "at": "2026-12-28T02:06:24.015Z",
    "summary": "all clear"
+  },
+  {
+   "at": "2026-12-30T02:39:52.084Z",
+   "summary": "repeat leads: New Zealand, Scotland"
   }
  ]
 }
