@@ -1003,6 +1003,16 @@
             "Italy": 1,
             "Argentina": 9
           }
+        },
+        {
+          "date": "2026-12-31",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 89,
+          "hits": {
+            "England": 1,
+            "Argentina": 7,
+            "Japan": 1
+          }
         }
       ],
       "decided": "2026-12-23"
@@ -1126,6 +1136,17 @@
             "New Zealand": 1,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2026-12-31",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 11,
+            "New Zealand": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-25"
@@ -1188,6 +1209,16 @@
             "Scotland": 17,
             "Wales": 1
           }
+        },
+        {
+          "date": "2026-12-31",
+          "feedUrl": "https://www.scotsman.com/rss",
+          "items": 56,
+          "hits": {
+            "Italy": 1,
+            "Scotland": 18,
+            "Wales": 1
+          }
         }
       ],
       "decided": "2026-12-26"
@@ -1223,6 +1254,10 @@
         {
           "date": "2026-12-30",
           "error": "no feed found (9 tried; homepage HTTP 403)"
+        },
+        {
+          "date": "2026-12-31",
+          "error": "no feed found (9 tried; homepage HTTP 403)"
         }
       ]
     },
@@ -1257,6 +1292,10 @@
         {
           "date": "2026-12-30",
           "error": "no feed found (9 tried; homepage HTTP 429)"
+        },
+        {
+          "date": "2026-12-31",
+          "error": "no feed found (9 tried; homepage HTTP 429)"
         }
       ]
     },
@@ -1283,6 +1322,10 @@
         {
           "date": "2026-12-30",
           "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2026-12-31",
+          "error": "no feed found (9 tried)"
         }
       ]
     },
@@ -1305,6 +1348,10 @@
         {
           "date": "2026-12-30",
           "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2026-12-31",
+          "error": "no feed found (9 tried)"
         }
       ]
     },
@@ -1322,6 +1369,10 @@
       "probes": [
         {
           "date": "2026-12-30",
+          "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2026-12-31",
           "error": "no feed found (9 tried)"
         }
       ]
@@ -1341,6 +1392,10 @@
         {
           "date": "2026-12-30",
           "error": "no feed found (9 tried; homepage HTTP 404)"
+        },
+        {
+          "date": "2026-12-31",
+          "error": "no feed found (9 tried; homepage HTTP 404)"
         }
       ]
     },
@@ -1358,6 +1413,10 @@
       "probes": [
         {
           "date": "2026-12-30",
+          "error": "no feed found (9 tried; homepage HTTP 404)"
+        },
+        {
+          "date": "2026-12-31",
           "error": "no feed found (9 tried; homepage HTTP 404)"
         }
       ]
