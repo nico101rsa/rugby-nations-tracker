@@ -19,7 +19,8 @@ _All times Sydney time._
 **Repeat leads**
 
 - New Zealand — same lead story since Tue 29 Dec, first run as "Jordie Barrett celebrates viral beer-chugging tribute from New Zealand cricket fans" — the novelty gate flagged the latest edition and published anyway
-- Scotland — same lead story since Tue 29 Dec, first run as "Gregor Brown and Nathan McBeth set for summer exit from Glasgow" — the novelty gate flagged the latest edition and published anyway
+- Argentina — same lead story since Wed 30 Dec, first run as "Santiago Gómez Cora names 17-man Pumas Sevens squad for coastal tour" — the novelty gate flagged the latest edition and published anyway
+- Japan — same lead story since Wed 30 Dec, first run as "Hanazono Kintetsu Liners confirm Akira Ioane remains under internal club suspension" — the novelty gate did NOT flag the latest edition
 
 **Model ladder**
 
@@ -31,6 +32,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Thu 31 Dec 2026, 13:36 AEDT — repeat leads: Argentina, Japan, New Zealand
 - Wed 30 Dec 2026, 13:39 AEDT — repeat leads: New Zealand, Scotland
 - Mon 28 Dec 2026, 13:06 AEDT — all clear
 - Sun 27 Dec 2026, 12:28 AEDT — repeat leads: Italy, Scotland
