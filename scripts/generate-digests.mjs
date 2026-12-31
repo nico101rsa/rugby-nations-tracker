@@ -25,6 +25,7 @@ import {
 import { buildDataEdition, renderDataEdition } from "./data-edition.mjs";
 import { BANNED_COPY, words } from "./copy-rules.mjs";
 import { rncPoolStage } from "./build-standings.mjs";
+import { rankingIssues, rankingsLine, recentResultsLine } from "./trusted-form.mjs";
 import { roundupCandidates, worldRoundup, attachWorldSections } from "./world-roundup.mjs";
 import {
   previousLeadsFor,
@@ -103,6 +104,10 @@ once a day. Today is {DAY_NAME} {DATE_LONG}.
 - Next fixture: {HOME_TEAM} v {AWAY_TEAM}, {ROUND}, kickoff {KICKOFF_ISO}.
 - Log: {TEAM_NAME} are {RANK} of 12 — P{P} W{W} D{D} L{L}, PF {PF}, PA {PA}, PD {PD}.
 - Last result: {LAST_RESULT}.
+- World Rugby rankings: {WORLD_RANKINGS}.
+- Results in the last year: {RECENT_RESULTS}.
+- An article's rankings, form or head-to-head count are as old as the article.
+  Where the lines above say otherwise, they are right and the article is out of date.
 - The app renders the kickoff line (opponent, local time, countdown), the log
   table and fixtures from live data right next to your copy. **Never write
   kickoff times, kickoff dates or timezones into section bodies.**
@@ -380,7 +385,7 @@ function lastResultFor(results, teamId, log, archiveGames = null, pulse = null, 
   return `${verb} ${them.name} ${us.score}-${them.score}${label ? ` (${label})` : ""}${pulseForResult(r, teamId, pulse, now, runs)}`;
 }
 
-export function buildParams(data, teamId, now = new Date(), archiveGames = null, pulse = null, recentRuns = []) {
+export function buildParams(data, teamId, now = new Date(), archiveGames = null, pulse = null, recentRuns = [], rankings = null) {
   const team = TEAMS[teamId];
   const fixture = nextFixtureFor(data?.fixtures, teamId, now);
   const row = (data?.log || []).find((l) => l.id === teamId) || {};
@@ -400,6 +405,8 @@ export function buildParams(data, teamId, now = new Date(), archiveGames = null,
     PF: String(row.PF ?? 0), PA: String(row.PA ?? 0),
     PD: pd > 0 ? `+${pd}` : String(pd),
     LAST_RESULT: lastResultFor(data?.results, teamId, data?.log, archiveGames, pulse, now, recentRuns),
+    WORLD_RANKINGS: rankingsLine(rankings, TEAMS),
+    RECENT_RESULTS: recentResultsLine(archiveGames, now),
   };
 }
 
@@ -1328,6 +1335,8 @@ rugby briefing. Today is ${params.DAY_NAME} ${params.DATE_LONG}. Below is a draf
 - Next fixture: ${params.HOME_TEAM} v ${params.AWAY_TEAM}, ${params.ROUND}.
 - Log: ${params.TEAM_NAME} are ${params.RANK} of 12 — P${params.P} W${params.W} D${params.D} L${params.L}, PF ${params.PF}, PA ${params.PA}, PD ${params.PD}.
 - Last result: ${params.LAST_RESULT}.
+- World Rugby rankings: ${params.WORLD_RANKINGS}.
+- Results in the last year: ${params.RECENT_RESULTS}.
 
 ${sourcePack}
 
@@ -1345,6 +1354,10 @@ misinformed for you to flag it. Material errors:
   pack (an accurate paraphrase WITHOUT quote marks is fine and never an issue);
 - a rumour or expectation asserted as settled fact;
 - stale news presented as this week's development;
+- a world ranking, rating, recent form or head-to-head run that the trusted
+  data contradicts, even when an article in the pack says it (the article is
+  older than the data), or a run of results that leaves out a later meeting
+  listed in the trusted data;
 - a story about women's rugby or sevens, labelled or not — the app is
   men's 15s only (check the pack: if the sources say Red Roses, women, WXV,
   Black Ferns, Wallaroos, Fijiana or sevens, the story fails);
@@ -1382,7 +1395,8 @@ disputed jersey.
 One more rule: **the source pack is the authority.** If the draft accurately
 reflects what the pack says, it passes — even if you suspect the pack itself
 is wrong about the real world. You are checking draft-against-pack, not
-pack-against-reality. The one exception is the rugby league rule above: a
+pack-against-reality, except that the trusted app data beats the pack. The other
+exception is the rugby league rule above: a
 league story fails however faithfully the draft reflects the pack.
 
 ## Output — strict JSON, nothing else
@@ -1461,8 +1475,8 @@ export function offCodeIssues(digest) {
   });
 }
 
-export function withCodeGate(check, digest) {
-  const extra = offCodeIssues(digest);
+export function withCodeGate(check, digest, rankings = null) {
+  const extra = [...offCodeIssues(digest), ...rankingIssues(digest, rankings, TEAMS)];
   if (!extra.length) return check;
   return { verdict: "fail", issues: [...extra, ...(check?.issues || [])] };
 }
@@ -1557,7 +1571,7 @@ Output the complete JSON again.`;
 // replays the recorded prompt on a paid model; main() passes a trace only when
 // DIGEST_PROMPTS_DIR is set.
 export async function generateEdition(calls, data, teamId, now, editorNotes, checkerNotes = "", pool = [], ladderCtx = null, recentRuns = [], trace = null) {
-  const params = buildParams(data, teamId, now, ladderCtx?.archive?.games?.[TEAMS[teamId]?.code], ladderCtx?.pulse, recentRuns);
+  const params = buildParams(data, teamId, now, ladderCtx?.archive?.games?.[TEAMS[teamId]?.code], ladderCtx?.pulse, recentRuns, ladderCtx?.rankings);
   const { pack, shortlist, quiet, ladder, articleCount, poolCount, widenedCount } =
     await buildSourcePack(teamId, params.TEAM_NAME, now, pool, ladderCtx ? () => resolveLadder(ladderCtx, teamId, params, now) : null);
   const notesBlock = editorNotes
@@ -1579,6 +1593,9 @@ export async function generateEdition(calls, data, teamId, now, editorNotes, che
     return digest;
   };
 
+  const factCheck = async (d) =>
+    withCodeGate(parseVerdict(extractJson(await calls.checker(buildFactCheckPrompt(params, d, pack, checkerNotes)))), d, ladderCtx?.rankings);
+
   const MAX_REVISIONS = 2;
   const issueList = (issues) => issues
     .map((i) => `- [${i.kicker ?? "?"}] ${i.claim ?? ""}: ${i.problem ?? ""} → ${i.fix ?? "cut"}`)
@@ -1586,7 +1603,7 @@ export async function generateEdition(calls, data, teamId, now, editorNotes, che
 
   let digest = await draft();
   if (trace) trace.firstDraft = digest;
-  let check = withCodeGate(parseVerdict(extractJson(await calls.checker(buildFactCheckPrompt(params, digest, pack, checkerNotes)))), digest);
+  let check = await factCheck(digest);
   if (trace) trace.firstCheck = { verdict: check.verdict, materialIssues: check.issues.length };
   let revisions = 0;
 
@@ -1599,7 +1616,7 @@ support. If a quote was flagged, either use the exact verbatim wording the
 fact-checker cites or remove the quotation marks and paraphrase — do not
 re-word a quote a third way. Output the complete JSON again.`;
     digest = await draft(feedback);
-    check = withCodeGate(parseVerdict(extractJson(await calls.checker(buildFactCheckPrompt(params, digest, pack, checkerNotes)))), digest);
+    check = await factCheck(digest);
   }
 
   if (check.verdict !== "pass") {
@@ -1616,7 +1633,7 @@ what headlines and articles in the source pack plainly report, plus the
 trusted app data. Bodies may run short (around 50 words). Output the complete
 JSON again.`;
     digest = await draft(feedback);
-    check = withCodeGate(parseVerdict(extractJson(await calls.checker(buildFactCheckPrompt(params, digest, pack, checkerNotes)))), digest);
+    check = await factCheck(digest);
   }
   if (trace) trace.revisions = revisions;
   if (check.verdict !== "pass") {
@@ -1641,7 +1658,7 @@ JSON again.`;
   if (gate) {
     try {
       const alt = await draft(gate.feedback);
-      const altCheck = withCodeGate(parseVerdict(extractJson(await calls.checker(buildFactCheckPrompt(params, alt, pack, checkerNotes)))), alt);
+      const altCheck = await factCheck(alt);
       if (altCheck.verdict !== "pass") {
         leadNote = `, lead=${gate.kept} (redraft failed fact-check)`;
       } else if (gate.stillBad(alt, shortlist)) {
@@ -1680,7 +1697,7 @@ JSON again.`;
     if (repeat) {
       try {
         const alt = await draft(buildNoveltyFeedback(repeat));
-        const altCheck = withCodeGate(parseVerdict(extractJson(await calls.checker(buildFactCheckPrompt(params, alt, pack, checkerNotes)))), alt);
+        const altCheck = await factCheck(alt);
         if (altCheck.verdict === "pass") {
           digest = alt;
           noveltyRevised = true;
@@ -2224,6 +2241,9 @@ export async function main({ dryRun = false } = {}) {
     // result. Null when the file isn't there yet; nothing depends on it.
     pulse: await readJsonOrNull(join(ROOT, "editorial", "pulse.json")),
     rankingStats: await readJsonOrNull(join(ROOT, "ranking-stats.json")),
+    // Today's rankings: a trusted line for writer and checker, and the code
+    // gate's yardstick (trusted-form.mjs).
+    rankings: await readJsonOrNull(join(ROOT, "rankings.json")),
     // Carried here rather than closed over: the backlog refresh at the end of
     // main() reads it from here.
     pool,

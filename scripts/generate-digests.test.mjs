@@ -1127,7 +1127,7 @@ test("writer and fact-check prompts both rule out rugby league, labelled or not"
   }
   assert.ok(writer.includes("is rugby league and never a lead"));
   assert.ok(checker.includes("even when the pack reports the story accurately and the draft says it is league"));
-  assert.ok(checker.includes("The one exception is the rugby league rule above"), "the pack-is-authority rule yields to it");
+  assert.ok(checker.includes("exception is the rugby league rule above"), "the pack-is-authority rule yields to it");
   assert.ok(writer.includes("Never describe how the material was gathered"));
   assert.ok(writer.includes("search-results headline"));
 });
