@@ -693,6 +693,14 @@ Don't put Opus on the daily review: it reads twelve 90-word editions and
 leaves two notes, a Sonnet-shaped job. The weekly review is where the deeper
 model earns its price, and it already runs there.
 
+**The writer and the checker see our own rankings and the last year's results**
+(`scripts/trusted-form.mjs`, 1 Jan 2027). A Fiji edition written from a
+six-month-old preview had them ninth, above Wales; they were tenth, below, and
+the checker passed it because nobody had shown it the table. A world ranking or
+rating that is not in rankings.json now fails in code (`rankingIssues`), whatever
+the checker says. It judges a place only in a sentence naming one tracked team,
+and leaves history alone. Head-to-head counts rest on the model reading the list.
+
 **New news sources are proposed, probed, and adopted by hand.** The review may
 name up to three outlets a day for a retrieval-starved team; they land in
 `editorial/source-candidates.json`, `scripts/probe-source-candidates.mjs`
