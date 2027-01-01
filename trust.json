@@ -1,42 +1,22 @@
 {
- "at": "2027-01-01T22:30:17.443Z",
- "claude": true,
+ "at": "2027-01-01T23:30:13.771Z",
+ "claude": false,
  "problems": [
   {
-   "id": "time-known 2027-08-28 ENG-IRE",
+   "id": "missing 2027-09-04 IRE-WAL",
    "goal": "accurate",
    "seen": false,
-   "title": "ENG v IRE now has a kickoff time",
-   "detail": "the app shows TBC; Wikipedia: 2027-08-28T15:40:00.000Z (2027 Rugby World Cup warm-up matches)",
-   "since": 1798803013809,
+   "title": "IRE v WAL on 2027-09-04 is not in the app",
+   "detail": "listed by Wikipedia (2027 Rugby World Cup warm-up matches)",
+   "since": 1798846213771,
    "tries": 0,
-   "claude": true
-  },
-  {
-   "id": "time-known 2027-09-11 ENG-FRA",
-   "goal": "accurate",
-   "seen": false,
-   "title": "ENG v FRA now has a kickoff time",
-   "detail": "the app shows TBC; Wikipedia: 2027-09-11T15:40:00.000Z (2027 Rugby World Cup warm-up matches)",
-   "since": 1798803013809,
-   "tries": 0,
-   "claude": true
-  },
-  {
-   "id": "time-known 2027-09-18 ENG-ITA",
-   "goal": "accurate",
-   "seen": false,
-   "title": "ENG v ITA now has a kickoff time",
-   "detail": "the app shows TBC; Wikipedia: 2027-09-18T14:10:00.000Z (2027 Rugby World Cup warm-up matches)",
-   "since": 1798803013809,
-   "tries": 0,
-   "claude": true
+   "claude": false
   }
  ],
  "did": [],
  "sources": {
   "espn": 15,
-  "wikipedia": 62
+  "wikipedia": 63
  },
  "days": {
   "2026-12-27": {
@@ -75,27 +55,36 @@
    "wrongHours": 0
   },
   "2027-01-01": {
-   "looks": 25,
-   "reliable": 25,
-   "timely": 25,
-   "accurate": 25,
+   "looks": 26,
+   "reliable": 26,
+   "timely": 26,
+   "accurate": 26,
    "wrongHours": 0
   }
  },
- "history": [],
+ "history": [
+  {
+   "id": "time-known 2027-08-28 ENG-IRE",
+   "since": 1798803013809,
+   "cleared": 1798846213771,
+   "title": "ENG v IRE now has a kickoff time"
+  },
+  {
+   "id": "time-known 2027-09-11 ENG-FRA",
+   "since": 1798803013809,
+   "cleared": 1798846213771,
+   "title": "ENG v FRA now has a kickoff time"
+  },
+  {
+   "id": "time-known 2027-09-18 ENG-ITA",
+   "since": 1798803013809,
+   "cleared": 1798846213771,
+   "title": "ENG v ITA now has a kickoff time"
+  }
+ ],
  "memory": {
-  "time-known 2027-08-28 ENG-IRE": {
-   "since": 1798803013809,
-   "tries": 0,
-   "last": 0
-  },
-  "time-known 2027-09-11 ENG-FRA": {
-   "since": 1798803013809,
-   "tries": 0,
-   "last": 0
-  },
-  "time-known 2027-09-18 ENG-ITA": {
-   "since": 1798803013809,
+  "missing 2027-09-04 IRE-WAL": {
+   "since": 1798846213771,
    "tries": 0,
    "last": 0
   }
