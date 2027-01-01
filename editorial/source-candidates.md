@@ -12,6 +12,8 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: https://www.scotsman.com/rss; probes: 7; stories about tracked teams: Scotland 99, England 3, Italy 2, Wales 2, South Africa 1, Australia 1
 - **The West Australian (Rugby)** (thewest.com.au) — proposed 2027-01-01 for Australia: Provides additional regional coverage of the Western Force and Wallabies prospects to supplement national feeds.
   - feed: https://thewest.com.au/feed; probes: 1; stories about tracked teams: Australia 18, New Zealand 3, England 1, South Africa 1
+- **The Herald (Scotland)** (heraldscotland.com) — proposed 2027-01-01 for Scotland: Provides dedicated Scottish rugby news to support the limited retrieval currently available from general sports desks.
+  - feed: http://www.heraldscotland.com/sport/rugby/rss/; probes: 1; stories about tracked teams: Scotland 37, England 10, New Zealand 5, France 3, Italy 3, Wales 3, Ireland 2, South Africa 2, Fiji 1, Argentina 1
 
 ## Being probed
 

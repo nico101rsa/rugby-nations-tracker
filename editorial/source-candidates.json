@@ -1506,6 +1506,38 @@
         }
       ],
       "decided": "2027-01-01"
+    },
+    {
+      "outlet": "The Herald (Scotland)",
+      "host": "heraldscotland.com",
+      "homepage": "https://www.heraldscotland.com/sport/rugby/",
+      "teams": [
+        "Scotland"
+      ],
+      "why": "Provides dedicated Scottish rugby news to support the limited retrieval currently available from general sports desks.",
+      "proposed": "2027-01-01",
+      "status": "ready",
+      "feedUrl": "http://www.heraldscotland.com/sport/rugby/rss/",
+      "probes": [
+        {
+          "date": "2027-01-01",
+          "feedUrl": "http://www.heraldscotland.com/sport/rugby/rss/",
+          "items": 50,
+          "hits": {
+            "Fiji": 1,
+            "England": 10,
+            "France": 3,
+            "Ireland": 2,
+            "Italy": 3,
+            "Scotland": 37,
+            "Wales": 3,
+            "Argentina": 1,
+            "New Zealand": 5,
+            "South Africa": 2
+          }
+        }
+      ],
+      "decided": "2027-01-01"
     }
   ]
 }
