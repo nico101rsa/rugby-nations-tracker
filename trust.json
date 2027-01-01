@@ -1,7 +1,38 @@
 {
- "at": "2027-01-01T10:30:14.495Z",
+ "at": "2027-01-01T11:30:13.809Z",
  "claude": false,
- "problems": [],
+ "problems": [
+  {
+   "id": "time-known 2027-08-28 ENG-IRE",
+   "goal": "accurate",
+   "seen": false,
+   "title": "ENG v IRE now has a kickoff time",
+   "detail": "the app shows TBC; Wikipedia: 2027-08-28T15:40:00.000Z (2027 Rugby World Cup warm-up matches)",
+   "since": 1798803013809,
+   "tries": 0,
+   "claude": false
+  },
+  {
+   "id": "time-known 2027-09-11 ENG-FRA",
+   "goal": "accurate",
+   "seen": false,
+   "title": "ENG v FRA now has a kickoff time",
+   "detail": "the app shows TBC; Wikipedia: 2027-09-11T15:40:00.000Z (2027 Rugby World Cup warm-up matches)",
+   "since": 1798803013809,
+   "tries": 0,
+   "claude": false
+  },
+  {
+   "id": "time-known 2027-09-18 ENG-ITA",
+   "goal": "accurate",
+   "seen": false,
+   "title": "ENG v ITA now has a kickoff time",
+   "detail": "the app shows TBC; Wikipedia: 2027-09-18T14:10:00.000Z (2027 Rugby World Cup warm-up matches)",
+   "since": 1798803013809,
+   "tries": 0,
+   "claude": false
+  }
+ ],
  "did": [],
  "sources": {
   "espn": 15,
@@ -44,13 +75,29 @@
    "wrongHours": 0
   },
   "2027-01-01": {
-   "looks": 12,
-   "reliable": 12,
-   "timely": 12,
-   "accurate": 12,
+   "looks": 13,
+   "reliable": 13,
+   "timely": 13,
+   "accurate": 13,
    "wrongHours": 0
   }
  },
  "history": [],
- "memory": {}
+ "memory": {
+  "time-known 2027-08-28 ENG-IRE": {
+   "since": 1798803013809,
+   "tries": 0,
+   "last": 0
+  },
+  "time-known 2027-09-11 ENG-FRA": {
+   "since": 1798803013809,
+   "tries": 0,
+   "last": 0
+  },
+  "time-known 2027-09-18 ENG-ITA": {
+   "since": 1798803013809,
+   "tries": 0,
+   "last": 0
+  }
+ }
 }
