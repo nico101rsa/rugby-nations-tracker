@@ -91,6 +91,9 @@ limits page, 2026-07-25); this uses two, and Pages projects on the same account
 use none. Request cost is ~96 fires/day plus ~108 on Saturdays, against a
 100,000/day allowance.
 
+Write weekdays in `wrangler.jsonc` by name (`SAT`). Cloudflare numbers them
+1 = Sunday to 7 = Saturday, GitHub 0 to 6, so the same digit is another day.
+
 ## Retiring the Mac pinger
 
 Once the health report shows dispatched runs, `com.nicomcdonald.rugby-pinger`

@@ -34,7 +34,10 @@
       // Saturday match window (UTC): a Round's six matches run ~05:10-19:10
       // UTC, so a denser cadence means more chances one fire lands and latches
       // the ~2h in-process burst poll in scripts/refresh.mjs.
-      "*/10 4-21 * * 6"
+      // SAT by name, never by number: Cloudflare counts 1 = Sunday to 7 =
+      // Saturday, GitHub 0 = Sunday to 6 = Saturday. Copied from GitHub as "6"
+      // this ran every FRIDAY until 2 Jan 2027, and no Saturday had it.
+      "*/10 4-21 * * SAT"
     ]
   },
 
