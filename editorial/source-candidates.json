@@ -2,92 +2,6 @@
   "notice": "Outlets proposed by the daily editorial review and probed by code. Nothing here is a news source until it is added to scripts/news-sources.mjs by hand.",
   "candidates": [
     {
-      "outlet": "La Gazzetta dello Sport (Rugby)",
-      "host": "gazzetta.it",
-      "homepage": "https://www.gazzetta.it/rugby/",
-      "teams": [
-        "Italy"
-      ],
-      "why": "It provides consistent daily coverage of the Italian national team and could help fill the gap when the FIR feed is quiet.",
-      "proposed": "2026-12-05",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-12-05",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-06",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-07",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-08",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-10",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-11",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-12-11"
-    },
-    {
-      "outlet": "Japan Rugby League One (Official News)",
-      "host": "league-one.jp",
-      "homepage": "https://league-one.jp/en/",
-      "teams": [
-        "Japan"
-      ],
-      "why": "Provides official, high-frequency updates on the primary competition involving Japanese national team players, filling a critical gap in national team news.",
-      "proposed": "2026-12-05",
-      "status": "no-feed",
-      "feedUrl": null,
-      "probes": [
-        {
-          "date": "2026-12-05",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-06",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-07",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-08",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-09",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-10",
-          "error": "no feed found (8 tried)"
-        },
-        {
-          "date": "2026-12-11",
-          "error": "no feed found (8 tried)"
-        }
-      ],
-      "decided": "2026-12-11"
-    },
-    {
       "outlet": "Japan Rugby",
       "host": "japanrugby.jp",
       "homepage": "https://japanrugby.jp",
@@ -1023,6 +937,15 @@
             "Argentina": 11,
             "Japan": 1
           }
+        },
+        {
+          "date": "2027-01-02",
+          "feedUrl": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+          "items": 77,
+          "hits": {
+            "Argentina": 7,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-23"
@@ -1169,6 +1092,17 @@
             "New Zealand": 1,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2027-01-02",
+          "feedUrl": "https://www.rugbymeet.com/feed?gn",
+          "items": 50,
+          "hits": {
+            "France": 1,
+            "Italy": 11,
+            "Scotland": 1,
+            "South Africa": 1
+          }
         }
       ],
       "decided": "2026-12-25"
@@ -1246,6 +1180,14 @@
           "date": "2027-01-01",
           "feedUrl": "https://www.scotsman.com/rss",
           "items": 47,
+          "hits": {
+            "Scotland": 18
+          }
+        },
+        {
+          "date": "2027-01-02",
+          "feedUrl": "https://www.scotsman.com/rss",
+          "items": 43,
           "hits": {
             "Scotland": 18
           }
@@ -1370,6 +1312,10 @@
         {
           "date": "2027-01-01",
           "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2027-01-02",
+          "error": "no feed found (9 tried)"
         }
       ]
     },
@@ -1400,6 +1346,10 @@
         {
           "date": "2027-01-01",
           "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2027-01-02",
+          "error": "no feed found (9 tried)"
         }
       ]
     },
@@ -1425,6 +1375,10 @@
         },
         {
           "date": "2027-01-01",
+          "error": "no feed found (9 tried)"
+        },
+        {
+          "date": "2027-01-02",
           "error": "no feed found (9 tried)"
         }
       ]
@@ -1452,6 +1406,10 @@
         {
           "date": "2027-01-01",
           "error": "no feed found (9 tried; homepage HTTP 404)"
+        },
+        {
+          "date": "2027-01-02",
+          "error": "no feed found (9 tried; homepage HTTP 404)"
         }
       ]
     },
@@ -1478,6 +1436,10 @@
         {
           "date": "2027-01-01",
           "error": "no feed found (9 tried; homepage HTTP 404)"
+        },
+        {
+          "date": "2027-01-02",
+          "error": "no feed found (9 tried; homepage HTTP 404)"
         }
       ]
     },
@@ -1503,6 +1465,17 @@
             "New Zealand": 3,
             "South Africa": 1
           }
+        },
+        {
+          "date": "2027-01-02",
+          "feedUrl": "https://thewest.com.au/feed",
+          "items": 100,
+          "hits": {
+            "England": 2,
+            "Australia": 17,
+            "New Zealand": 3,
+            "South Africa": 2
+          }
         }
       ],
       "decided": "2027-01-01"
@@ -1521,6 +1494,23 @@
       "probes": [
         {
           "date": "2027-01-01",
+          "feedUrl": "http://www.heraldscotland.com/sport/rugby/rss/",
+          "items": 50,
+          "hits": {
+            "Fiji": 1,
+            "England": 10,
+            "France": 3,
+            "Ireland": 2,
+            "Italy": 3,
+            "Scotland": 37,
+            "Wales": 3,
+            "Argentina": 1,
+            "New Zealand": 5,
+            "South Africa": 2
+          }
+        },
+        {
+          "date": "2027-01-02",
           "feedUrl": "http://www.heraldscotland.com/sport/rugby/rss/",
           "items": 50,
           "hits": {

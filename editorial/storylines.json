@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T01:00:23.034Z",
+  "updatedAt": "2027-01-01T20:00:25.665Z",
   "note": "Open editorial storylines — the quiet-day backlog. See docs/adr/0002 in the app repo. Relevance is re-checked by a live search at use time; the dates here are housekeeping only.",
-  "count": 256,
+  "count": 262,
   "storylines": [
     {
       "id": "rassie-erasmus-six-match-1cfevvt",
@@ -5046,7 +5046,7 @@
         }
       ],
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-30",
+      "lastSeen": "2027-01-02",
       "uses": 0
     },
     {
@@ -5487,7 +5487,7 @@
     },
     {
       "id": "steve-tandy-s-wales-yo5ms8",
-      "subject": "Wales' upcoming Six Nations squad selection under Steve Tandy",
+      "subject": "Steve Tandy's selection of the 39-man Wales squad for the 2027 Six Nations",
       "teams": [
         391
       ],
@@ -5510,7 +5510,7 @@
         }
       ],
       "firstSeen": "2026-12-30",
-      "lastSeen": "2027-01-01",
+      "lastSeen": "2027-01-02",
       "uses": 0
     },
     {
@@ -5865,9 +5865,10 @@
     },
     {
       "id": "the-sharks-injury-setbacks-1k5qrma",
-      "subject": "The Sharks' injury setbacks for Andre Esterhuizen",
+      "subject": "Andre Esterhuizen's recovery from his latest injury setback with the Sharks",
       "teams": [
-        461
+        461,
+        467
       ],
       "resolution": "until Andre Esterhuizen returns to match fitness",
       "sources": [
@@ -5883,17 +5884,22 @@
         }
       ],
       "firstSeen": "2026-12-31",
-      "lastSeen": "2026-12-31",
+      "lastSeen": "2027-01-02",
       "uses": 0
     },
     {
       "id": "rob-baloucoune-s-recovery-1ob0gnx",
-      "subject": "Rob Baloucoune's recovery from hand surgery and Six Nations availability",
+      "subject": "Rob Baloucoune's return from hand surgery and availability for the 2027 Six Nations",
       "teams": [
         388
       ],
       "resolution": "until Rob Baloucoune returns to match action for Ulster",
       "sources": [
+        {
+          "title": "Ireland star sidelined after operation and James Ryan injury requires 'further investigation'",
+          "link": "https://www.planetrugby.com/news/ireland-star-sidelined-after-operation-and-james-ryan-injury-requires-further-investigation",
+          "feedName": "Planet Rugby"
+        },
         {
           "title": "Baloucoune boost for Ulster, injury concerns at hooker",
           "link": "https://www.rte.ie/sport/rugby/2026/1215/1603002-baloucoune-boost-for-ulster-injury-concerns-at-hooker/",
@@ -5903,15 +5909,10 @@
           "title": "Robert Baloucoune out for 'number of weeks' after hand surgery",
           "link": "https://www.the42.ie/robert-baloucoune-3-7271145-Dec2026/",
           "feedName": "The42"
-        },
-        {
-          "title": "Baloucoune out for 'number of weeks' after hand surgery",
-          "link": "https://www.rte.ie/sport/rugby/2026/1229/1604271-baloucoune-out-for-number-of-weeks-after-hand-surgery/",
-          "feedName": "RTÉ Sport Rugby"
         }
       ],
       "firstSeen": "2027-01-01",
-      "lastSeen": "2027-01-01",
+      "lastSeen": "2027-01-02",
       "uses": 0
     },
     {
@@ -6059,6 +6060,124 @@
       ],
       "firstSeen": "2027-01-01",
       "lastSeen": "2027-01-01",
+      "uses": 0
+    },
+    {
+      "id": "the-extent-of-james-8fdpaf",
+      "subject": "The extent of James Ryan's hand injury and his timeline for return",
+      "teams": [
+        388
+      ],
+      "resolution": "until Leinster or the IRFU provide a definitive update on James Ryan's recovery period",
+      "sources": [
+        {
+          "title": "Ireland star sidelined after operation and James Ryan injury requires 'further investigation'",
+          "link": "https://www.planetrugby.com/news/ireland-star-sidelined-after-operation-and-james-ryan-injury-requires-further-investigation",
+          "feedName": "Planet Rugby"
+        }
+      ],
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "uses": 0
+    },
+    {
+      "id": "the-irfu-s-stance-10nm4y8",
+      "subject": "The IRFU's stance on an eligibility exception for James Lowe's 2027 World Cup return",
+      "teams": [
+        388
+      ],
+      "resolution": "until the IRFU makes a formal ruling on James Lowe's eligibility for the 2027 World Cup cycle",
+      "sources": [
+        {
+          "title": "Irlanda: strappo alla regola per avere Lowe al Mondiale?",
+          "link": "https://www.onrugby.it/2026/12/29/irlanda-strappo-alla-regola-per-avere-lowe-al-mondiale/",
+          "feedName": "OnRugby"
+        },
+        {
+          "title": "Rúaidhrí O’Connor: Could 2027 be the year that the IRFU’s ‘unwritten rule’ comes under significant pressure?",
+          "link": "https://www.independent.ie/sport/rugby/ruaidhri-oconnor-could-2027-be-the-year-that-the-irfus-unwritten-rule-comes-under-significant-pressure/a/166557922.html",
+          "feedName": "The Independent (Ireland)"
+        }
+      ],
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "uses": 0
+    },
+    {
+      "id": "billy-vunipola-s-club-1l5zclp",
+      "subject": "Billy Vunipola's club for the 2027-28 season following his potential Montpellier exit",
+      "teams": [
+        386
+      ],
+      "resolution": "until Billy Vunipola officially confirms his club for the 2027-28 season",
+      "sources": [
+        {
+          "title": "Inghilterra, Billy Vunipola torna a casa in vista della Rugby World Cup 2027?",
+          "link": "https://www.onrugby.it/2026/12/29/inghilterra-billy-vunipola-torna-a-casa-in-vista-della-rugby-world-cup-2027/",
+          "feedName": "OnRugby"
+        },
+        {
+          "title": "Transferts / Top 14 - De quoi sera fait l&#039;avenir du puissant Billy Vunipola, en fin de contrat à Montpellier ?",
+          "link": "https://www.rugbyrama.fr/2026/12/28/transferts-top-14-de-quoi-sera-fait-lavenir-du-puissant-billy-vunipola-en-fin-de-contrat-a-montpellier-13722654.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "uses": 0
+    },
+    {
+      "id": "the-identity-and-recovery-nxg963",
+      "subject": "The identity and recovery timeline of the Stormers' seriously injured lock",
+      "teams": [
+        467
+      ],
+      "resolution": "until the Stormers officially name the injured player and confirm their expected return date",
+      "sources": [
+        {
+          "title": "Stormers suffer lock blow",
+          "link": "https://www.sarugbymag.co.za/stormers-suffer-lock-blow-2/",
+          "feedName": "SA Rugby Magazine"
+        }
+      ],
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "uses": 0
+    },
+    {
+      "id": "the-selection-battle-between-54hgqv",
+      "subject": "The selection battle between Marcus Smith and Fin Smith for England's starting fly-half shirt",
+      "teams": [
+        386
+      ],
+      "resolution": "until Steve Borthwick names England's starting line-up for the opening match of the 2027 Six Nations",
+      "sources": [
+        {
+          "title": "Marcus Smith v Fin Smith: Why England's most gifted fly-half has stopped moving",
+          "link": "https://www.planetrugby.com/news/marcus-smith-fin-smith-england-fly-half",
+          "feedName": "Planet Rugby"
+        }
+      ],
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
+      "uses": 0
+    },
+    {
+      "id": "the-contract-extensions-of-1eexwkr",
+      "subject": "The contract extensions of Matthieu Jalibert and Yoram Moefana at Bordeaux-Bègles",
+      "teams": [
+        387
+      ],
+      "resolution": "until Bordeaux-Bègles officially announces the new contracts or departures of Jalibert and Moefana",
+      "sources": [
+        {
+          "title": "Transferts. Top 14 - Jean-Luc du Preez, les Bleus dont Matthieu Jalibert et Yoram Moefana, le poste de talonneur : les dossiers de l&#039;UBB",
+          "link": "https://www.rugbyrama.fr/2026/12/28/transferts-top-14-jean-luc-du-preez-les-bleus-dont-matthieu-jalibert-et-yoram-moefana-le-poste-de-talonneur-les-dossiers-de-lubb-13722665.php",
+          "feedName": "Rugbyrama"
+        }
+      ],
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02",
       "uses": 0
     }
   ]
