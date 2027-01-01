@@ -1,40 +1,17 @@
 {
  "about": "Written by scripts/watchdog.mjs, only when something changes. The silent ops log: routine findings land here instead of notifying anyone, and the Claude weekly review reads it. state=paging is the only state that pinged Nico (the '⚠️ Rugby Tracker ops alert' issue); `page` is the page he was sent, kept so that closing the issue by hand ends the pings for that outage.",
- "state": "attention",
+ "state": "ok",
  "paging": [],
  "page": null,
  "overdue": [],
  "unknown": [],
  "heals": {},
  "signals": {
-  "repeatLeads": [
-   {
-    "team": "New Zealand",
-    "since": "2026-12-29",
-    "heading": "Jordie Barrett celebrates viral beer-chugging tribute from New Zealand cricket fans",
-    "flagged": true
-   },
-   {
-    "team": "Argentina",
-    "since": "2026-12-30",
-    "heading": "Santiago Gómez Cora names 17-man Pumas Sevens squad for coastal tour",
-    "flagged": true
-   },
-   {
-    "team": "Japan",
-    "since": "2026-12-30",
-    "heading": "Hanazono Kintetsu Liners confirm Akira Ioane remains under internal club suspension",
-    "flagged": false
-   }
-  ],
+  "repeatLeads": [],
   "ladderLastRung": null,
   "squadGaps": []
  },
  "history": [
-  {
-   "at": "2026-11-26T04:07:40.161Z",
-   "summary": "repeat leads: Italy"
-  },
   {
    "at": "2026-11-27T04:13:15.931Z",
    "summary": "all clear"
@@ -162,6 +139,10 @@
   {
    "at": "2026-12-31T02:36:58.809Z",
    "summary": "repeat leads: Argentina, Japan, New Zealand"
+  },
+  {
+   "at": "2027-01-01T02:42:42.420Z",
+   "summary": "all clear"
   }
  ]
 }

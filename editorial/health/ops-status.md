@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
+**State: OK — every watched job is current and no editorial signal is up.**
 
 ## Paging Nico
 
@@ -18,9 +18,7 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- New Zealand — same lead story since Tue 29 Dec, first run as "Jordie Barrett celebrates viral beer-chugging tribute from New Zealand cricket fans" — the novelty gate flagged the latest edition and published anyway
-- Argentina — same lead story since Wed 30 Dec, first run as "Santiago Gómez Cora names 17-man Pumas Sevens squad for coastal tour" — the novelty gate flagged the latest edition and published anyway
-- Japan — same lead story since Wed 30 Dec, first run as "Hanazono Kintetsu Liners confirm Akira Ioane remains under internal club suspension" — the novelty gate did NOT flag the latest edition
+- None — every briefing moved on.
 
 **Model ladder**
 
@@ -32,6 +30,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Fri 1 Jan 2027, 13:42 AEDT — all clear
 - Thu 31 Dec 2026, 13:36 AEDT — repeat leads: Argentina, Japan, New Zealand
 - Wed 30 Dec 2026, 13:39 AEDT — repeat leads: New Zealand, Scotland
 - Mon 28 Dec 2026, 13:06 AEDT — all clear
@@ -64,4 +63,3 @@ _All times Sydney time._
 - Sun 29 Nov 2026, 14:01 AEDT — all clear
 - Sun 29 Nov 2026, 05:14 AEDT — repeat leads: Japan
 - Fri 27 Nov 2026, 15:13 AEDT — all clear
-- Thu 26 Nov 2026, 15:07 AEDT — repeat leads: Italy
