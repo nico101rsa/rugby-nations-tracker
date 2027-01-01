@@ -108,14 +108,12 @@ const ANNOUNCED = [
   // World Cup warm-ups in Europe.
   ["2027-08-29T14:00:00Z", "SCO", "FRA", TEST, "Scottish Gas Murrayfield, Edinburgh", "Wikipedia, 2027 Rugby World Cup warm-up matches"],
   ["2027-09-04T19:00:00Z", "FRA", "SCO", TEST, "Stade de France, Saint-Denis", "Wikipedia, 2027 Rugby World Cup warm-up matches"],
-  // England v Ireland moved from Wikipedia's Sat 4 Sep to Sat 28 Aug on 14 Dec
-  // 2026: Richmond council's Twickenham event-day table (the stadium's own
-  // schedule, for match-day parking) lists it on 28 Aug at 16:40 with a crowd
-  // of 80,000, and gives France and Italy on Wikipedia's days. Not yet an RFU
-  // announcement, so it stays in WATCHED.
-  ["2027-08-28T15:40:00Z", "ENG", "IRE", TEST, "Twickenham Stadium, London", "Richmond council's Twickenham event table (Wikipedia says 4 Sep); opponents reported by The Times"],
-  ["2027-09-11T14:00:00Z", "ENG", "FRA", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
-  ["2027-09-18T14:00:00Z", "ENG", "ITA", TEST, "Twickenham Stadium, London", "Wikipedia; opponents reported by The Times"],
+  // England's three, announced by the RFU on 1 Jan 2027 (read in Planet Rugby,
+  // RugbyPass and TNT Sports on 2 Jan): 16:40, 16:40 and 15:10 UK time. Still
+  // timeTBC, as every seed row is.
+  ["2027-08-28T15:40:00Z", "ENG", "IRE", TEST, "Twickenham Stadium, London", "RFU, 1 Jan 2027"],
+  ["2027-09-11T15:40:00Z", "ENG", "FRA", TEST, "Twickenham Stadium, London", "RFU, 1 Jan 2027"],
+  ["2027-09-18T14:10:00Z", "ENG", "ITA", TEST, "Twickenham Stadium, London", "RFU, 1 Jan 2027"],
 ];
 
 // WATCHED: what still needs a union's word. Two kinds: games shown above on
@@ -127,8 +125,7 @@ const ANNOUNCED = [
 // [what, where the date came from, recheckBy]
 export const WATCHED = [
   ["SHOWN on Wikipedia's date: Rugby Championship rounds 3 to 6 (South Africa v Argentina 31 Jul; Argentina v South Africa 7 Aug; South Africa v Australia and Argentina v New Zealand 21 and 28 Aug 2027). Confirm days and hosts with SANZAAR", "Wikipedia; Rugby Australia says its away dates are to be confirmed. Searched 14 Dec 2026: SANZAAR has still published no full list", "2027-01-18"],
-  ["SHOWN, not yet announced by the RFU: England v Ireland (28 Aug, Richmond council's event table; Wikipedia says 4 Sep), v France (11 Sep), v Italy (18 Sep 2027) at Twickenham. Confirm with the RFU, the Ireland day first", "opponents reported by The Times; days from Richmond council's Twickenham event table and Wikipedia. Searched 14 Dec 2026: no RFU announcement", "2027-01-18"],
-  ["SHOWN on Wikipedia's date: Scotland v France (29 Aug, Murrayfield) and France v Scotland (4 Sep 2027, Stade de France). Confirm with Scottish Rugby or the FFR", "Wikipedia. Searched 14 Dec 2026: still reported as under discussion, neither union has announced", "2027-01-18"],
+  ["SHOWN on Wikipedia's date: Scotland v France (29 Aug, Murrayfield) and France v Scotland (4 Sep 2027, Stade de France). Confirm with Scottish Rugby or the FFR", "Wikipedia. Searched 14 Dec 2026: still reported as under discussion, neither union has announced. Seen 2 Jan 2027: the FFR ticket site and the Stade de France site both list France v Scotland on Sat 28 Aug, 'time to be confirmed', against 4 Sep in Ouest-France and on Wikipedia", "2027-01-18"],
   ["NOT SHOWN: Japan v Georgia, listed for both 11 and 18 Sep 2027 with no venue (one entry looks like a duplicate)", "Wikipedia", "2027-01-18"],
   ["NOT SHOWN: Japan's and Fiji's games before the World Cup (July to September 2027). Both played the Pacific Nations Cup in those months in 2026; no 2027 edition or warm-up has been dated. Check World Rugby, the JRFU and Fiji Rugby; the empty months are acknowledged in fixture-acks.json until then", "nothing announced as of 14 Dec 2026", "2027-01-18"],
   ["NOT SHOWN: Italy v Spain, a World Cup warm-up in summer 2027 in an Adriatic town. One betting site dates it 12 Sep; Parisse said August. Check the FIR", "FIR president Andrea Duodo in ALLRUGBY, 17 Nov 2026; Sergio Parisse in OnRugby, 21 Sep 2026", "2027-01-18"],
