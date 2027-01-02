@@ -4,7 +4,7 @@ _The silent ops log, written by the daily watchdog (`scripts/watchdog.mjs`) only
 _Nothing here notifies anyone except state **PAGING**. The Claude weekly review reads this file with the newest weekly report in this folder._
 _All times Sydney time._
 
-**State: OK — every watched job is current and no editorial signal is up.**
+**State: ATTENTION — something is off, nothing has paged. Triage in the weekly review.**
 
 ## Paging Nico
 
@@ -18,7 +18,8 @@ _All times Sydney time._
 
 **Repeat leads**
 
-- None — every briefing moved on.
+- Australia — same lead story since Fri 1 Jan, first run as "Les Kiss leads Wallabies into pivotal home Rugby World Cup year" — the novelty gate flagged the latest edition and published anyway
+- New Zealand — same lead story since Fri 1 Jan, first run as "Isaac Hutchinson identified as potential playmaking solution for All Blacks 15" — the novelty gate flagged the latest edition and published anyway
 
 **Model ladder**
 
@@ -30,6 +31,7 @@ _All times Sydney time._
 
 ## Change log (last 35 days, newest first; the current state is always kept)
 
+- Sat 2 Jan 2027, 13:40 AEDT — repeat leads: Australia, New Zealand
 - Fri 1 Jan 2027, 13:42 AEDT — all clear
 - Thu 31 Dec 2026, 13:36 AEDT — repeat leads: Argentina, Japan, New Zealand
 - Wed 30 Dec 2026, 13:39 AEDT — repeat leads: New Zealand, Scotland
@@ -62,4 +64,3 @@ _All times Sydney time._
 - Tue 1 Dec 2026, 10:24 AEDT — repeat leads: Argentina
 - Sun 29 Nov 2026, 14:01 AEDT — all clear
 - Sun 29 Nov 2026, 05:14 AEDT — repeat leads: Japan
-- Fri 27 Nov 2026, 15:13 AEDT — all clear
