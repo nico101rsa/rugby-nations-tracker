@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29T19:32:24.632Z",
+ "updatedAt": "2027-01-02T07:22:13.748Z",
  "source": "computed",
  "competitions": [
   {
@@ -545,6 +545,55 @@
    "rules": null,
    "played": 0,
    "total": 4,
+   "complete": false,
+   "completedAt": null,
+   "triesPending": 0,
+   "provable": true,
+   "frozen": false,
+   "qualify": null,
+   "groups": null,
+   "unresolved": [],
+   "notes": [],
+   "excluded": [],
+   "qualification": null
+  },
+  {
+   "key": "rnc-2027",
+   "label": "RNC '27",
+   "name": "Nations Championship",
+   "season": 2027,
+   "structure": "UNKNOWN",
+   "rules": {
+    "id": "rnc",
+    "win": 4,
+    "draw": 2,
+    "loss": 0,
+    "tryBonus": {
+     "type": "tries",
+     "min": 4
+    },
+    "losingBonus": {
+     "within": 7
+    },
+    "grandSlam": 0,
+    "tiebreak": [
+     "pts",
+     "w",
+     "pd",
+     "pf"
+    ],
+    "restart": false,
+    "tiebreakVerified": false,
+    "altTiebreak": [
+     "pts",
+     "pd",
+     "tf"
+    ],
+    "meetings": 1,
+    "source": null
+   },
+   "played": 0,
+   "total": 24,
    "complete": false,
    "completedAt": null,
    "triesPending": 0,
