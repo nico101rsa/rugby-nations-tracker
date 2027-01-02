@@ -1528,6 +1528,43 @@
         }
       ],
       "decided": "2027-01-01"
+    },
+    {
+      "outlet": "Japan Rugby League One",
+      "host": "league-one.jp",
+      "homepage": "https://league-one.jp/en/",
+      "teams": [
+        "Japan"
+      ],
+      "why": "Official source for Japan's domestic player movement and match outcomes, addressing the current famine of relevant news.",
+      "proposed": "2027-01-02",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2027-01-02",
+          "error": "no feed found (9 tried)"
+        }
+      ]
+    },
+    {
+      "outlet": "ESPN Scrum",
+      "host": "espn.com",
+      "homepage": "https://www.espn.com/rugby/",
+      "teams": [
+        "Argentina",
+        "Japan"
+      ],
+      "why": "Provides broader international match reporting and team updates that the current, limited regional feeds are missing for these nations.",
+      "proposed": "2027-01-02",
+      "status": "proposed",
+      "feedUrl": null,
+      "probes": [
+        {
+          "date": "2027-01-02",
+          "error": "no feed found (9 tried)"
+        }
+      ]
     }
   ]
 }

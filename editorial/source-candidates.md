@@ -27,6 +27,10 @@ _Proposed by the daily editorial review, probed daily by `scripts/probe-source-c
   - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
 - **Kyodo News (Rugby)** (english.kyodonews.net) — proposed 2026-12-30 for Japan: The primary English-language source for official Japan XV and League One developments.
   - feed: not found; probes: 4 (4 failed); stories about tracked teams: none
+- **Japan Rugby League One** (league-one.jp) — proposed 2027-01-02 for Japan: Official source for Japan's domestic player movement and match outcomes, addressing the current famine of relevant news.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
+- **ESPN Scrum** (espn.com) — proposed 2027-01-02 for Argentina, Japan: Provides broader international match reporting and team updates that the current, limited regional feeds are missing for these nations.
+  - feed: not found; probes: 1 (1 failed); stories about tracked teams: none
 
 ## Rejected (no feed, or nothing about a tracked team in a week)
 
