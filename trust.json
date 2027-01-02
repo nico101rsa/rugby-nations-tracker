@@ -1,11 +1,22 @@
 {
- "at": "2027-01-02T02:30:38.375Z",
+ "at": "2027-01-02T03:30:15.416Z",
  "claude": false,
- "problems": [],
+ "problems": [
+  {
+   "id": "missing 2027-09-04 IRE-WAL",
+   "goal": "accurate",
+   "seen": false,
+   "title": "IRE v WAL on 2027-09-04 is not in the app",
+   "detail": "listed by Wikipedia (2027 Rugby World Cup warm-up matches)",
+   "since": 1798860615416,
+   "tries": 0,
+   "claude": false
+  }
+ ],
  "did": [],
  "sources": {
   "espn": 15,
-  "wikipedia": null
+  "wikipedia": 63
  },
  "days": {
   "2026-12-27": {
@@ -51,10 +62,10 @@
    "wrongHours": 0
   },
   "2027-01-02": {
-   "looks": 4,
-   "reliable": 4,
-   "timely": 4,
-   "accurate": 4,
+   "looks": 5,
+   "reliable": 5,
+   "timely": 5,
+   "accurate": 5,
    "wrongHours": 0
   }
  },
@@ -84,5 +95,11 @@
    "title": "IRE v WAL on 2027-09-04 is not in the app"
   }
  ],
- "memory": {}
+ "memory": {
+  "missing 2027-09-04 IRE-WAL": {
+   "since": 1798860615416,
+   "tries": 0,
+   "last": 0
+  }
+ }
 }
