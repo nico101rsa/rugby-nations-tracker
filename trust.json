@@ -1,22 +1,11 @@
 {
- "at": "2027-01-02T01:30:14.939Z",
- "claude": true,
- "problems": [
-  {
-   "id": "missing 2027-09-04 IRE-WAL",
-   "goal": "accurate",
-   "seen": false,
-   "title": "IRE v WAL on 2027-09-04 is not in the app",
-   "detail": "listed by Wikipedia (2027 Rugby World Cup warm-up matches)",
-   "since": 1798846213771,
-   "tries": 0,
-   "claude": true
-  }
- ],
+ "at": "2027-01-02T02:30:38.375Z",
+ "claude": false,
+ "problems": [],
  "did": [],
  "sources": {
   "espn": 15,
-  "wikipedia": 63
+  "wikipedia": null
  },
  "days": {
   "2026-12-27": {
@@ -62,10 +51,10 @@
    "wrongHours": 0
   },
   "2027-01-02": {
-   "looks": 3,
-   "reliable": 3,
-   "timely": 3,
-   "accurate": 3,
+   "looks": 4,
+   "reliable": 4,
+   "timely": 4,
+   "accurate": 4,
    "wrongHours": 0
   }
  },
@@ -87,13 +76,13 @@
    "since": 1798803013809,
    "cleared": 1798846213771,
    "title": "ENG v ITA now has a kickoff time"
+  },
+  {
+   "id": "missing 2027-09-04 IRE-WAL",
+   "since": 1798846213771,
+   "cleared": 1798857038375,
+   "title": "IRE v WAL on 2027-09-04 is not in the app"
   }
  ],
- "memory": {
-  "missing 2027-09-04 IRE-WAL": {
-   "since": 1798846213771,
-   "tries": 0,
-   "last": 0
-  }
- }
+ "memory": {}
 }
